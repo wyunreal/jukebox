@@ -22,6 +22,9 @@ UNITS=/etc/systemd/system
 echo "==> installing helper to $DEST"
 mkdir -p "$DEST"
 install -m 0755 "$FILES_DIR/jukebox-ui.sh" "$DEST/jukebox-ui.sh"
+if [ ! -f "$DEST/config.env" ]; then
+  install -m 0644 "$FILES_DIR/config.env" "$DEST/config.env"
+fi
 
 echo "==> installing systemd units"
 install -m 0644 "$FILES_DIR/jukebox-ui-guard.service" "$UNITS/jukebox-ui-guard.service"

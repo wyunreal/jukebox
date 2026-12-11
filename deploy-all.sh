@@ -39,6 +39,7 @@ REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 PACKAGES=(
   software/volumio/multi-output
   software/volumio/ui-boost
+  software/volumio/now-playing-lite
   software/jukebox-pots
   software/volumio/pot-overlay
   software/volumio/ui-nav

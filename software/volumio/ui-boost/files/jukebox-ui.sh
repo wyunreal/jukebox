@@ -1,7 +1,7 @@
 #!/bin/bash
 # jukebox-ui - keep the Volumio touch UI fast and the DSI panel correctly sized.
 #
-# Idempotent. Re-asserts four things that Volumio or the now_playing plugin can
+# Idempotent. Re-asserts five things that Volumio or the now_playing plugin can
 # otherwise undo, and that were measured to matter a lot on this Pi 4:
 #
 #   1. Chromium kiosk flags suitable for hardware compositing: drop
@@ -23,6 +23,9 @@
 #      and the touch mapping is ~6% off. HDMI here carries no audio or video
 #      we use (audio is the I2S DAC + USB second output).
 #
+#   5. Add --disable-translate so Chromium never puts its translation bubble
+#      over the kiosk UI.
+#
 # The systemd .path unit re-runs "apply" when Volumio rewrites these files
 # (e.g. saving a setting on the Touch Display page regenerates
 # /opt/volumiokiosk.sh).
@@ -37,6 +40,14 @@ NP_CSS_DIR=${JUKEBOX_UI_NP_CSS_DIR:-/data/plugins/user_interface/now_playing/dis
 LOG=${JUKEBOX_UI_LOG:-/var/log/jukebox-ui.log}
 DISPLAY_NUM=${JUKEBOX_UI_DISPLAY:-0}
 HDMI_OUT=${JUKEBOX_UI_HDMI_OUT:-HDMI-1}
+CONFIG_ENV=${JUKEBOX_UI_CONFIG:-/usr/local/jukebox-ui/config.env}
+
+# Optional local settings (kept across reinstalls by install.sh).
+if [ -r "$CONFIG_ENV" ]; then
+  # shellcheck disable=SC1090
+  . "$CONFIG_ENV"
+fi
+KIOSK_URL=${JUKEBOX_UI_KIOSK_URL:-}
 
 CHANGED=0
 cmd=${1:-apply}
@@ -71,6 +82,11 @@ patch_kiosk() {
     sed -i "\|^openbox-session &$|a xrandr --output $HDMI_OUT --off 2>/dev/null  # jukebox-ui:hdmi-off" "$KIOSK"
   fi
 
+  # Never pop Chromium's translate bubble over the kiosk UI.
+  if ! grep -q -- '--disable-translate' "$KIOSK"; then
+    sed -i 's/--no-first-run /--no-first-run --disable-translate /' "$KIOSK"
+  fi
+
   a=$(md5sum "$KIOSK" | cut -d' ' -f1)
   if [ "$b" != "$a" ]; then log "patched $KIOSK"; CHANGED=1; fi
 }
@@ -82,6 +98,19 @@ patch_chromium() {
   sed -i 's/ --force-renderer-accessibility//g' "$CHROMIUM_D"
   a=$(md5sum "$CHROMIUM_D" | cut -d' ' -f1)
   if [ "$b" != "$a" ]; then log "patched $CHROMIUM_D"; CHANGED=1; fi
+}
+
+patch_kiosk_url() {
+  [ -n "${KIOSK_URL:-}" ] || return 0
+  [ -f "$KIOSK" ] || { log "no $KIOSK (skipping URL)"; return 0; }
+  local b a esc
+  b=$(md5sum "$KIOSK" | cut -d' ' -f1)
+  # Escape characters that are special in a sed replacement (we use # as the
+  # delimiter, so # itself must be escaped too).
+  esc=$(printf '%s' "$KIOSK_URL" | sed -e 's/[&#\\]/\\&/g')
+  sed -i -E "s#https?://[^[:space:]]+#${esc}#g" "$KIOSK"
+  a=$(md5sum "$KIOSK" | cut -d' ' -f1)
+  if [ "$b" != "$a" ]; then log "set kiosk URL to $KIOSK_URL"; CHANGED=1; fi
 }
 
 patch_css() {
@@ -116,6 +145,7 @@ apply() {
   require_root
   CHANGED=0
   patch_kiosk
+  patch_kiosk_url
   patch_chromium
   patch_css
 
@@ -143,6 +173,21 @@ status() {
       echo "kiosk HDMI-off hook     : present"
     else
       echo "kiosk HDMI-off hook     : MISSING"
+    fi
+    if grep -q -- '--disable-translate' "$KIOSK"; then
+      echo "kiosk translate flag    : present"
+    else
+      echo "kiosk translate flag    : MISSING"
+    fi
+    local kurl
+    kurl=$(grep -oE 'https?://[^[:space:]]+' "$KIOSK" 2>/dev/null | tail -1 || true)
+    echo "kiosk URL               : ${kurl:-?}"
+    if [ -n "${KIOSK_URL:-}" ]; then
+      if [ "$kurl" = "$KIOSK_URL" ]; then
+        echo "kiosk URL configured    : ok"
+      else
+        echo "kiosk URL configured    : MISMATCH (want $KIOSK_URL)"
+      fi
     fi
   else
     echo "kiosk script            : MISSING ($KIOSK)"
@@ -187,6 +232,18 @@ verify() {
     echo "ok  : kiosk HDMI-off hook present"
   else
     echo "FAIL: kiosk HDMI-off hook missing"; rc=1
+  fi
+  if grep -q -- '--disable-translate' "$KIOSK" 2>/dev/null; then
+    echo "ok  : kiosk translate flag present"
+  else
+    echo "FAIL: kiosk translate flag missing"; rc=1
+  fi
+  if [ -n "${KIOSK_URL:-}" ]; then
+    if grep -qF -- "$KIOSK_URL" "$KIOSK" 2>/dev/null; then
+      echo "ok  : kiosk URL is $KIOSK_URL"
+    else
+      echo "FAIL: kiosk URL is not $KIOSK_URL"; rc=1
+    fi
   fi
   local f found=0
   for f in "$NP_CSS_DIR"/main.*.css; do

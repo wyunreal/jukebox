@@ -21,7 +21,9 @@ daemon (e.g. jukebox-keyboard)  --POST /update-->  jukebox-ui-nav (this package)
   Endpoints: `/ui-nav.js`, `/events` (SSE), `/state` (debug), `/update` (POST).
 * `ui-nav.js` — injected into the Volumio UI pages. On a command it runs it
   *inside the UI*, so the UI updates itself (routing, the favourite heart, the
-  toast):
+  toast). It only runs in the **top-level** UI; when the native UI is embedded
+  in the lite Now Playing queue iframe
+  (`software/volumio/now-playing-lite`), the parent app handles navigation:
   - `{"type":"nav","view":"toggle"}` → home ⇄ play queue (`volumio.playback` /
     `volumio.play-queue`); also `"home"` / `"queue"`.
   - `{"type":"ui","action":"favourite"}` → toggle the current track in

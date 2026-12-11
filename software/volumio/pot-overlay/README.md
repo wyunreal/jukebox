@@ -25,6 +25,9 @@ jukebox-pots (daemon)  --POST /update-->  jukebox-overlay (this package)
   jQuery-knob plugin and `.knobWrapper` / `.knobInfosWrapper` markup so it
   matches the volume indicator exactly. Shows one knob at a time (like volume):
   `Balance` (`C` / `L n` / `R n`), `Bass ±x.x dB`, `Treble ±x.x dB`.
+  It only runs in the **top-level** UI: when the native UI is embedded in the
+  lite Now Playing queue iframe (`software/volumio/now-playing-lite`), the
+  parent app shows a small toast from the same SSE stream instead.
 * `apply.sh` — (re)injects the loader `<script>` into every
   `/volumio/http/www*/index.html`; idempotent.
 * `jukebox-overlay-guard.path` — re-runs `apply.sh` when Volumio rewrites those

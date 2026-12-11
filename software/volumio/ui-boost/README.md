@@ -32,11 +32,28 @@ after (1)(2)(3) .......... 11 %
 3. Lightens the CSS blur constants in the `now_playing` client build.
 4. Inserts `xrandr --output HDMI-1 --off` into the kiosk script right after
    `openbox-session &`, so the X screen is the native 800×480 DSI panel.
+5. Adds `--disable-translate` to the kiosk script so Chromium never shows its
+   translation bubble over the UI.
 
 `jukebox-ui-guard.path` watches `/opt/volumiokiosk.sh` and
 `/etc/chromium.d/00-rpi-vars` and re-applies whenever Volumio or the Touch
 Display plugin rewrites them (saving a setting on the plugin page regenerates
 the kiosk script).
+
+## Optional kiosk URL
+
+`jukebox-ui.sh` also reads `/usr/local/jukebox-ui/config.env`. If it contains
+
+```sh
+JUKEBOX_UI_KIOSK_URL=http://localhost:3212/
+```
+
+`apply` replaces the URL at the end of `/opt/volumiokiosk.sh` and restarts the
+kiosk when it changes. This is how `software/volumio/now-playing-lite` puts its
+lite UI in front of the touch screen while leaving Volumio untouched for
+phones. The config file is created by `install.sh` only if it does not exist;
+reinstalling this package preserves it. Uninstalling `now-playing-lite`
+removes the line and restores `http://localhost:3000`.
 
 ## Install
 

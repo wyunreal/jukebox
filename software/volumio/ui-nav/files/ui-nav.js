@@ -12,6 +12,9 @@
    any other page that happens to load it). */
 (function () {
   "use strict";
+  /* Only drive the top-level UI. When the native UI is embedded in the lite
+     Now Playing queue view, the parent app owns navigation. */
+  if (window.top !== window.self) return;
   if (window.__jkUiNavLoaded) return;
   window.__jkUiNavLoaded = true;
 

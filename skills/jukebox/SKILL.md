@@ -66,8 +66,9 @@ credentials into files.
 ## Install / operate everything
 
 From the repo (development machine) a single wrapper drives every package over
-SSH in dependency order — `multi-output` → `ui-boost` → `jukebox-pots` →
-`pot-overlay` → `ui-nav` → `jukebox-keyboard` (reversed for uninstall):
+SSH in dependency order — `multi-output` → `ui-boost` → `now-playing-lite` →
+`jukebox-pots` → `pot-overlay` → `ui-nav` → `jukebox-keyboard` (reversed for
+uninstall):
 
 ```sh
 ./deploy-all.sh -H user@host install      # every package; second output fixed to usb
@@ -115,6 +116,7 @@ software/jukebox-keyboard/deploy.sh -H volumio@<host> install --key-action next 
 | UI guard | `systemctl is-active jukebox-ui-guard.path` | `active` |
 | Pot overlay | `systemctl is-active jukebox-overlay.service` | `active` (port 3210) |
 | UI nav | `systemctl is-active jukebox-ui-nav.service` | `active` (port 3211) |
+| Lite Now Playing | `systemctl is-active jukebox-now-playing-lite.service` | `active` (port 3212; kiosk URL via `JUKEBOX_UI_KIOSK_URL`) |
 | Keyboard | `systemctl is-active jukebox-keyboard.service` | `active` (if installed) |
 | RAID array | `cat /proc/mdstat` | `md0 ... [2/2] [UU]` |
 | Music disk mount | `findmnt /media` | `ext4`, source `/dev/md0` |
@@ -421,6 +423,14 @@ states above.
   to switch between the now-playing home and the play queue. Used by the
   keyboard's open/close key; separate from `pot-overlay` on purpose.
   Install with `software/volumio/ui-nav/deploy.sh install`.
+- `software/volumio/now-playing-lite/` — fast React + Vite Now Playing screen for
+  the touch display only (port 3212, `jukebox-now-playing-lite.service`). Built
+  with Yarn at install time from `web/`; polls `/api/v1/getState` and uses the
+  normal command API. Its Cola button embeds Volumio's native `/queue` screen
+  with a back button. The installer sets `JUKEBOX_UI_KIOSK_URL` in
+  `/usr/local/jukebox-ui/config.env`; phones still get normal Volumio at
+  `http://<jukebox>/`. Install with
+  `software/volumio/now-playing-lite/deploy.sh install` (after ui-boost).
 - `software/jukebox-keyboard/` — `jukebox-keyboard.service`: reads the
   KeyboardArduino's key events (`DOWN`/`UP`/`PRESS`/`LONG_PRESS`/`PRESSED`) and on
   key **press** runs the mapped Volumio command (play/pause/stop/prev/next/mute/

@@ -1,0 +1,22 @@
+[Unit]
+Description=Jukebox lite Now Playing web UI
+After=network.target
+Before=volumio-kiosk.service
+
+[Service]
+Type=simple
+User=volumio
+Group=volumio
+Environment=JNP_HOST=127.0.0.1
+Environment=JNP_PORT=3212
+Environment=JNP_ROOT=/usr/local/jukebox-now-playing/web
+ExecStart=/usr/bin/python3 /usr/local/jukebox-now-playing/server.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
