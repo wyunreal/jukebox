@@ -67,10 +67,6 @@ button {
   overflow: hidden;
 }
 
-.now-playing.is-hidden {
-  display: none;
-}
-
 .ambient {
   position: absolute;
   inset: 0;
@@ -78,7 +74,6 @@ button {
   background-size: cover;
   opacity: 0.16;
   pointer-events: none;
-  transform: scale(1.04);
 }
 
 .now-playing::after {
@@ -433,15 +428,34 @@ button {
   background: var(--accent-strong);
 }
 
-/* --- queue (native Volumio UI) ----------------------------------------- */
+/* --- queue ------------------------------------------------------------- */
 
 .queue-view {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
+  position: relative;
   display: grid;
   grid-template-rows: 84px minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
   background: var(--bg);
+}
+
+.queue-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(23, 24, 22, 0.66) 0%,
+    rgba(23, 24, 22, 0.86) 55%,
+    rgba(23, 24, 22, 0.97) 100%
+  );
+  pointer-events: none;
+}
+
+.queue-top,
+.queue-body {
+  position: relative;
+  z-index: 1;
 }
 
 .queue-top {
@@ -462,8 +476,10 @@ button {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
   font-size: 22px;
   font-weight: 700;
+  text-decoration: none;
   touch-action: manipulation;
 }
 
@@ -485,35 +501,150 @@ button {
   text-transform: uppercase;
 }
 
-.queue-body {
-  position: relative;
-  min-height: 0;
-  background: #252623;
+.queue-count {
+  justify-self: end;
+  color: var(--muted);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
 }
 
-.queue-body iframe {
-  position: absolute;
-  inset: 0;
+.queue-body {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.queue-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.queue-body::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.queue-row {
+  display: grid;
+  grid-template-columns: 40px 64px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.queue-row:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.queue-row.is-current {
+  border-color: rgba(75, 190, 135, 0.45);
+  background: rgba(75, 190, 135, 0.13);
+}
+
+.queue-number {
+  color: var(--muted);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.queue-art {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #2a2b28;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.queue-art img {
   display: block;
   width: 100%;
   height: 100%;
-  border: 0;
-  background: #252623;
+  object-fit: cover;
 }
 
-.queue-loading {
+.queue-art > svg {
+  width: 28px;
+  height: 28px;
+}
+
+.queue-art-playing {
   position: absolute;
-  bottom: 16px;
-  left: 50%;
-  z-index: 2;
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(20, 21, 19, 0.86);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 18, 11, 0.55);
+  color: var(--accent-strong);
+}
+
+.queue-art-playing svg {
+  width: 30px;
+  height: 30px;
+}
+
+.queue-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.queue-title {
+  overflow: hidden;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue-subtitle {
+  overflow: hidden;
   color: var(--muted);
-  font-size: 17px;
-  pointer-events: none;
-  transform: translateX(-50%);
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue-duration {
+  min-width: 48px;
+  color: var(--muted);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.queue-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 20px;
+  text-align: center;
 }
 
 /* --- pot overlay (balance / bass / treble) ----------------------------- */

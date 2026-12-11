@@ -1,42 +1,108 @@
-import { useEffect, useState } from "react";
-import { queueUrl } from "../lib/volumio.js";
-import { BackIcon } from "./Icons.jsx";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { albumArtUrl } from "../lib/volumio.js";
+import { formatTime } from "../lib/format.js";
+import { useQueue } from "../hooks/useQueue.js";
+import { BackIcon, MusicIcon, PlayIcon } from "./Icons.jsx";
 
-export function QueueView({ onClose }) {
-  const [loaded, setLoaded] = useState(false);
+function QueueArt({ path, current }) {
+  const [failed, setFailed] = useState(false);
+  const src = albumArtUrl(path);
+
+  useEffect(() => setFailed(false), [src]);
+
+  return (
+    <span className="queue-art">
+      {src && !failed ? (
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <MusicIcon />
+      )}
+      {current ? (
+        <span className="queue-art-playing">
+          <PlayIcon />
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+export function QueueView({ state, actions }) {
+  const { queue, loading, error } = useQueue();
+  const currentRef = useRef(null);
+  const current = Number.isInteger(state?.position) ? state.position : -1;
+  const ambient = albumArtUrl(state?.albumart);
+  const countLabel =
+    queue.length === 0 ? "" : queue.length === 1 ? "1 pista" : `${queue.length} pistas`;
+  const hasQueue = queue.length > 0;
 
   useEffect(() => {
-    // The native UI can keep background requests open, so do not rely only on
-    // the iframe load event for hiding the small loading hint.
-    const timer = window.setTimeout(() => setLoaded(true), 6000);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    function handleKey(event) {
-      if (event.key === "Escape") onClose();
-    }
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
+    currentRef.current?.scrollIntoView({ block: "center" });
+  }, [hasQueue, current]);
 
   return (
     <section className="queue-view" aria-label="Cola de reproducción">
+      <div
+        className="ambient"
+        style={ambient ? { backgroundImage: `url("${ambient}")` } : undefined}
+      />
+
       <header className="queue-top">
-        <button type="button" className="back-button" onClick={onClose}>
+        <Link to="/" className="back-button">
           <BackIcon />
           <span>Ahora suena</span>
-        </button>
+        </Link>
         <span className="queue-heading">Cola</span>
-        <span className="queue-spacer" aria-hidden="true" />
+        <span className="queue-count">{countLabel}</span>
       </header>
+
       <div className="queue-body">
-        {!loaded ? <div className="queue-loading">Cargando cola…</div> : null}
-        <iframe
-          title="Cola de reproducción de Volumio"
-          src={queueUrl()}
-          onLoad={() => setLoaded(true)}
-        />
+        {loading && queue.length === 0 ? (
+          <p className="queue-status">Cargando cola…</p>
+        ) : null}
+        {!loading && error && queue.length === 0 ? (
+          <p className="queue-status">No se pudo cargar la cola</p>
+        ) : null}
+        {!loading && !error && queue.length === 0 ? (
+          <p className="queue-status">La cola está vacía</p>
+        ) : null}
+
+        {queue.length > 0 ? (
+          <div className="queue-list">
+            {queue.map((item, index) => {
+              const isCurrent = index === current;
+              const subtitle = [item.artist, item.album].filter(Boolean).join(" · ");
+              return (
+                <button
+                  key={`${item.uri || item.name || "track"}-${index}`}
+                  type="button"
+                  ref={isCurrent ? currentRef : null}
+                  className={`queue-row${isCurrent ? " is-current" : ""}`}
+                  onClick={() => actions.playAt(index)}
+                  aria-current={isCurrent ? "true" : undefined}
+                  aria-label={`Reproducir ${item.name || item.title || "pista"} desde la cola`}
+                >
+                  <span className="queue-number">{index + 1}</span>
+                  <QueueArt path={item.albumart} current={isCurrent} />
+                  <span className="queue-text">
+                    <span className="queue-title">{item.name || item.title || "Pista"}</span>
+                    {subtitle ? <span className="queue-subtitle">{subtitle}</span> : null}
+                  </span>
+                  <span className="queue-duration">
+                    {item.duration ? formatTime(item.duration) : ""}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
       </div>
     </section>
   );

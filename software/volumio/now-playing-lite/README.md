@@ -1,10 +1,11 @@
-# now-playing-lite — fast touch Now Playing UI
+# now-playing-lite — fast touch Now Playing + queue UI
 
 A small React app that replaces the heavy AngularJS Volumio UI **only on the
 touch screen**. It shows the current track, album art, seek bar, transport
-buttons and volume, and its **Cola** button opens Volumio's **native play
-queue** embedded in the same page (with a back button, so the touch flow is not
-one-way).
+buttons and volume, plus a **Cola** screen with the play queue in the same
+visual style. The Cola button opens `/queue`; the back button returns to `/`.
+Both screens are real routes handled by React Router, so they can also be
+opened by path (including the physical open/close-queue key).
 
 Phones and other browsers are untouched: `http://<jukebox>/` and
 `http://<jukebox>:3000/` keep serving normal Volumio. The kiosk URL is changed
@@ -13,8 +14,8 @@ it if the Touch Display plugin rewrites `/opt/volumiokiosk.sh`.
 
 ## Why it is fast
 
-- Static production bundle built with Vite: one ~150 kB JS file and ~7 kB CSS
-  (about 50 kB + 2 kB gzipped), no router, no UI framework beyond React.
+- Static production bundle built with Vite: one ~177 kB JS file and ~9 kB CSS
+  (about 58 kB + 2.5 kB gzipped), with React Router but no other UI framework.
 - No external fonts, icon fonts, images or CDN requests. Icons are inline SVG.
 - No `backdrop-filter` / `filter: blur()`; the album-art ambient background is
   a cheap low-opacity image, not a blurred layer.
@@ -112,8 +113,9 @@ before deleting the app.
 | Previous / next | `?cmd=prev`, `?cmd=next` |
 | Seek | `?cmd=seek&position=<seconds>` |
 | Volume / mute | `?cmd=volume&volume=<0-100>` / `mute` / `unmute` |
+| Queue | `GET /api/v1/getQueue` (poll 5 s while the queue screen is open) |
+| Play a queue item | `GET /api/v1/commands/?cmd=play&N=<index>` |
 | Album art | `state.albumart` relative to `http://localhost:3000` |
-| Native queue | `http://localhost:3000/queue` (embedded iframe) |
 
 The API is reached directly (Volumio sends `Access-Control-Allow-Origin: *`), so
 there is no proxy in the middle.
@@ -123,15 +125,16 @@ there is no proxy in the middle.
 - **Pot overlay**: balance / bass / treble changes still show a small on-screen
   toast, fed by the existing `jukebox-overlay` SSE stream on port 3210.
 - **Keyboard navigation**: the keyboard's open/close-queue command is listened
-  to on the existing `jukebox-ui-nav` SSE stream (port 3211), so the physical
-  key still toggles the queue. Favourite-key handling is native-UI-only and is
-  not implemented here.
+  to on the existing `jukebox-ui-nav` SSE stream (port 3211) and translated to
+  `navigate("/queue")` / `navigate("/")`, so the physical key still toggles the
+  queue. Favourite-key handling is native-UI-only and is not implemented here.
 
 ## Notes / caveats
 
-- The queue is Volumio's real native screen, not a copy: it is an iframe of
-  `http://localhost:3000/queue`. It loads only when opened, so it does not slow
-  down the Now Playing screen. The top bar keeps a back button.
+- The queue screen is served at `/queue`; the Python server falls back to
+  `index.html` for extension-less paths, so a direct load or reload of
+  `http://localhost:3212/queue` works. Tapping a row plays that queue index;
+  the current row is highlighted and scrolled into view.
 - The app binds to `127.0.0.1` only. If you ever want to open the lite UI from
   a phone, change `JNP_HOST` in the unit; the default keeps phones on normal
   Volumio.

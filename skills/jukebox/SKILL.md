@@ -423,13 +423,14 @@ states above.
   to switch between the now-playing home and the play queue. Used by the
   keyboard's open/close key; separate from `pot-overlay` on purpose.
   Install with `software/volumio/ui-nav/deploy.sh install`.
-- `software/volumio/now-playing-lite/` — fast React + Vite Now Playing screen for
-  the touch display only (port 3212, `jukebox-now-playing-lite.service`). Built
-  with Yarn at install time from `web/`; polls `/api/v1/getState` and uses the
-  normal command API. Its Cola button embeds Volumio's native `/queue` screen
-  with a back button. The installer sets `JUKEBOX_UI_KIOSK_URL` in
-  `/usr/local/jukebox-ui/config.env`; phones still get normal Volumio at
-  `http://<jukebox>/`. Install with
+- `software/volumio/now-playing-lite/` — fast React + Vite Now Playing and queue
+  screens for the touch display only (port 3212,
+  `jukebox-now-playing-lite.service`). Built with Yarn at install time from
+  `web/`; polls `/api/v1/getState` and `/api/v1/getQueue`, uses React Router
+  paths `/` and `/queue`, and plays queue rows with `cmd=play&N=<index>`. The
+  physical open/close-queue key is translated to those paths. The installer
+  sets `JUKEBOX_UI_KIOSK_URL` in `/usr/local/jukebox-ui/config.env`; phones
+  still get normal Volumio at `http://<jukebox>/`. Install with
   `software/volumio/now-playing-lite/deploy.sh install` (after ui-boost).
 - `software/jukebox-keyboard/` — `jukebox-keyboard.service`: reads the
   KeyboardArduino's key events (`DOWN`/`UP`/`PRESS`/`LONG_PRESS`/`PRESSED`) and on

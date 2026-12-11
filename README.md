@@ -55,7 +55,7 @@ software/volumio/              # Volumio flavour (the live box)
 │       ├── ui-nav.js           # injected client; drives the UI's $state
 │       ├── apply.sh            # (re)inject the loader into the UI pages
 │       └── uninject.py         # strip the loader on uninstall
-├── now-playing-lite/           # fast touch Now Playing UI (React + Vite)
+├── now-playing-lite/           # fast touch Now Playing + queue UI (React + Vite)
 │   ├── deploy.sh / install.sh / uninstall.sh  # build + ship over SSH
 │   ├── files/                  # server + systemd unit (port 3212)
 │   └── web/                    # React app, built with Yarn at install
@@ -429,7 +429,7 @@ If `sudo` on the box needs a password, add `-p <password>` or export
 | `software/jukebox-pots` | `jukebox-pots.service` (volume/balance/tone from the Arduino; power button halts the Pi, on by default) |
 | `software/jukebox-keyboard` | `jukebox-keyboard.service` (play/pause/stop/prev/next/mute/clear/save-queue, favourite, open/close the queue view) |
 | `software/volumio/ui-boost` | Volumio-only touch UI performance fixes |
-| `software/volumio/now-playing-lite` | Fast React Now Playing screen for the touch display; kiosk-only, phones keep normal Volumio |
+| `software/volumio/now-playing-lite` | Fast React Now Playing + queue screens for the touch display; kiosk-only, phones keep normal Volumio |
 
 ## Safety notice
 

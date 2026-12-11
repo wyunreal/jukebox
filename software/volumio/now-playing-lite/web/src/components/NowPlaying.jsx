@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { albumArtUrl, queueUrl } from "../lib/volumio.js";
+import { Link } from "react-router-dom";
+import { albumArtUrl } from "../lib/volumio.js";
 import { formatTime } from "../lib/format.js";
 import { SeekBar } from "./SeekBar.jsx";
 import { VolumeControl } from "./VolumeControl.jsx";
@@ -19,15 +20,7 @@ function stateLabel(state) {
   return "Detenido";
 }
 
-export function NowPlaying({
-  state,
-  error,
-  elapsed,
-  duration,
-  actions,
-  hidden,
-  onOpenQueue,
-}) {
+export function NowPlaying({ state, error, elapsed, duration, actions }) {
   const art = albumArtUrl(state?.albumart);
   const [artFailed, setArtFailed] = useState(false);
   useEffect(() => setArtFailed(false), [art]);
@@ -42,7 +35,7 @@ export function NowPlaying({
     .join(" · ");
 
   return (
-    <section className={`now-playing${hidden ? " is-hidden" : ""}`} aria-hidden={hidden}>
+    <section className="now-playing">
       <div
         className="ambient"
         style={art ? { backgroundImage: `url("${art}")` } : undefined}
@@ -50,17 +43,10 @@ export function NowPlaying({
 
       <header className="now-top">
         <span className="eyebrow">{stateLabel(state)}</span>
-        <a
-          className="queue-link"
-          href={queueUrl()}
-          onClick={(event) => {
-            event.preventDefault();
-            onOpenQueue();
-          }}
-        >
+        <Link className="queue-link" to="/queue">
           <QueueIcon />
           <span>Cola</span>
-        </a>
+        </Link>
       </header>
 
       <div className="now-main">

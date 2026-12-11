@@ -202,6 +202,12 @@ cmd_verify() {
     fail "web index not served"; rc=$((rc + 1))
   fi
 
+  if curl -fsS "http://localhost:$PORT/queue" 2>/dev/null | grep -q 'id="root"'; then
+    ok "queue route served (SPA fallback)"
+  else
+    fail "queue route not served"; rc=$((rc + 1))
+  fi
+
   local asset
   asset="$(curl -fsS "http://localhost:$PORT/" 2>/dev/null \
     | grep -oE 'assets/index-[^"]+\.js' | head -1 || true)"

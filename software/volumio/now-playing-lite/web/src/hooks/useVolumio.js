@@ -58,6 +58,16 @@ export function useVolumio() {
   const next = useCallback(() => run("next"), [run]);
   const prev = useCallback(() => run("prev"), [run]);
 
+  const playAt = useCallback(
+    (index) =>
+      run("play", { N: index }, (previous) => ({
+        ...previous,
+        position: index,
+        status: "play",
+      })),
+    [run],
+  );
+
   const seek = useCallback(
     (seconds) => {
       const position = Math.max(0, Math.round(seconds));
@@ -95,6 +105,6 @@ export function useVolumio() {
     state,
     error,
     refresh,
-    actions: { toggle, next, prev, seek, setVolume, toggleMute },
+    actions: { toggle, next, prev, playAt, seek, setVolume, toggleMute },
   };
 }

@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { NowPlaying } from "./components/NowPlaying.jsx";
 import { QueueView } from "./components/QueueView.jsx";
 import { PotToast } from "./components/PotToast.jsx";
@@ -9,33 +10,47 @@ import { useNavCommands, usePotToast } from "./hooks/useBoxEvents.js";
 export default function App() {
   const { state, error, actions } = useVolumio();
   const { elapsed, duration } = useElapsed(state);
-  const [queueOpen, setQueueOpen] = useState(
-    () => new URLSearchParams(window.location.search).get("queue") === "1",
-  );
   const potToast = usePotToast();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const pathRef = useRef(location.pathname);
 
-  const openQueue = useCallback(() => setQueueOpen(true), []);
-  const closeQueue = useCallback(() => setQueueOpen(false), []);
+  useEffect(() => {
+    pathRef.current = location.pathname;
+  }, [location.pathname]);
 
-  const handleNav = useCallback((view) => {
-    if (view === "home") setQueueOpen(false);
-    else if (view === "queue") setQueueOpen(true);
-    else if (view === "toggle") setQueueOpen((open) => !open);
-  }, []);
+  const handleNav = useCallback(
+    (view) => {
+      if (view === "home") {
+        navigate("/");
+      } else if (view === "queue") {
+        navigate("/queue");
+      } else if (view === "toggle") {
+        navigate(pathRef.current.startsWith("/queue") ? "/" : "/queue");
+      }
+    },
+    [navigate],
+  );
   useNavCommands(handleNav);
 
   return (
     <main className="app">
-      <NowPlaying
-        state={state}
-        error={error}
-        elapsed={elapsed}
-        duration={duration}
-        actions={actions}
-        hidden={queueOpen}
-        onOpenQueue={openQueue}
-      />
-      {queueOpen ? <QueueView onClose={closeQueue} /> : null}
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <NowPlaying
+              state={state}
+              error={error}
+              elapsed={elapsed}
+              duration={duration}
+              actions={actions}
+            />
+          }
+        />
+        <Route path="/queue" element={<QueueView state={state} actions={actions} />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
       <PotToast message={potToast} />
     </main>
   );

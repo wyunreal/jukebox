@@ -8,8 +8,8 @@
 (function () {
   "use strict";
   /* This overlay belongs to the top-level Volumio UI. When that UI is embedded
-     in another app (for example the lite Now Playing queue iframe), the parent
-     provides its own overlay; do not draw a second one over the embedded page. */
+     in another app, the parent provides its own overlay; do not draw a second
+     one over the embedded page. */
   if (window.top !== window.self) return;
   if (window.__jkOverlayLoaded) return;
   window.__jkOverlayLoaded = true;

@@ -31,6 +31,11 @@ export async function getState() {
   return response.json();
 }
 
+export async function getQueue() {
+  const response = await request("/api/v1/getQueue");
+  return response.json();
+}
+
 export async function sendCommand(cmd, params = {}) {
   const query = new URLSearchParams({ cmd, ...params });
   try {
@@ -44,8 +49,4 @@ export function albumArtUrl(path) {
   if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
   return `${VOLUMIO_BASE}${path.startsWith("/") ? "" : "/"}${path}`;
-}
-
-export function queueUrl() {
-  return `${VOLUMIO_BASE}/queue`;
 }
