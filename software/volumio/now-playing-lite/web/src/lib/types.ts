@@ -12,6 +12,9 @@ export interface VolumioState {
   duration?: number;
   volume?: string | number;
   mute?: boolean;
+  random?: boolean;
+  repeat?: boolean;
+  repeatSingle?: boolean;
   disableUiControls?: boolean;
   disableVolumeControl?: boolean;
   [key: string]: unknown;
@@ -103,4 +106,6 @@ export interface VolumioActions {
   seek: (seconds: number) => Promise<Response | null>;
   setVolume: (value: number) => Promise<Response | null>;
   toggleMute: () => Promise<Response | null>;
+  toggleShuffle: () => Promise<Response | null>;
+  toggleRepeat: () => Promise<Response | null>;
 }

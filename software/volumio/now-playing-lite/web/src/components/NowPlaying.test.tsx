@@ -42,6 +42,9 @@ const playingState: VolumioState = {
   service: "mpd",
   volume: "50",
   mute: false,
+  random: false,
+  repeat: false,
+  repeatSingle: false,
   position: 0,
   seek: 10000,
   duration: 100,
@@ -55,6 +58,12 @@ describe("NowPlaying", () => {
     expect(screen.getByRole("button", { name: "Reproducir" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Pista anterior" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Pista siguiente" })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Activar reproducción aleatoria" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Activar repetición" }),
+    ).toBeDisabled();
     expect(screen.getByRole("slider", { name: "Volumen" })).toBeDisabled();
   });
 
@@ -138,11 +147,40 @@ describe("NowPlaying", () => {
     expect(next).toHaveBeenCalled();
   });
 
+  it("toggles shuffle and repeat and exposes their pressed state", () => {
+    const toggleShuffle = vi.fn();
+    const toggleRepeat = vi.fn();
+    const { container } = renderNowPlaying({
+      state: { ...playingState, random: true, repeat: false },
+      actions: { toggleShuffle, toggleRepeat },
+    });
+
+    const shuffle = screen.getByRole("button", {
+      name: "Desactivar reproducción aleatoria",
+    });
+    expect(shuffle).toHaveClass("is-active");
+    expect(shuffle).toHaveAttribute("aria-pressed", "true");
+
+    const repeat = screen.getByRole("button", { name: "Activar repetición" });
+    expect(repeat).not.toHaveClass("is-active");
+    expect(repeat).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(shuffle);
+    fireEvent.click(repeat);
+    expect(toggleShuffle).toHaveBeenCalledTimes(1);
+    expect(toggleRepeat).toHaveBeenCalledTimes(1);
+    expect(container.querySelectorAll(".secondary-button")).toHaveLength(2);
+  });
+
   it("honours disableUiControls and disableVolumeControl", () => {
     const controls = renderNowPlaying({
       state: { ...playingState, disableUiControls: true },
     });
     expect(screen.getByRole("button", { name: "Pausar" })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Activar reproducción aleatoria" }),
+    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Activar repetición" })).toBeDisabled();
     expect(screen.getByRole("slider", { name: "Volumen" })).toBeDisabled();
     controls.unmount();
 

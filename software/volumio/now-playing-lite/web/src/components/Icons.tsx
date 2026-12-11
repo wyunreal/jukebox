@@ -11,6 +11,8 @@ export {
   PlusIcon,
   PreviousIcon,
   QueueIcon,
+  RepeatIcon,
+  ShuffleIcon,
   TrashIcon,
   VolumeIcon,
 } from "../design-system/Icons";

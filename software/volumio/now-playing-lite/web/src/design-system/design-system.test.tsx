@@ -145,6 +145,8 @@ describe("design system primitives", () => {
   it("renders every icon button variant with its state", () => {
     const actions = {
       transport: vi.fn(),
+      secondary: vi.fn(),
+      active: vi.fn(),
       mute: vi.fn(),
       primary: vi.fn(),
       danger: vi.fn(),
@@ -157,6 +159,20 @@ describe("design system primitives", () => {
           label="Transporte"
           icon={<MusicIcon />}
           onClick={actions.transport}
+        />
+        <IconButton
+          variant="secondary"
+          label="Aleatorio"
+          icon={<MusicIcon />}
+          onClick={actions.secondary}
+          pressed={false}
+        />
+        <IconButton
+          variant="secondary"
+          label="Repetir"
+          icon={<MusicIcon />}
+          onClick={actions.active}
+          pressed
         />
         <IconButton
           variant="mute"
@@ -194,6 +210,20 @@ describe("design system primitives", () => {
     expect(screen.getByRole("button", { name: "Transporte" })).toHaveClass(
       "icon-button",
     );
+    expect(screen.getByRole("button", { name: "Aleatorio" })).toHaveClass(
+      "secondary-button",
+    );
+    expect(screen.getByRole("button", { name: "Aleatorio" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(screen.getByRole("button", { name: "Repetir" })).toHaveClass(
+      "is-active",
+    );
+    expect(screen.getByRole("button", { name: "Repetir" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     expect(screen.getByRole("button", { name: "Silenciar" })).toHaveClass(
       "icon-button",
       "mute-button",
@@ -218,6 +248,8 @@ describe("design system primitives", () => {
       if (!button.hasAttribute("disabled")) fireEvent.click(button);
     }
     expect(actions.transport).toHaveBeenCalledTimes(1);
+    expect(actions.secondary).toHaveBeenCalledTimes(1);
+    expect(actions.active).toHaveBeenCalledTimes(1);
     expect(actions.mute).not.toHaveBeenCalled();
     expect(actions.primary).toHaveBeenCalledTimes(1);
     expect(actions.danger).toHaveBeenCalledTimes(1);

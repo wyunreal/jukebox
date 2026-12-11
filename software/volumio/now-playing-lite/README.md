@@ -2,7 +2,8 @@
 
 A small React app that replaces the heavy AngularJS Volumio UI **only on the
 touch screen**. It shows the current track, album art, seek bar, transport
-buttons and volume, plus two full screens in the same visual style:
+buttons, shuffle/repeat toggles and volume, plus two full screens in the same
+visual style:
 
 - **Cola** (`/queue`): the play queue; tap a row to play that index. Its
   header has icon buttons to add an album (`/library/add`) and to clear the
@@ -152,6 +153,8 @@ before deleting the app.
 | Play/pause | `GET /api/v1/commands/?cmd=toggle` |
 | Previous / next | `?cmd=prev`, `?cmd=next` |
 | Seek | `?cmd=seek&position=<seconds>` |
+| Shuffle | `?cmd=random&value=true` / `false` |
+| Repeat | `?cmd=repeat&value=true` / `false` |
 | Volume / mute | `?cmd=volume&volume=<0-100>` / `mute` / `unmute` |
 | Queue | `GET /api/v1/getQueue` (poll 5 s while the queue screen is open) |
 | Play a queue item | `GET /api/v1/commands/?cmd=play&N=<index>` |

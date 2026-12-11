@@ -13,6 +13,8 @@ import {
   PlusIcon,
   PreviousIcon,
   QueueIcon,
+  RepeatIcon,
+  ShuffleIcon,
   TrashIcon,
   VolumeIcon,
 } from "./Icons";
@@ -30,6 +32,8 @@ const icons = {
   PlusIcon,
   PreviousIcon,
   QueueIcon,
+  RepeatIcon,
+  ShuffleIcon,
   TrashIcon,
   VolumeIcon,
 };

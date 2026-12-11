@@ -12,8 +12,10 @@ import {
   PreviousIcon,
   NextIcon,
   QueueIcon,
+  RepeatIcon,
   Screen,
   SeekBar,
+  ShuffleIcon,
   StatusMessage,
   VolumeControl,
 } from "../design-system";
@@ -40,6 +42,8 @@ export function NowPlaying({
 }) {
   const art = albumArtUrl(state?.albumart);
   const playing = state?.status === "play";
+  const shuffle = Boolean(state?.random);
+  const repeat = Boolean(state?.repeat);
   const volume = Number.parseInt(String(state?.volume ?? ""), 10) || 0;
   const disableTransport = !state || Boolean(state.disableUiControls);
   const disableVolume = disableTransport || Boolean(state.disableVolumeControl);
@@ -95,7 +99,28 @@ export function NowPlaying({
         </div>
 
         <div className="controls-row">
-          <span className="controls-spacer" aria-hidden="true" />
+          <div className="secondary-controls">
+            <IconButton
+              variant="secondary"
+              label={
+                shuffle
+                  ? "Desactivar reproducción aleatoria"
+                  : "Activar reproducción aleatoria"
+              }
+              icon={<ShuffleIcon />}
+              onClick={actions.toggleShuffle}
+              disabled={disableTransport}
+              pressed={shuffle}
+            />
+            <IconButton
+              variant="secondary"
+              label={repeat ? "Desactivar repetición" : "Activar repetición"}
+              icon={<RepeatIcon />}
+              onClick={actions.toggleRepeat}
+              disabled={disableTransport}
+              pressed={repeat}
+            />
+          </div>
           <div className="transport">
             <IconButton
               variant="transport"

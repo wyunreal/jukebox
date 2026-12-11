@@ -176,6 +176,40 @@ describe("useVolumio", () => {
     expect(result.current.state!.mute).toBe(false);
   });
 
+  it("toggles shuffle and repeat explicitly and optimistically", async () => {
+    const { result } = await renderLoaded();
+
+    await act(async () => {
+      await result.current.actions.toggleShuffle();
+    });
+    expect(sendCommand).toHaveBeenLastCalledWith("random", { value: "true" });
+    expect(result.current.state).toMatchObject({ random: true });
+
+    await act(async () => {
+      await result.current.actions.toggleShuffle();
+    });
+    expect(sendCommand).toHaveBeenLastCalledWith("random", { value: "false" });
+    expect(result.current.state).toMatchObject({ random: false });
+
+    await act(async () => {
+      await result.current.actions.toggleRepeat();
+    });
+    expect(sendCommand).toHaveBeenLastCalledWith("repeat", { value: "true" });
+    expect(result.current.state).toMatchObject({
+      repeat: true,
+      repeatSingle: false,
+    });
+
+    await act(async () => {
+      await result.current.actions.toggleRepeat();
+    });
+    expect(sendCommand).toHaveBeenLastCalledWith("repeat", { value: "false" });
+    expect(result.current.state).toMatchObject({
+      repeat: false,
+      repeatSingle: false,
+    });
+  });
+
   it("starts an album and resets the playback position", async () => {
     const { result } = await renderLoaded();
     let success = false;

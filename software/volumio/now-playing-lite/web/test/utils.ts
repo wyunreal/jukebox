@@ -13,6 +13,12 @@ export function makeActions(overrides: Partial<VolumioActions> = {}): VolumioAct
     seek: vi.fn<VolumioActions["seek"]>().mockResolvedValue(null),
     setVolume: vi.fn<VolumioActions["setVolume"]>().mockResolvedValue(null),
     toggleMute: vi.fn<VolumioActions["toggleMute"]>().mockResolvedValue(null),
+    toggleShuffle: vi
+      .fn<VolumioActions["toggleShuffle"]>()
+      .mockResolvedValue(null),
+    toggleRepeat: vi
+      .fn<VolumioActions["toggleRepeat"]>()
+      .mockResolvedValue(null),
     ...overrides,
   };
 }

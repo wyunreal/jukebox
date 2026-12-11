@@ -159,6 +159,12 @@ describe("page snapshots", () => {
       snap(container);
     });
 
+    it("renders active shuffle and repeat toggles", () => {
+      setState({ ...playingState, random: true, repeat: true });
+      const { container } = renderPage("/");
+      snap(container);
+    });
+
     it("renders the artwork fallback", () => {
       setState(playingState);
       const { container } = renderPage("/");

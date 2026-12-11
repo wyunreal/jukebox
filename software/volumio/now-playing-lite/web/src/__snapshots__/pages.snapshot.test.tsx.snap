@@ -2395,10 +2395,44 @@ exports[`page snapshots > Now Playing > renders a paused track 1`] = `
         <div
           class="controls-row"
         >
-          <span
-            aria-hidden="true"
-            class="controls-spacer"
-          />
+          <div
+            class="secondary-controls"
+          >
+            <button
+              aria-label="Activar reproducción aleatoria"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Activar repetición"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"
+                />
+              </svg>
+            </button>
+          </div>
           <div
             class="transport"
           >
@@ -2628,10 +2662,44 @@ exports[`page snapshots > Now Playing > renders a playing track 1`] = `
         <div
           class="controls-row"
         >
-          <span
-            aria-hidden="true"
-            class="controls-spacer"
-          />
+          <div
+            class="secondary-controls"
+          >
+            <button
+              aria-label="Activar reproducción aleatoria"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Activar repetición"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"
+                />
+              </svg>
+            </button>
+          </div>
           <div
             class="transport"
           >
@@ -2866,10 +2934,46 @@ exports[`page snapshots > Now Playing > renders a stopped track with an offline 
         <div
           class="controls-row"
         >
-          <span
-            aria-hidden="true"
-            class="controls-spacer"
-          />
+          <div
+            class="secondary-controls"
+          >
+            <button
+              aria-label="Activar reproducción aleatoria"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Activar repetición"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"
+                />
+              </svg>
+            </button>
+          </div>
           <div
             class="transport"
           >
@@ -2949,6 +3053,273 @@ exports[`page snapshots > Now Playing > renders a stopped track with an offline 
               aria-label="Volumen"
               class="volume-slider"
               disabled=""
+              max="100"
+              min="0"
+              step="1"
+              type="range"
+              value="50"
+            />
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Now Playing > renders active shuffle and repeat toggles 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      class="now-playing"
+    >
+      <div
+        class="ambient"
+        style="background-image: url("http://localhost:3000/albumart/one.jpg");"
+      />
+      <header
+        class="now-top"
+      >
+        <span
+          class="eyebrow"
+        >
+          Reproduciendo
+        </span>
+        <div
+          class="top-actions"
+        >
+          <a
+            class="top-link"
+            href="/library"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M8 5v14l11-7z"
+              />
+            </svg>
+            <span>
+              Abrir
+            </span>
+          </a>
+          <a
+            class="top-link"
+            href="/queue"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm11 0v6l6-3z"
+              />
+            </svg>
+            <span>
+              Cola
+            </span>
+          </a>
+        </div>
+      </header>
+      <div
+        class="now-main"
+      >
+        <div
+          class="cover has-art"
+        >
+          <img
+            alt=""
+            draggable="false"
+            src="http://localhost:3000/albumart/one.jpg"
+          />
+        </div>
+        <div
+          class="track"
+        >
+          <h1
+            title="One"
+          >
+            One
+          </h1>
+          <p
+            class="artist"
+          >
+            Metallica
+          </p>
+          <p
+            class="album"
+          >
+            ...And Justice for All
+          </p>
+          <p
+            class="format"
+          >
+            FLAC · MPD
+          </p>
+        </div>
+      </div>
+      <footer
+        class="now-bottom"
+      >
+        <div
+          class="seek-row"
+        >
+          <span
+            class="time"
+          >
+            0:00
+          </span>
+          <div
+            aria-disabled="true"
+            aria-label="Posición de la canción"
+            aria-valuemax="0"
+            aria-valuemin="0"
+            aria-valuenow="0"
+            class="seek is-disabled"
+            role="slider"
+            tabindex="-1"
+          >
+            <div
+              class="seek-track"
+            >
+              <div
+                class="seek-fill"
+                style="width: 0%;"
+              />
+              <div
+                class="seek-thumb"
+                style="left: 0%;"
+              />
+            </div>
+          </div>
+          <span
+            class="time end"
+          >
+            0:00
+          </span>
+        </div>
+        <div
+          class="controls-row"
+        >
+          <div
+            class="secondary-controls"
+          >
+            <button
+              aria-label="Desactivar reproducción aleatoria"
+              aria-pressed="true"
+              class="icon-button secondary-button is-active"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Desactivar repetición"
+              aria-pressed="true"
+              class="icon-button secondary-button is-active"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="transport"
+          >
+            <button
+              aria-label="Pista anterior"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 6h2v12H6zm3.5 6L18 6v12z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pausar"
+              class="play-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 5h4v14H6zm8 0h4v14h-4z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pista siguiente"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="volume"
+          >
+            <button
+              aria-label="Silenciar"
+              class="icon-button mute-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"
+                />
+              </svg>
+            </button>
+            <input
+              aria-label="Volumen"
+              class="volume-slider"
               max="100"
               min="0"
               step="1"
@@ -3109,10 +3480,44 @@ exports[`page snapshots > Now Playing > renders the artwork fallback 1`] = `
         <div
           class="controls-row"
         >
-          <span
-            aria-hidden="true"
-            class="controls-spacer"
-          />
+          <div
+            class="secondary-controls"
+          >
+            <button
+              aria-label="Activar reproducción aleatoria"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Activar repetición"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"
+                />
+              </svg>
+            </button>
+          </div>
           <div
             class="transport"
           >
@@ -3342,10 +3747,44 @@ exports[`page snapshots > Now Playing > renders the pot overlay over Now Playing
         <div
           class="controls-row"
         >
-          <span
-            aria-hidden="true"
-            class="controls-spacer"
-          />
+          <div
+            class="secondary-controls"
+          >
+            <button
+              aria-label="Activar reproducción aleatoria"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Activar repetición"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"
+                />
+              </svg>
+            </button>
+          </div>
           <div
             class="transport"
           >
@@ -3579,10 +4018,46 @@ exports[`page snapshots > Now Playing > renders while connecting 1`] = `
         <div
           class="controls-row"
         >
-          <span
-            aria-hidden="true"
-            class="controls-spacer"
-          />
+          <div
+            class="secondary-controls"
+          >
+            <button
+              aria-label="Activar reproducción aleatoria"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Activar repetición"
+              aria-pressed="false"
+              class="icon-button secondary-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"
+                />
+              </svg>
+            </button>
+          </div>
           <div
             class="transport"
           >

@@ -148,6 +148,23 @@ export function useVolumio() {
     [run, state?.mute],
   );
 
+  const toggleShuffle = useCallback(() => {
+    const next = !state?.random;
+    return run("random", { value: String(next) }, (previous) => ({
+      ...previous,
+      random: next,
+    }));
+  }, [run, state?.random]);
+
+  const toggleRepeat = useCallback(() => {
+    const next = !state?.repeat;
+    return run("repeat", { value: String(next) }, (previous) => ({
+      ...previous,
+      repeat: next,
+      repeatSingle: false,
+    }));
+  }, [run, state?.repeat]);
+
   return {
     state,
     error,
@@ -163,6 +180,8 @@ export function useVolumio() {
       seek,
       setVolume,
       toggleMute,
+      toggleShuffle,
+      toggleRepeat,
     },
   };
 }
