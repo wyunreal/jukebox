@@ -525,6 +525,8 @@ button {
 }
 
 .queue-body {
+  flex: 1;
+  min-width: 0;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
@@ -745,8 +747,15 @@ button {
   white-space: nowrap;
 }
 
+.screen-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
 .library-scroll {
   flex: 1;
+  min-width: 0;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
@@ -898,6 +907,54 @@ button {
   color: #ffb4a8;
   font-size: 16px;
   text-align: center;
+}
+
+.scroll-pager {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 72px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.scroll-pager.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scroll-pager button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(20, 21, 19, 0.9);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  color: var(--text);
+  touch-action: manipulation;
+}
+
+.scroll-pager button:active:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #07140d;
+}
+
+.scroll-pager button:disabled {
+  opacity: 0.3;
+}
+
+.scroll-pager button svg {
+  width: 30px;
+  height: 30px;
 }
 
 .library-busy {

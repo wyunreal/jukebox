@@ -78,6 +78,22 @@ export function ChevronRightIcon() {
   );
 }
 
+export function ChevronUpIcon() {
+  return (
+    <Svg>
+      <path d="M12 6 5 14h14z" />
+    </Svg>
+  );
+}
+
+export function ChevronDownIcon() {
+  return (
+    <Svg>
+      <path d="M12 18 5 10h14z" />
+    </Svg>
+  );
+}
+
 export function MusicIcon() {
   return (
     <Svg>

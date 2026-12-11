@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { albumArtUrl } from "../lib/volumio.js";
 import { formatTime } from "../lib/format.js";
 import { useQueue } from "../hooks/useQueue.js";
+import { ScrollPager } from "./ScrollPager.jsx";
 import { BackIcon, MusicIcon, PlayIcon } from "./Icons.jsx";
 
 function QueueArt({ path, current }) {
@@ -36,6 +37,7 @@ function QueueArt({ path, current }) {
 
 export function QueueView({ state, actions }) {
   const { queue, loading, error } = useQueue();
+  const scrollRef = useRef(null);
   const currentRef = useRef(null);
   const current = Number.isInteger(state?.position) ? state.position : -1;
   const ambient = albumArtUrl(state?.albumart);
@@ -63,46 +65,58 @@ export function QueueView({ state, actions }) {
         <span className="top-count">{countLabel}</span>
       </header>
 
-      <div className="queue-body">
-        {loading && queue.length === 0 ? (
-          <p className="queue-status">Cargando cola…</p>
-        ) : null}
-        {!loading && error && queue.length === 0 ? (
-          <p className="queue-status">No se pudo cargar la cola</p>
-        ) : null}
-        {!loading && !error && queue.length === 0 ? (
-          <p className="queue-status">La cola está vacía</p>
-        ) : null}
+      <div className="screen-content">
+        <div className="queue-body" ref={scrollRef}>
+          {loading && queue.length === 0 ? (
+            <p className="queue-status">Cargando cola…</p>
+          ) : null}
+          {!loading && error && queue.length === 0 ? (
+            <p className="queue-status">No se pudo cargar la cola</p>
+          ) : null}
+          {!loading && !error && queue.length === 0 ? (
+            <p className="queue-status">La cola está vacía</p>
+          ) : null}
 
-        {queue.length > 0 ? (
-          <div className="queue-list">
-            {queue.map((item, index) => {
-              const isCurrent = index === current;
-              const subtitle = [item.artist, item.album].filter(Boolean).join(" · ");
-              return (
-                <button
-                  key={`${item.uri || item.name || "track"}-${index}`}
-                  type="button"
-                  ref={isCurrent ? currentRef : null}
-                  className={`queue-row${isCurrent ? " is-current" : ""}`}
-                  onClick={() => actions.playAt(index)}
-                  aria-current={isCurrent ? "true" : undefined}
-                  aria-label={`Reproducir ${item.name || item.title || "pista"} desde la cola`}
-                >
-                  <span className="queue-number">{index + 1}</span>
-                  <QueueArt path={item.albumart} current={isCurrent} />
-                  <span className="queue-text">
-                    <span className="queue-title">{item.name || item.title || "Pista"}</span>
-                    {subtitle ? <span className="queue-subtitle">{subtitle}</span> : null}
-                  </span>
-                  <span className="queue-duration">
-                    {item.duration ? formatTime(item.duration) : ""}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
+          {queue.length > 0 ? (
+            <div className="queue-list">
+              {queue.map((item, index) => {
+                const isCurrent = index === current;
+                const subtitle = [item.artist, item.album]
+                  .filter(Boolean)
+                  .join(" · ");
+                return (
+                  <button
+                    key={`${item.uri || item.name || "track"}-${index}`}
+                    type="button"
+                    ref={isCurrent ? currentRef : null}
+                    className={`queue-row${isCurrent ? " is-current" : ""}`}
+                    onClick={() => actions.playAt(index)}
+                    aria-current={isCurrent ? "true" : undefined}
+                    aria-label={`Reproducir ${item.name || item.title || "pista"} desde la cola`}
+                  >
+                    <span className="queue-number">{index + 1}</span>
+                    <QueueArt path={item.albumart} current={isCurrent} />
+                    <span className="queue-text">
+                      <span className="queue-title">
+                        {item.name || item.title || "Pista"}
+                      </span>
+                      {subtitle ? (
+                        <span className="queue-subtitle">{subtitle}</span>
+                      ) : null}
+                    </span>
+                    <span className="queue-duration">
+                      {item.duration ? formatTime(item.duration) : ""}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
+        <ScrollPager
+          targetRef={scrollRef}
+          revision={`${queue.length}:${current}:${loading}:${Boolean(error)}`}
+        />
       </div>
     </section>
   );

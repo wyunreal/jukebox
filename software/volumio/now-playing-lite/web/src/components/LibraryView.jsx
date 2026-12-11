@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { albumArtUrl, artistArtUrl } from "../lib/volumio.js";
 import { useBrowse } from "../hooks/useBrowse.js";
+import { ScrollPager } from "./ScrollPager.jsx";
 import {
   BackIcon,
   ChevronRightIcon,
@@ -77,6 +78,7 @@ export function LibraryView({ state, actions }) {
   const [artist, setArtist] = useState(null);
   const [starting, setStarting] = useState(null);
   const [playError, setPlayError] = useState("");
+  const scrollRef = useRef(null);
 
   // albums:// is fast on this box; artists:// can block for many seconds. Build
   // the artist index from the album list and fetch artist art lazily instead.
@@ -114,6 +116,10 @@ export function LibraryView({ state, actions }) {
     ? albums.filter((album) => album.artist === artist.title)
     : albums;
   const visible = isArtistList ? artists : artistAlbums;
+
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [artist, tab]);
   const count = visible.length;
   const countLabel = loading
     ? ""
@@ -196,8 +202,9 @@ export function LibraryView({ state, actions }) {
           </div>
         ) : null}
 
-        <div className="library-scroll">
-          {loading ? <p className="library-status">Cargando biblioteca…</p> : null}
+        <div className="screen-content">
+          <div className="library-scroll" ref={scrollRef}>
+            {loading ? <p className="library-status">Cargando biblioteca…</p> : null}
           {!loading && error ? (
             <p className="library-status">No se pudo cargar la biblioteca</p>
           ) : null}
@@ -262,7 +269,12 @@ export function LibraryView({ state, actions }) {
             </div>
           ) : null}
 
-          {playError ? <p className="library-error">{playError}</p> : null}
+            {playError ? <p className="library-error">{playError}</p> : null}
+          </div>
+          <ScrollPager
+            targetRef={scrollRef}
+            revision={`${tab}:${artist?.title || ""}:${visible.length}:${loading}:${Boolean(error)}`}
+          />
         </div>
       </div>
 
