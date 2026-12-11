@@ -119,9 +119,8 @@ before deleting the app.
 | Volume / mute | `?cmd=volume&volume=<0-100>` / `mute` / `unmute` |
 | Queue | `GET /api/v1/getQueue` (poll 5 s while the queue screen is open) |
 | Play a queue item | `GET /api/v1/commands/?cmd=play&N=<index>` |
-| Library artists | `GET /api/v1/browse?uri=artists://` |
-| Library albums | `GET /api/v1/browse?uri=albums://` |
-| Albums of an artist | `GET /api/v1/browse?uri=artists://<artist>` |
+| Library | `GET /api/v1/browse?uri=albums://` (fast; artists are grouped from it) |
+| Artist art | `/albumart?web=<artist>//extralarge&icon=users` |
 | Play an album | `POST /api/v1/replaceAndPlay` with `{uri, service:"mpd"}` |
 | Album art | `state.albumart` relative to `http://localhost:3000` |
 
@@ -144,6 +143,11 @@ there is no proxy in the middle.
   load or reload works. Tapping a queue row plays that index; tapping an album
   replaces the queue with the album and starts playing it, then returns to Now
   Playing.
+- The library uses the fast `albums://` listing and groups it by artist in the
+  browser. On this box `artists://` blocks for more than 10 seconds, which
+  showed up as an endless "Cargando biblioteca…"; do not switch back to it.
+  Artist portraits come from the `/albumart` endpoint, with the initial letter
+  as fallback.
 - The app binds to `127.0.0.1` only. If you ever want to open the lite UI from
   a phone, change `JNP_HOST` in the unit; the default keeps phones on normal
   Volumio.

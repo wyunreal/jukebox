@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { albumArtUrl } from "../lib/volumio.js";
+import { albumArtUrl, artistArtUrl } from "../lib/volumio.js";
 import { useBrowse } from "../hooks/useBrowse.js";
 import {
   BackIcon,
@@ -58,10 +58,6 @@ function ArtistAvatar({ name, path }) {
   );
 }
 
-function isArtistItem(item) {
-  return item?.type === "folder" && Boolean(item.title);
-}
-
 function isAlbumItem(item) {
   return (
     item?.type === "folder" &&
@@ -82,36 +78,42 @@ export function LibraryView({ state, actions }) {
   const [starting, setStarting] = useState(null);
   const [playError, setPlayError] = useState("");
 
-  const uri = artist
-    ? artist.uri
-    : tab === "artists"
-      ? "artists://"
-      : "albums://";
-  const { items, loading, error } = useBrowse(uri);
+  // albums:// is fast on this box; artists:// can block for many seconds. Build
+  // the artist index from the album list and fetch artist art lazily instead.
+  const { items, loading, error } = useBrowse("albums://");
   const isArtistList = !artist && tab === "artists";
 
-  const artists = useMemo(
+  const albums = useMemo(
     () =>
       items
-        .filter(isArtistItem)
-        .sort((a, b) => a.title.localeCompare(b.title, "es")),
+        .filter(isAlbumItem)
+        .sort((a, b) => {
+          const byArtist = (a.artist || "").localeCompare(b.artist || "", "es");
+          if (byArtist) return byArtist;
+          const byYear = (a.year || "").localeCompare(b.year || "");
+          if (byYear) return byYear;
+          return (a.title || "").localeCompare(b.title || "", "es");
+        }),
     [items],
   );
 
-  const albums = useMemo(() => {
-    const list = items.filter(isAlbumItem);
-    return list.sort((a, b) => {
-      if (!artist) {
-        const byArtist = (a.artist || "").localeCompare(b.artist || "", "es");
-        if (byArtist) return byArtist;
-      }
-      const byYear = (a.year || "").localeCompare(b.year || "");
-      if (byYear) return byYear;
-      return (a.title || "").localeCompare(b.title || "", "es");
-    });
-  }, [items, artist]);
+  const artists = useMemo(() => {
+    const byName = new Map();
+    for (const album of albums) {
+      const name = album.artist;
+      const entry = byName.get(name);
+      if (entry) entry.count += 1;
+      else byName.set(name, { title: name, count: 1 });
+    }
+    return [...byName.values()].sort((a, b) =>
+      a.title.localeCompare(b.title, "es"),
+    );
+  }, [albums]);
 
-  const visible = isArtistList ? artists : albums;
+  const artistAlbums = artist
+    ? albums.filter((album) => album.artist === artist.title)
+    : albums;
+  const visible = isArtistList ? artists : artistAlbums;
   const count = visible.length;
   const countLabel = loading
     ? ""
@@ -218,10 +220,12 @@ export function LibraryView({ state, actions }) {
                         setPlayError("");
                       }}
                     >
-                      <ArtistAvatar name={item.title} path={item.albumart} />
+                      <ArtistAvatar name={item.title} path={artistArtUrl(item.title)} />
                       <span className="library-text">
                         <span className="library-title">{item.title}</span>
-                        <span className="library-subtitle">Ver álbumes</span>
+                        <span className="library-subtitle">
+                          {item.count === 1 ? "1 álbum" : `${item.count} álbumes`}
+                        </span>
                       </span>
                       <span className="library-action">
                         <ChevronRightIcon />

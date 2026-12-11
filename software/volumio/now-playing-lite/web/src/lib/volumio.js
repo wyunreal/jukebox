@@ -79,3 +79,9 @@ export function albumArtUrl(path) {
   if (/^https?:\/\//i.test(path)) return path;
   return `${VOLUMIO_BASE}${path.startsWith("/") ? "" : "/"}${path}`;
 }
+
+export function artistArtUrl(name) {
+  if (!name) return "";
+  const web = `${encodeURIComponent(name)}//extralarge`;
+  return `${VOLUMIO_BASE}/albumart?web=${web}&icon=users`;
+}

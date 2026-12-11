@@ -428,8 +428,9 @@ states above.
   `jukebox-now-playing-lite.service`). Built with Yarn at install time from
   `web/`; polls `/api/v1/getState` and `/api/v1/getQueue`, uses React Router
   paths `/`, `/queue` and `/library`, and plays queue rows with
-  `cmd=play&N=<index>`. The library browser walks `artists://` and `albums://`
-  through `/api/v1/browse`, and starts an album with `replaceAndPlay`. The
+  `cmd=play&N=<index>`. The library browser groups the fast `albums://` listing
+  by artist (the `artists://` browse can block for >10 s on this box), and
+  starts an album with `replaceAndPlay`. The
   physical open/close-queue key is translated to the queue paths. The installer
   sets `JUKEBOX_UI_KIOSK_URL` in `/usr/local/jukebox-ui/config.env`; phones
   still get normal Volumio at `http://<jukebox>/`. Install with
