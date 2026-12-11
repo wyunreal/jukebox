@@ -10,9 +10,11 @@ export function SeekBar({ elapsed, duration, onSeek, disabled }) {
   const barRef = useRef(null);
   const [dragRatio, setDragRatio] = useState(null);
   const available = duration > 0 && !disabled;
+  const elapsedRatio = duration > 0 ? elapsed / duration : 0;
   const ratio = available
-    ? Math.max(0, Math.min(1, (dragRatio ?? elapsed) / duration))
+    ? Math.max(0, Math.min(1, dragRatio ?? elapsedRatio))
     : 0;
+  const shownSeconds = dragRatio != null ? dragRatio * duration : elapsed;
 
   function handlePointerDown(event) {
     if (!available) return;
@@ -63,7 +65,7 @@ export function SeekBar({ elapsed, duration, onSeek, disabled }) {
       aria-label="Posición de la canción"
       aria-valuemin={0}
       aria-valuemax={Math.round(duration)}
-      aria-valuenow={Math.round(elapsed)}
+      aria-valuenow={Math.round(shownSeconds)}
       aria-disabled={!available}
       tabIndex={available ? 0 : -1}
       onPointerDown={handlePointerDown}
