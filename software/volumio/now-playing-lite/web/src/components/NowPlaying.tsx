@@ -1,18 +1,22 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { albumArtUrl } from "../lib/volumio";
 import { formatTime } from "../lib/format";
 import type { VolumioActions, VolumioState } from "../lib/types";
-import { SeekBar } from "./SeekBar";
-import { VolumeControl } from "./VolumeControl";
 import {
-  MusicIcon,
-  NextIcon,
-  PauseIcon,
+  Ambient,
+  CoverArt,
+  HeroHeader,
+  IconButton,
+  NavLinkButton,
   PlayIcon,
+  PauseIcon,
   PreviousIcon,
+  NextIcon,
   QueueIcon,
-} from "./Icons";
+  Screen,
+  SeekBar,
+  StatusMessage,
+  VolumeControl,
+} from "../design-system";
 
 function stateLabel(state: VolumioState | null): string {
   if (!state) return "Conectando";
@@ -35,9 +39,6 @@ export function NowPlaying({
   actions: VolumioActions;
 }) {
   const art = albumArtUrl(state?.albumart);
-  const [artFailed, setArtFailed] = useState(false);
-  useEffect(() => setArtFailed(false), [art]);
-
   const playing = state?.status === "play";
   const volume = Number.parseInt(String(state?.volume ?? ""), 10) || 0;
   const disableTransport = !state || Boolean(state.disableUiControls);
@@ -48,41 +49,36 @@ export function NowPlaying({
     .join(" · ");
 
   return (
-    <section className="now-playing">
-      <div
-        className="ambient"
-        style={art ? { backgroundImage: `url("${art}")` } : undefined}
+    <Screen layout="now-playing">
+      <Ambient art={art} />
+
+      <HeroHeader
+        eyebrow={stateLabel(state)}
+        actions={
+          <>
+            <NavLinkButton to="/library" variant="top" icon={<PlayIcon />}>
+              Abrir
+            </NavLinkButton>
+            <NavLinkButton to="/queue" variant="top" icon={<QueueIcon />}>
+              Cola
+            </NavLinkButton>
+          </>
+        }
       />
 
-      <header className="now-top">
-        <span className="eyebrow">{stateLabel(state)}</span>
-        <div className="top-actions">
-          <Link className="top-link" to="/library">
-            <PlayIcon />
-            <span>Abrir</span>
-          </Link>
-          <Link className="top-link" to="/queue">
-            <QueueIcon />
-            <span>Cola</span>
-          </Link>
-        </div>
-      </header>
-
       <div className="now-main">
-        <div className={`cover${art && !artFailed ? " has-art" : ""}`}>
-          {art && !artFailed ? (
-            <img src={art} alt="" draggable="false" onError={() => setArtFailed(true)} />
-          ) : (
-            <MusicIcon />
-          )}
-        </div>
+        <CoverArt src={art} />
 
         <div className="track">
           <h1 title={state?.title || ""}>{state?.title || "Nada en reproducción"}</h1>
           {state?.artist ? <p className="artist">{state.artist}</p> : null}
           {state?.album ? <p className="album">{state.album}</p> : null}
           {format ? <p className="format">{format}</p> : null}
-          {error ? <p className="offline">Volumio no responde; reintentando…</p> : null}
+          {error ? (
+            <StatusMessage variant="offline">
+              Volumio no responde; reintentando…
+            </StatusMessage>
+          ) : null}
         </div>
       </div>
 
@@ -101,33 +97,27 @@ export function NowPlaying({
         <div className="controls-row">
           <span className="controls-spacer" aria-hidden="true" />
           <div className="transport">
-            <button
-              type="button"
-              className="icon-button"
+            <IconButton
+              variant="transport"
+              label="Pista anterior"
+              icon={<PreviousIcon />}
               onClick={actions.prev}
               disabled={disableTransport}
-              aria-label="Pista anterior"
-            >
-              <PreviousIcon />
-            </button>
-            <button
-              type="button"
-              className="play-button"
+            />
+            <IconButton
+              variant="primary"
+              label={playing ? "Pausar" : "Reproducir"}
+              icon={playing ? <PauseIcon /> : <PlayIcon />}
               onClick={actions.toggle}
               disabled={disableTransport}
-              aria-label={playing ? "Pausar" : "Reproducir"}
-            >
-              {playing ? <PauseIcon /> : <PlayIcon />}
-            </button>
-            <button
-              type="button"
-              className="icon-button"
+            />
+            <IconButton
+              variant="transport"
+              label="Pista siguiente"
+              icon={<NextIcon />}
               onClick={actions.next}
               disabled={disableTransport}
-              aria-label="Pista siguiente"
-            >
-              <NextIcon />
-            </button>
+            />
           </div>
           <VolumeControl
             volume={volume}
@@ -138,6 +128,6 @@ export function NowPlaying({
           />
         </div>
       </footer>
-    </section>
+    </Screen>
   );
 }

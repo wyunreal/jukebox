@@ -51,11 +51,17 @@ now-playing-lite/
     ├── test/utils.ts                       # typed test actions / deferred helpers
     └── src/
         ├── main.tsx / App.tsx
-        ├── components/                     # NowPlaying, QueueView, SeekBar, …
+        ├── design-system/                  # reusable visual components + docs
+        ├── components/                     # screen views and data containers
         ├── hooks/                          # Volumio polling, elapsed time, …
         ├── lib/                            # API client, types + formatting
-        └── styles/global.css
+        └── styles/global.css               # CSS tokens + component styles
 ```
+
+The visual layer lives in `src/design-system/` and has no API dependencies.
+`LibraryView` and `QueueView` are the data-connected containers; they render
+the pure `LibraryBrowser` and `QueueScreen` views. See
+`web/src/design-system/README.md` for the component inventory and layering.
 
 ## Tests
 
@@ -65,11 +71,16 @@ application by `tsc`.
 
 ```sh
 cd web
-yarn test               # 134 tests
+yarn test               # 185 tests, including page snapshots
 yarn test:coverage      # 100 % statements / branches / functions / lines
 yarn typecheck          # tsc --noEmit (app + tests)
 yarn build
 ```
+
+`src/pages.snapshot.test.tsx` captures the pages in every relevant state. The
+snapshots were generated before the design-system refactor and are kept as a
+regression guard: they should still pass without being updated. The design
+system has its own unit tests in `src/design-system/design-system.test.tsx`.
 
 `vitest.config.ts` enforces 100 % coverage globally. The only exclusions are
 the test files, `src/vite-env.d.ts` and the type-only `src/lib/types.ts`.

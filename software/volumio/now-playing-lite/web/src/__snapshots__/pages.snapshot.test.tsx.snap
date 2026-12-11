@@ -1,0 +1,4731 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`page snapshots > Library > renders add mode 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/queue"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Cola
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Añadir a la cola
+        </span>
+        <span
+          class="top-count"
+        >
+          3 álbumes
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/space.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Space Metal
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Arjen Anthony Lucassen's Star One · 2010
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/master.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Master of Puppets
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1986
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/reload.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Reload
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1997
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders an artist's albums 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          2 álbumes
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="library-context"
+        >
+          <button
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+              />
+            </svg>
+            <span>
+              Artistas
+            </span>
+          </button>
+          <strong>
+            Metallica
+          </strong>
+        </div>
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/master.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Master of Puppets
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1986
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/reload.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Reload
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1997
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the adding progress state 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/queue"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Cola
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Añadir a la cola
+        </span>
+        <span
+          class="top-count"
+        >
+          3 álbumes
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                disabled=""
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/space.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Space Metal
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Arjen Anthony Lucassen's Star One · 2010
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                disabled=""
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/master.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Master of Puppets
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1986
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                disabled=""
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/reload.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Reload
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1997
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div
+        class="library-busy"
+        role="status"
+      >
+        Añadiendo
+         «
+        Reload
+        »…
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the album added toast 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/queue"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Cola
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Añadir a la cola
+        </span>
+        <span
+          class="top-count"
+        >
+          3 álbumes
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/space.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Space Metal
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Arjen Anthony Lucassen's Star One · 2010
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/master.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Master of Puppets
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1986
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/reload.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Reload
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1997
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div
+        class="library-toast"
+        role="status"
+      >
+        Añadido «
+        Reload
+        » a la cola
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the album start error 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          3 álbumes
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/space.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Space Metal
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Arjen Anthony Lucassen's Star One · 2010
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/master.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Master of Puppets
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1986
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/reload.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Reload
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1997
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <p
+              class="library-error"
+            >
+              No se pudo iniciar el álbum
+            </p>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the artist list 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          2 artistas
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="library-avatar"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/albumart?web=Arjen%20Anthony%20Lucassen's%20Star%20One//extralarge&icon=users"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Arjen Anthony Lucassen's Star One
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    1 álbum
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.6 16.6 14 12 8.6 7.4 10 6l6 6-6 6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="library-avatar"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/albumart?web=Metallica//extralarge&icon=users"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Metallica
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    2 álbumes
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.6 16.6 14 12 8.6 7.4 10 6l6 6-6 6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the direct album list with the current album 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+        style="background-image: url("http://localhost:3000/albumart/one.jpg");"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          3 álbumes
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/space.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Space Metal
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Arjen Anthony Lucassen's Star One · 2010
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/master.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Master of Puppets
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1986
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row is-current"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/reload.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Reload
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Metallica · 1997
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the empty album state 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          0 álbumes
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <p
+              class="library-status"
+            >
+              No hay álbumes
+            </p>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the empty artist state 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          0 artistas
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <p
+              class="library-status"
+            >
+              No hay artistas
+            </p>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the error state 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          0 artistas
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <p
+              class="library-status"
+            >
+              No se pudo cargar la biblioteca
+            </p>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the loading state 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        />
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <p
+              class="library-status"
+            >
+              Cargando biblioteca…
+            </p>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Now Playing > renders a paused track 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      class="now-playing"
+    >
+      <div
+        class="ambient"
+        style="background-image: url("http://localhost:3000/albumart/one.jpg");"
+      />
+      <header
+        class="now-top"
+      >
+        <span
+          class="eyebrow"
+        >
+          En pausa
+        </span>
+        <div
+          class="top-actions"
+        >
+          <a
+            class="top-link"
+            href="/library"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M8 5v14l11-7z"
+              />
+            </svg>
+            <span>
+              Abrir
+            </span>
+          </a>
+          <a
+            class="top-link"
+            href="/queue"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm11 0v6l6-3z"
+              />
+            </svg>
+            <span>
+              Cola
+            </span>
+          </a>
+        </div>
+      </header>
+      <div
+        class="now-main"
+      >
+        <div
+          class="cover has-art"
+        >
+          <img
+            alt=""
+            draggable="false"
+            src="http://localhost:3000/albumart/one.jpg"
+          />
+        </div>
+        <div
+          class="track"
+        >
+          <h1
+            title="One"
+          >
+            One
+          </h1>
+          <p
+            class="artist"
+          >
+            Metallica
+          </p>
+          <p
+            class="album"
+          >
+            ...And Justice for All
+          </p>
+          <p
+            class="format"
+          >
+            FLAC · MPD
+          </p>
+        </div>
+      </div>
+      <footer
+        class="now-bottom"
+      >
+        <div
+          class="seek-row"
+        >
+          <span
+            class="time"
+          >
+            0:00
+          </span>
+          <div
+            aria-disabled="true"
+            aria-label="Posición de la canción"
+            aria-valuemax="0"
+            aria-valuemin="0"
+            aria-valuenow="0"
+            class="seek is-disabled"
+            role="slider"
+            tabindex="-1"
+          >
+            <div
+              class="seek-track"
+            >
+              <div
+                class="seek-fill"
+                style="width: 0%;"
+              />
+              <div
+                class="seek-thumb"
+                style="left: 0%;"
+              />
+            </div>
+          </div>
+          <span
+            class="time end"
+          >
+            0:00
+          </span>
+        </div>
+        <div
+          class="controls-row"
+        >
+          <span
+            aria-hidden="true"
+            class="controls-spacer"
+          />
+          <div
+            class="transport"
+          >
+            <button
+              aria-label="Pista anterior"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 6h2v12H6zm3.5 6L18 6v12z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Reproducir"
+              class="play-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M8 5v14l11-7z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pista siguiente"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="volume"
+          >
+            <button
+              aria-label="Silenciar"
+              class="icon-button mute-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"
+                />
+              </svg>
+            </button>
+            <input
+              aria-label="Volumen"
+              class="volume-slider"
+              max="100"
+              min="0"
+              step="1"
+              type="range"
+              value="50"
+            />
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Now Playing > renders a playing track 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      class="now-playing"
+    >
+      <div
+        class="ambient"
+        style="background-image: url("http://localhost:3000/albumart/one.jpg");"
+      />
+      <header
+        class="now-top"
+      >
+        <span
+          class="eyebrow"
+        >
+          Reproduciendo
+        </span>
+        <div
+          class="top-actions"
+        >
+          <a
+            class="top-link"
+            href="/library"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M8 5v14l11-7z"
+              />
+            </svg>
+            <span>
+              Abrir
+            </span>
+          </a>
+          <a
+            class="top-link"
+            href="/queue"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm11 0v6l6-3z"
+              />
+            </svg>
+            <span>
+              Cola
+            </span>
+          </a>
+        </div>
+      </header>
+      <div
+        class="now-main"
+      >
+        <div
+          class="cover has-art"
+        >
+          <img
+            alt=""
+            draggable="false"
+            src="http://localhost:3000/albumart/one.jpg"
+          />
+        </div>
+        <div
+          class="track"
+        >
+          <h1
+            title="One"
+          >
+            One
+          </h1>
+          <p
+            class="artist"
+          >
+            Metallica
+          </p>
+          <p
+            class="album"
+          >
+            ...And Justice for All
+          </p>
+          <p
+            class="format"
+          >
+            FLAC · MPD
+          </p>
+        </div>
+      </div>
+      <footer
+        class="now-bottom"
+      >
+        <div
+          class="seek-row"
+        >
+          <span
+            class="time"
+          >
+            0:25
+          </span>
+          <div
+            aria-disabled="false"
+            aria-label="Posición de la canción"
+            aria-valuemax="100"
+            aria-valuemin="0"
+            aria-valuenow="25"
+            class="seek"
+            role="slider"
+            tabindex="0"
+          >
+            <div
+              class="seek-track"
+            >
+              <div
+                class="seek-fill"
+                style="width: 25%;"
+              />
+              <div
+                class="seek-thumb"
+                style="left: 25%;"
+              />
+            </div>
+          </div>
+          <span
+            class="time end"
+          >
+            1:40
+          </span>
+        </div>
+        <div
+          class="controls-row"
+        >
+          <span
+            aria-hidden="true"
+            class="controls-spacer"
+          />
+          <div
+            class="transport"
+          >
+            <button
+              aria-label="Pista anterior"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 6h2v12H6zm3.5 6L18 6v12z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pausar"
+              class="play-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 5h4v14H6zm8 0h4v14h-4z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pista siguiente"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="volume"
+          >
+            <button
+              aria-label="Silenciar"
+              class="icon-button mute-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"
+                />
+              </svg>
+            </button>
+            <input
+              aria-label="Volumen"
+              class="volume-slider"
+              max="100"
+              min="0"
+              step="1"
+              type="range"
+              value="50"
+            />
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Now Playing > renders a stopped track with an offline error 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      class="now-playing"
+    >
+      <div
+        class="ambient"
+        style="background-image: url("http://localhost:3000/albumart/one.jpg");"
+      />
+      <header
+        class="now-top"
+      >
+        <span
+          class="eyebrow"
+        >
+          Detenido
+        </span>
+        <div
+          class="top-actions"
+        >
+          <a
+            class="top-link"
+            href="/library"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M8 5v14l11-7z"
+              />
+            </svg>
+            <span>
+              Abrir
+            </span>
+          </a>
+          <a
+            class="top-link"
+            href="/queue"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm11 0v6l6-3z"
+              />
+            </svg>
+            <span>
+              Cola
+            </span>
+          </a>
+        </div>
+      </header>
+      <div
+        class="now-main"
+      >
+        <div
+          class="cover has-art"
+        >
+          <img
+            alt=""
+            draggable="false"
+            src="http://localhost:3000/albumart/one.jpg"
+          />
+        </div>
+        <div
+          class="track"
+        >
+          <h1
+            title="One"
+          >
+            One
+          </h1>
+          <p
+            class="artist"
+          >
+            Metallica
+          </p>
+          <p
+            class="album"
+          >
+            ...And Justice for All
+          </p>
+          <p
+            class="format"
+          >
+            FLAC · MPD
+          </p>
+          <p
+            class="offline"
+          >
+            Volumio no responde; reintentando…
+          </p>
+        </div>
+      </div>
+      <footer
+        class="now-bottom"
+      >
+        <div
+          class="seek-row"
+        >
+          <span
+            class="time"
+          >
+            0:00
+          </span>
+          <div
+            aria-disabled="true"
+            aria-label="Posición de la canción"
+            aria-valuemax="0"
+            aria-valuemin="0"
+            aria-valuenow="0"
+            class="seek is-disabled"
+            role="slider"
+            tabindex="-1"
+          >
+            <div
+              class="seek-track"
+            >
+              <div
+                class="seek-fill"
+                style="width: 0%;"
+              />
+              <div
+                class="seek-thumb"
+                style="left: 0%;"
+              />
+            </div>
+          </div>
+          <span
+            class="time end"
+          >
+            0:00
+          </span>
+        </div>
+        <div
+          class="controls-row"
+        >
+          <span
+            aria-hidden="true"
+            class="controls-spacer"
+          />
+          <div
+            class="transport"
+          >
+            <button
+              aria-label="Pista anterior"
+              class="icon-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 6h2v12H6zm3.5 6L18 6v12z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Reproducir"
+              class="play-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M8 5v14l11-7z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pista siguiente"
+              class="icon-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="volume is-disabled"
+          >
+            <button
+              aria-label="Silenciar"
+              class="icon-button mute-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"
+                />
+              </svg>
+            </button>
+            <input
+              aria-label="Volumen"
+              class="volume-slider"
+              disabled=""
+              max="100"
+              min="0"
+              step="1"
+              type="range"
+              value="50"
+            />
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Now Playing > renders the artwork fallback 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      class="now-playing"
+    >
+      <div
+        class="ambient"
+        style="background-image: url("http://localhost:3000/albumart/one.jpg");"
+      />
+      <header
+        class="now-top"
+      >
+        <span
+          class="eyebrow"
+        >
+          Reproduciendo
+        </span>
+        <div
+          class="top-actions"
+        >
+          <a
+            class="top-link"
+            href="/library"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M8 5v14l11-7z"
+              />
+            </svg>
+            <span>
+              Abrir
+            </span>
+          </a>
+          <a
+            class="top-link"
+            href="/queue"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm11 0v6l6-3z"
+              />
+            </svg>
+            <span>
+              Cola
+            </span>
+          </a>
+        </div>
+      </header>
+      <div
+        class="now-main"
+      >
+        <div
+          class="cover"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M12 3v10.6a3.5 3.5 0 1 0 2 3.1V7h5V3z"
+            />
+          </svg>
+        </div>
+        <div
+          class="track"
+        >
+          <h1
+            title="One"
+          >
+            One
+          </h1>
+          <p
+            class="artist"
+          >
+            Metallica
+          </p>
+          <p
+            class="album"
+          >
+            ...And Justice for All
+          </p>
+          <p
+            class="format"
+          >
+            FLAC · MPD
+          </p>
+        </div>
+      </div>
+      <footer
+        class="now-bottom"
+      >
+        <div
+          class="seek-row"
+        >
+          <span
+            class="time"
+          >
+            0:00
+          </span>
+          <div
+            aria-disabled="true"
+            aria-label="Posición de la canción"
+            aria-valuemax="0"
+            aria-valuemin="0"
+            aria-valuenow="0"
+            class="seek is-disabled"
+            role="slider"
+            tabindex="-1"
+          >
+            <div
+              class="seek-track"
+            >
+              <div
+                class="seek-fill"
+                style="width: 0%;"
+              />
+              <div
+                class="seek-thumb"
+                style="left: 0%;"
+              />
+            </div>
+          </div>
+          <span
+            class="time end"
+          >
+            0:00
+          </span>
+        </div>
+        <div
+          class="controls-row"
+        >
+          <span
+            aria-hidden="true"
+            class="controls-spacer"
+          />
+          <div
+            class="transport"
+          >
+            <button
+              aria-label="Pista anterior"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 6h2v12H6zm3.5 6L18 6v12z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pausar"
+              class="play-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 5h4v14H6zm8 0h4v14h-4z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pista siguiente"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="volume"
+          >
+            <button
+              aria-label="Silenciar"
+              class="icon-button mute-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"
+                />
+              </svg>
+            </button>
+            <input
+              aria-label="Volumen"
+              class="volume-slider"
+              max="100"
+              min="0"
+              step="1"
+              type="range"
+              value="50"
+            />
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Now Playing > renders the pot overlay over Now Playing 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      class="now-playing"
+    >
+      <div
+        class="ambient"
+        style="background-image: url("http://localhost:3000/albumart/one.jpg");"
+      />
+      <header
+        class="now-top"
+      >
+        <span
+          class="eyebrow"
+        >
+          Reproduciendo
+        </span>
+        <div
+          class="top-actions"
+        >
+          <a
+            class="top-link"
+            href="/library"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M8 5v14l11-7z"
+              />
+            </svg>
+            <span>
+              Abrir
+            </span>
+          </a>
+          <a
+            class="top-link"
+            href="/queue"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm11 0v6l6-3z"
+              />
+            </svg>
+            <span>
+              Cola
+            </span>
+          </a>
+        </div>
+      </header>
+      <div
+        class="now-main"
+      >
+        <div
+          class="cover has-art"
+        >
+          <img
+            alt=""
+            draggable="false"
+            src="http://localhost:3000/albumart/one.jpg"
+          />
+        </div>
+        <div
+          class="track"
+        >
+          <h1
+            title="One"
+          >
+            One
+          </h1>
+          <p
+            class="artist"
+          >
+            Metallica
+          </p>
+          <p
+            class="album"
+          >
+            ...And Justice for All
+          </p>
+          <p
+            class="format"
+          >
+            FLAC · MPD
+          </p>
+        </div>
+      </div>
+      <footer
+        class="now-bottom"
+      >
+        <div
+          class="seek-row"
+        >
+          <span
+            class="time"
+          >
+            0:00
+          </span>
+          <div
+            aria-disabled="true"
+            aria-label="Posición de la canción"
+            aria-valuemax="0"
+            aria-valuemin="0"
+            aria-valuenow="0"
+            class="seek is-disabled"
+            role="slider"
+            tabindex="-1"
+          >
+            <div
+              class="seek-track"
+            >
+              <div
+                class="seek-fill"
+                style="width: 0%;"
+              />
+              <div
+                class="seek-thumb"
+                style="left: 0%;"
+              />
+            </div>
+          </div>
+          <span
+            class="time end"
+          >
+            0:00
+          </span>
+        </div>
+        <div
+          class="controls-row"
+        >
+          <span
+            aria-hidden="true"
+            class="controls-spacer"
+          />
+          <div
+            class="transport"
+          >
+            <button
+              aria-label="Pista anterior"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 6h2v12H6zm3.5 6L18 6v12z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pausar"
+              class="play-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 5h4v14H6zm8 0h4v14h-4z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pista siguiente"
+              class="icon-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="volume"
+          >
+            <button
+              aria-label="Silenciar"
+              class="icon-button mute-button"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"
+                />
+              </svg>
+            </button>
+            <input
+              aria-label="Volumen"
+              class="volume-slider"
+              max="100"
+              min="0"
+              step="1"
+              type="range"
+              value="50"
+            />
+          </div>
+        </div>
+      </footer>
+    </section>
+    <div
+      aria-live="polite"
+      class="pot-toast"
+      role="status"
+    >
+      <span>
+        Graves
+      </span>
+      <strong>
+        +1.3
+      </strong>
+      <small>
+        dB
+      </small>
+    </div>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Now Playing > renders while connecting 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      class="now-playing"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="now-top"
+      >
+        <span
+          class="eyebrow"
+        >
+          Conectando
+        </span>
+        <div
+          class="top-actions"
+        >
+          <a
+            class="top-link"
+            href="/library"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M8 5v14l11-7z"
+              />
+            </svg>
+            <span>
+              Abrir
+            </span>
+          </a>
+          <a
+            class="top-link"
+            href="/queue"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm11 0v6l6-3z"
+              />
+            </svg>
+            <span>
+              Cola
+            </span>
+          </a>
+        </div>
+      </header>
+      <div
+        class="now-main"
+      >
+        <div
+          class="cover"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M12 3v10.6a3.5 3.5 0 1 0 2 3.1V7h5V3z"
+            />
+          </svg>
+        </div>
+        <div
+          class="track"
+        >
+          <h1
+            title=""
+          >
+            Nada en reproducción
+          </h1>
+        </div>
+      </div>
+      <footer
+        class="now-bottom"
+      >
+        <div
+          class="seek-row"
+        >
+          <span
+            class="time"
+          >
+            0:00
+          </span>
+          <div
+            aria-disabled="true"
+            aria-label="Posición de la canción"
+            aria-valuemax="0"
+            aria-valuemin="0"
+            aria-valuenow="0"
+            class="seek is-disabled"
+            role="slider"
+            tabindex="-1"
+          >
+            <div
+              class="seek-track"
+            >
+              <div
+                class="seek-fill"
+                style="width: 0%;"
+              />
+              <div
+                class="seek-thumb"
+                style="left: 0%;"
+              />
+            </div>
+          </div>
+          <span
+            class="time end"
+          >
+            0:00
+          </span>
+        </div>
+        <div
+          class="controls-row"
+        >
+          <span
+            aria-hidden="true"
+            class="controls-spacer"
+          />
+          <div
+            class="transport"
+          >
+            <button
+              aria-label="Pista anterior"
+              class="icon-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 6h2v12H6zm3.5 6L18 6v12z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Reproducir"
+              class="play-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M8 5v14l11-7z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Pista siguiente"
+              class="icon-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="volume is-disabled"
+          >
+            <button
+              aria-label="Silenciar"
+              class="icon-button mute-button"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"
+                />
+              </svg>
+            </button>
+            <input
+              aria-label="Volumen"
+              class="volume-slider"
+              disabled=""
+              max="100"
+              min="0"
+              step="1"
+              type="range"
+              value="0"
+            />
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Queue > renders a populated queue 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Cola de reproducción"
+      class="screen-view queue-view"
+    >
+      <div
+        class="ambient"
+        style="background-image: url("http://localhost:3000/albumart/one.jpg");"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Cola
+        </span>
+        <div
+          class="queue-header-actions"
+        >
+          <a
+            aria-label="Añadir álbum a la cola"
+            class="queue-icon-action queue-icon-add"
+            href="/library/add"
+            title="Añadir álbum"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+              />
+            </svg>
+          </a>
+          <button
+            aria-label="Vaciar cola"
+            class="queue-icon-action queue-icon-clear"
+            title="Vaciar cola"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 3h6l1 2h4v2H4V5h4zm-3 4h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div
+        class="screen-content"
+      >
+        <div
+          class="queue-body"
+        >
+          <div
+            class="queue-list"
+          >
+            <button
+              aria-label="Reproducir One desde la cola"
+              class="queue-row"
+              type="button"
+            >
+              <span
+                class="queue-number"
+              >
+                1
+              </span>
+              <span
+                class="queue-art"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  draggable="false"
+                  loading="lazy"
+                  src="http://localhost:3000/a.jpg"
+                />
+              </span>
+              <span
+                class="queue-text"
+              >
+                <span
+                  class="queue-title"
+                >
+                  One
+                </span>
+                <span
+                  class="queue-subtitle"
+                >
+                  Metallica · Justice
+                </span>
+              </span>
+              <span
+                class="queue-duration"
+              >
+                1:40
+              </span>
+            </button>
+            <button
+              aria-current="true"
+              aria-label="Reproducir Two desde la cola"
+              class="queue-row is-current"
+              type="button"
+            >
+              <span
+                class="queue-number"
+              >
+                2
+              </span>
+              <span
+                class="queue-art"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  draggable="false"
+                  loading="lazy"
+                  src="http://localhost:3000/b.jpg"
+                />
+                <span
+                  class="queue-art-playing"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </span>
+              <span
+                class="queue-text"
+              >
+                <span
+                  class="queue-title"
+                >
+                  Two
+                </span>
+                <span
+                  class="queue-subtitle"
+                >
+                  Metallica · Justice
+                </span>
+              </span>
+              <span
+                class="queue-duration"
+              />
+            </button>
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          class="scroll-pager"
+        >
+          <button
+            aria-label="Subir una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 6 5 14h14z"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Bajar una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 18 5 10h14z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Queue > renders the clear confirmation state 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Cola de reproducción"
+      class="screen-view queue-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Cola
+        </span>
+        <div
+          class="queue-header-actions"
+        >
+          <a
+            aria-label="Añadir álbum a la cola"
+            class="queue-icon-action queue-icon-add"
+            href="/library/add"
+            title="Añadir álbum"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+              />
+            </svg>
+          </a>
+          <button
+            aria-label="Confirmar vaciado de la cola"
+            class="queue-icon-action queue-icon-clear is-confirming"
+            title="Pulsa otra vez para vaciar"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 3h6l1 2h4v2H4V5h4zm-3 4h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div
+        class="screen-content"
+      >
+        <div
+          class="queue-body"
+        >
+          <div
+            class="queue-list"
+          >
+            <button
+              aria-label="Reproducir One desde la cola"
+              class="queue-row"
+              type="button"
+            >
+              <span
+                class="queue-number"
+              >
+                1
+              </span>
+              <span
+                class="queue-art"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  draggable="false"
+                  loading="lazy"
+                  src="http://localhost:3000/a.jpg"
+                />
+              </span>
+              <span
+                class="queue-text"
+              >
+                <span
+                  class="queue-title"
+                >
+                  One
+                </span>
+                <span
+                  class="queue-subtitle"
+                >
+                  Metallica · Justice
+                </span>
+              </span>
+              <span
+                class="queue-duration"
+              >
+                1:40
+              </span>
+            </button>
+            <button
+              aria-label="Reproducir Two desde la cola"
+              class="queue-row"
+              type="button"
+            >
+              <span
+                class="queue-number"
+              >
+                2
+              </span>
+              <span
+                class="queue-art"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  draggable="false"
+                  loading="lazy"
+                  src="http://localhost:3000/b.jpg"
+                />
+              </span>
+              <span
+                class="queue-text"
+              >
+                <span
+                  class="queue-title"
+                >
+                  Two
+                </span>
+                <span
+                  class="queue-subtitle"
+                >
+                  Metallica · Justice
+                </span>
+              </span>
+              <span
+                class="queue-duration"
+              />
+            </button>
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          class="scroll-pager"
+        >
+          <button
+            aria-label="Subir una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 6 5 14h14z"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Bajar una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 18 5 10h14z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Queue > renders the clear error toast 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Cola de reproducción"
+      class="screen-view queue-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Cola
+        </span>
+        <div
+          class="queue-header-actions"
+        >
+          <a
+            aria-label="Añadir álbum a la cola"
+            class="queue-icon-action queue-icon-add"
+            href="/library/add"
+            title="Añadir álbum"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+              />
+            </svg>
+          </a>
+          <button
+            aria-label="Vaciar cola"
+            class="queue-icon-action queue-icon-clear"
+            title="Vaciar cola"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 3h6l1 2h4v2H4V5h4zm-3 4h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div
+        class="screen-content"
+      >
+        <div
+          class="queue-body"
+        >
+          <div
+            class="queue-list"
+          >
+            <button
+              aria-label="Reproducir One desde la cola"
+              class="queue-row"
+              type="button"
+            >
+              <span
+                class="queue-number"
+              >
+                1
+              </span>
+              <span
+                class="queue-art"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  draggable="false"
+                  loading="lazy"
+                  src="http://localhost:3000/a.jpg"
+                />
+              </span>
+              <span
+                class="queue-text"
+              >
+                <span
+                  class="queue-title"
+                >
+                  One
+                </span>
+                <span
+                  class="queue-subtitle"
+                >
+                  Metallica · Justice
+                </span>
+              </span>
+              <span
+                class="queue-duration"
+              >
+                1:40
+              </span>
+            </button>
+            <button
+              aria-label="Reproducir Two desde la cola"
+              class="queue-row"
+              type="button"
+            >
+              <span
+                class="queue-number"
+              >
+                2
+              </span>
+              <span
+                class="queue-art"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  draggable="false"
+                  loading="lazy"
+                  src="http://localhost:3000/b.jpg"
+                />
+              </span>
+              <span
+                class="queue-text"
+              >
+                <span
+                  class="queue-title"
+                >
+                  Two
+                </span>
+                <span
+                  class="queue-subtitle"
+                >
+                  Metallica · Justice
+                </span>
+              </span>
+              <span
+                class="queue-duration"
+              />
+            </button>
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          class="scroll-pager"
+        >
+          <button
+            aria-label="Subir una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 6 5 14h14z"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Bajar una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 18 5 10h14z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div
+        class="queue-toast"
+        role="alert"
+      >
+        No se pudo vaciar la cola
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Queue > renders the empty state 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Cola de reproducción"
+      class="screen-view queue-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Cola
+        </span>
+        <div
+          class="queue-header-actions"
+        >
+          <a
+            aria-label="Añadir álbum a la cola"
+            class="queue-icon-action queue-icon-add"
+            href="/library/add"
+            title="Añadir álbum"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+              />
+            </svg>
+          </a>
+          <button
+            aria-label="Vaciar cola"
+            class="queue-icon-action queue-icon-clear"
+            disabled=""
+            title="Vaciar cola"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 3h6l1 2h4v2H4V5h4zm-3 4h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div
+        class="screen-content"
+      >
+        <div
+          class="queue-body"
+        >
+          <p
+            class="queue-status"
+          >
+            La cola está vacía
+          </p>
+        </div>
+        <div
+          aria-hidden="true"
+          class="scroll-pager"
+        >
+          <button
+            aria-label="Subir una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 6 5 14h14z"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Bajar una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 18 5 10h14z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Queue > renders the error state 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Cola de reproducción"
+      class="screen-view queue-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Cola
+        </span>
+        <div
+          class="queue-header-actions"
+        >
+          <a
+            aria-label="Añadir álbum a la cola"
+            class="queue-icon-action queue-icon-add"
+            href="/library/add"
+            title="Añadir álbum"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+              />
+            </svg>
+          </a>
+          <button
+            aria-label="Vaciar cola"
+            class="queue-icon-action queue-icon-clear"
+            disabled=""
+            title="Vaciar cola"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 3h6l1 2h4v2H4V5h4zm-3 4h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div
+        class="screen-content"
+      >
+        <div
+          class="queue-body"
+        >
+          <p
+            class="queue-status"
+          >
+            No se pudo cargar la cola
+          </p>
+        </div>
+        <div
+          aria-hidden="true"
+          class="scroll-pager"
+        >
+          <button
+            aria-label="Subir una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 6 5 14h14z"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Bajar una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 18 5 10h14z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Queue > renders the loading state 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Cola de reproducción"
+      class="screen-view queue-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Cola
+        </span>
+        <div
+          class="queue-header-actions"
+        >
+          <a
+            aria-label="Añadir álbum a la cola"
+            class="queue-icon-action queue-icon-add"
+            href="/library/add"
+            title="Añadir álbum"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"
+              />
+            </svg>
+          </a>
+          <button
+            aria-label="Vaciar cola"
+            class="queue-icon-action queue-icon-clear"
+            disabled=""
+            title="Vaciar cola"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 3h6l1 2h4v2H4V5h4zm-3 4h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div
+        class="screen-content"
+      >
+        <div
+          class="queue-body"
+        >
+          <p
+            class="queue-status"
+          >
+            Cargando cola…
+          </p>
+        </div>
+        <div
+          aria-hidden="true"
+          class="scroll-pager"
+        >
+          <button
+            aria-label="Subir una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 6 5 14h14z"
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Bajar una página"
+            disabled=""
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 18 5 10h14z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;

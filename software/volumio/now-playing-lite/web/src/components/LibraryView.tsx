@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { albumArtUrl, artistArtUrl } from "../lib/volumio";
+import { useNavigate } from "react-router-dom";
 import { useBrowse } from "../hooks/useBrowse";
-import { ScrollPager } from "./ScrollPager";
 import type {
   AlbumItem,
   ArtistItem,
@@ -10,62 +8,7 @@ import type {
   VolumioActions,
   VolumioState,
 } from "../lib/types";
-import {
-  BackIcon,
-  ChevronRightIcon,
-  MusicIcon,
-  PlayIcon,
-  PlusIcon,
-} from "./Icons";
-
-function AlbumArt({ path }: { path?: string }) {
-  const [failed, setFailed] = useState(false);
-  const src = albumArtUrl(path);
-
-  useEffect(() => setFailed(false), [src]);
-
-  return (
-    <span className="library-art">
-      {src && !failed ? (
-        <img
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable="false"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <MusicIcon />
-      )}
-    </span>
-  );
-}
-
-function ArtistAvatar({ name, path }: { name: string; path: string }) {
-  const [failed, setFailed] = useState(false);
-  const src = albumArtUrl(path);
-  const initial = String(name).trim().charAt(0).toUpperCase() || "?";
-
-  useEffect(() => setFailed(false), [src]);
-
-  return (
-    <span className="library-avatar" aria-hidden="true">
-      {src && !failed ? (
-        <img
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable="false"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        initial
-      )}
-    </span>
-  );
-}
+import { LibraryBrowser } from "./LibraryBrowser";
 
 function isAlbumItem(item: BrowseItem): item is AlbumItem {
   return (
@@ -74,10 +17,6 @@ function isAlbumItem(item: BrowseItem): item is AlbumItem {
     Boolean(item.artist) &&
     item.artist !== "*"
   );
-}
-
-function yearOf(value?: string): string {
-  return value ? String(value).slice(0, 4) : "";
 }
 
 export function LibraryView({
@@ -101,7 +40,6 @@ export function LibraryView({
   // albums:// is fast on this box; artists:// can block for many seconds. Build
   // the artist index from the album list and fetch artist art lazily instead.
   const { items, loading, error } = useBrowse("albums://");
-  const isArtistList = !artist && tab === "artists";
 
   const albums = useMemo(
     () =>
@@ -130,11 +68,6 @@ export function LibraryView({
     );
   }, [albums]);
 
-  const artistAlbums = artist
-    ? albums.filter((album) => album.artist === artist.title)
-    : albums;
-  const visibleCount = isArtistList ? artists.length : artistAlbums.length;
-
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [artist, tab]);
@@ -145,21 +78,21 @@ export function LibraryView({
     return () => window.clearTimeout(timer);
   }, [added]);
 
-  const countLabel = loading
-    ? ""
-    : isArtistList
-      ? visibleCount === 1
-        ? "1 artista"
-        : `${visibleCount} artistas`
-      : visibleCount === 1
-        ? "1 álbum"
-        : `${visibleCount} álbumes`;
-
   function selectTab(next: "artists" | "albums"): void {
     setArtist(null);
     setPlayError("");
     setAdded("");
     setTab(next);
+  }
+
+  function selectArtist(next: ArtistItem): void {
+    setArtist(next);
+    setPlayError("");
+    setAdded("");
+  }
+
+  function clearArtist(): void {
+    setArtist(null);
   }
 
   async function handleAlbum(album: AlbumItem): Promise<void> {
@@ -179,151 +112,24 @@ export function LibraryView({
     else setPlayError("No se pudo iniciar el álbum");
   }
 
-  const currentArtist = state?.artist;
-  const currentAlbum = state?.album;
-
   return (
-    <section className="screen-view library-view" aria-label="Biblioteca musical">
-      <div
-        className="ambient"
-        style={
-          state?.albumart
-            ? { backgroundImage: `url("${albumArtUrl(state.albumart)}")` }
-            : undefined
-        }
-      />
-
-      <header className="screen-top">
-        <Link to={isAddMode ? "/queue" : "/"} className="back-button">
-          <BackIcon />
-          <span>{isAddMode ? "Cola" : "Ahora suena"}</span>
-        </Link>
-        <span className="screen-heading">
-          {isAddMode ? "Añadir a la cola" : "Biblioteca"}
-        </span>
-        <span className="top-count">{countLabel}</span>
-      </header>
-
-      <div className="library-tabs" role="tablist" aria-label="Modo de biblioteca">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "artists"}
-          className={`library-tab${tab === "artists" ? " is-active" : ""}`}
-          onClick={() => selectTab("artists")}
-        >
-          Artistas
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "albums"}
-          className={`library-tab${tab === "albums" ? " is-active" : ""}`}
-          onClick={() => selectTab("albums")}
-        >
-          Álbumes
-        </button>
-      </div>
-
-      <div className="library-body">
-        {artist ? (
-          <div className="library-context">
-            <button type="button" onClick={() => setArtist(null)}>
-              <BackIcon />
-              <span>Artistas</span>
-            </button>
-            <strong>{artist.title}</strong>
-          </div>
-        ) : null}
-
-        <div className="screen-content">
-          <div className="library-scroll" ref={scrollRef}>
-            {loading ? <p className="library-status">Cargando biblioteca…</p> : null}
-            {!loading && error ? (
-              <p className="library-status">No se pudo cargar la biblioteca</p>
-            ) : null}
-            {!loading && !error && visibleCount === 0 ? (
-              <p className="library-status">
-                {isArtistList ? "No hay artistas" : "No hay álbumes"}
-              </p>
-            ) : null}
-
-            {visibleCount > 0 ? (
-              <div className="library-list">
-                {isArtistList
-                  ? artists.map((item) => (
-                      <button
-                        key={item.title}
-                        type="button"
-                        className="library-row"
-                        onClick={() => {
-                          setArtist(item);
-                          setPlayError("");
-                          setAdded("");
-                        }}
-                      >
-                        <ArtistAvatar name={item.title} path={artistArtUrl(item.title)} />
-                        <span className="library-text">
-                          <span className="library-title">{item.title}</span>
-                          <span className="library-subtitle">
-                            {item.count === 1 ? "1 álbum" : `${item.count} álbumes`}
-                          </span>
-                        </span>
-                        <span className="library-action">
-                          <ChevronRightIcon />
-                        </span>
-                      </button>
-                    ))
-                  : artistAlbums.map((album) => {
-                      const isCurrent =
-                        album.title === currentAlbum &&
-                        album.artist === currentArtist;
-                      return (
-                        <button
-                          key={album.uri}
-                          type="button"
-                          className={`library-row${isCurrent ? " is-current" : ""}`}
-                          onClick={() => void handleAlbum(album)}
-                          disabled={Boolean(starting)}
-                        >
-                          <AlbumArt path={album.albumart} />
-                          <span className="library-text">
-                            <span className="library-title">{album.title}</span>
-                            <span className="library-subtitle">
-                              {[album.artist, yearOf(album.year)]
-                                .filter(Boolean)
-                                .join(" · ")}
-                            </span>
-                          </span>
-                          <span className="library-action">
-                            {isAddMode ? <PlusIcon /> : <PlayIcon />}
-                          </span>
-                        </button>
-                      );
-                    })}
-              </div>
-            ) : null}
-
-            {playError ? <p className="library-error">{playError}</p> : null}
-          </div>
-          <ScrollPager
-            targetRef={scrollRef}
-            revision={`${tab}:${artist?.title || ""}:${visibleCount}:${loading}:${Boolean(error)}`}
-          />
-        </div>
-      </div>
-
-      {starting ? (
-        <div className="library-busy" role="status">
-          {isAddMode ? "Añadiendo" : "Iniciando"} «{starting.title}»…
-        </div>
-      ) : null}
-
-      {added ? (
-        <div className="library-toast" role="status">
-          Añadido «{added}» a la cola
-        </div>
-      ) : null}
-    </section>
+    <LibraryBrowser
+      state={state}
+      isAddMode={isAddMode}
+      tab={tab}
+      artist={artist}
+      artists={artists}
+      albums={albums}
+      loading={loading}
+      error={error}
+      starting={starting}
+      playError={playError}
+      added={added}
+      scrollRef={scrollRef}
+      onTabChange={selectTab}
+      onArtistSelect={selectArtist}
+      onArtistBack={clearArtist}
+      onAlbumSelect={(album) => void handleAlbum(album)}
+    />
   );
 }
