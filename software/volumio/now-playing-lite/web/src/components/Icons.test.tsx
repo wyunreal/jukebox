@@ -10,8 +10,10 @@ import {
   NextIcon,
   PauseIcon,
   PlayIcon,
+  PlusIcon,
   PreviousIcon,
   QueueIcon,
+  TrashIcon,
   VolumeIcon,
 } from "./Icons";
 
@@ -25,8 +27,10 @@ const icons = {
   NextIcon,
   PauseIcon,
   PlayIcon,
+  PlusIcon,
   PreviousIcon,
   QueueIcon,
+  TrashIcon,
   VolumeIcon,
 };
 

@@ -105,6 +105,22 @@ export function ChevronDownIcon() {
   );
 }
 
+export function PlusIcon() {
+  return (
+    <Svg>
+      <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z" />
+    </Svg>
+  );
+}
+
+export function TrashIcon() {
+  return (
+    <Svg>
+      <path d="M9 3h6l1 2h4v2H4V5h4zm-3 4h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" />
+    </Svg>
+  );
+}
+
 export function MusicIcon() {
   return (
     <Svg>

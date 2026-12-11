@@ -3,6 +3,7 @@ import {
   VOLUMIO_BASE,
   albumArtUrl,
   artistArtUrl,
+  addToQueue,
   getBrowse,
   getQueue,
   getState,
@@ -157,6 +158,63 @@ describe("replaceAndPlay", () => {
         }),
     );
     const promise = replaceAndPlay("uri");
+    const assertion = expect(promise).resolves.toBeNull();
+    await vi.advanceTimersByTimeAsync(8000);
+    await assertion;
+  });
+});
+
+describe("addToQueue", () => {
+  it("posts the album URI as JSON", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ response: "success" }));
+    await expect(addToQueue("albums://Metallica/Load")).resolves.toEqual({
+      response: "success",
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      `${VOLUMIO_BASE}/api/v1/addToQueue`,
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ uri: "albums://Metallica/Load", service: "mpd" }),
+      }),
+    );
+  });
+
+  it("accepts a custom service", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ response: "success" }));
+    await addToQueue("uri", "other");
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({
+      uri: "uri",
+      service: "other",
+    });
+  });
+
+  it("returns null for a non-OK response", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({}, false, 500));
+    await expect(addToQueue("uri")).resolves.toBeNull();
+  });
+
+  it("returns null when fetch fails", async () => {
+    fetchMock.mockRejectedValue(new Error("network"));
+    await expect(addToQueue("uri")).resolves.toBeNull();
+  });
+
+  it("returns null when the response body is not JSON", async () => {
+    fetchMock.mockResolvedValue({
+      ok: true,
+      json: vi.fn().mockRejectedValue(new Error("bad json")),
+    } as unknown as Response);
+    await expect(addToQueue("uri")).resolves.toBeNull();
+  });
+
+  it("aborts after the request timeout", async () => {
+    vi.useFakeTimers();
+    fetchMock.mockImplementation(
+      (_url, init) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => reject(new Error("aborted")));
+        }),
+    );
+    const promise = addToQueue("uri");
     const assertion = expect(promise).resolves.toBeNull();
     await vi.advanceTimersByTimeAsync(8000);
     await assertion;

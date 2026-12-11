@@ -52,14 +52,20 @@ const albums: BrowseItem[] = [
 function renderLibrary({
   state = {},
   actions = makeActions(),
+  mode = "play",
 }: {
   state?: VolumioState;
   actions?: VolumioActions;
+  mode?: "play" | "add";
 } = {}) {
   const utils = render(
     <MemoryRouter initialEntries={["/library"]}>
       <Routes>
-        <Route path="/library" element={<LibraryView state={state} actions={actions} />} />
+        <Route
+          path="/library"
+          element={<LibraryView state={state} actions={actions} mode={mode} />}
+        />
+        <Route path="/queue" element={<div>queue screen</div>} />
         <Route path="/" element={<div>now playing</div>} />
       </Routes>
     </MemoryRouter>,
@@ -187,6 +193,42 @@ describe("LibraryView", () => {
     await clickAlbum("Reload");
     expect(actions.playAlbum).toHaveBeenCalledWith("albums://Metallica/Reload");
     await waitFor(() => expect(screen.getByText("now playing")).toBeInTheDocument());
+  });
+
+  it("adds an album in add mode, shows the success toast and stays", async () => {
+    vi.useFakeTimers();
+    const { actions } = renderLibrary({ mode: "add" });
+    expect(screen.getByText("Añadir a la cola")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Cola" })).toHaveAttribute(
+      "href",
+      "/queue",
+    );
+    fireEvent.click(screen.getByRole("tab", { name: "Álbumes" }));
+    await clickAlbum("Reload");
+    expect(actions.addAlbum).toHaveBeenCalledWith("albums://Metallica/Reload");
+    expect(screen.getByRole("status")).toHaveTextContent("Añadido «Reload» a la cola");
+    expect(screen.queryByText("now playing")).not.toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it("shows add progress and add errors", async () => {
+    const pending = deferred<boolean>();
+    const addAlbum = vi.fn(async () => pending.promise);
+    renderLibrary({ mode: "add", actions: makeActions({ addAlbum }) });
+    fireEvent.click(screen.getByRole("tab", { name: "Álbumes" }));
+    const row = screen.getByText("Reload").closest("button")!;
+    fireEvent.click(row);
+    expect(screen.getByRole("status")).toHaveTextContent("Añadiendo «Reload»…");
+    await act(async () => {
+      pending.resolve(false);
+      await Promise.resolve();
+    });
+    expect(screen.getByText("No se pudo añadir el álbum")).toBeInTheDocument();
   });
 
   it("shows a busy banner and disables rows while an album starts", async () => {

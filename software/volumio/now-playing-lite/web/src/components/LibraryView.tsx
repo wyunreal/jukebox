@@ -15,6 +15,7 @@ import {
   ChevronRightIcon,
   MusicIcon,
   PlayIcon,
+  PlusIcon,
 } from "./Icons";
 
 function AlbumArt({ path }: { path?: string }) {
@@ -82,15 +83,19 @@ function yearOf(value?: string): string {
 export function LibraryView({
   state,
   actions,
+  mode = "play",
 }: {
   state: VolumioState | null;
   actions: VolumioActions;
+  mode?: "play" | "add";
 }) {
+  const isAddMode = mode === "add";
   const navigate = useNavigate();
   const [tab, setTab] = useState<"artists" | "albums">("artists");
   const [artist, setArtist] = useState<ArtistItem | null>(null);
   const [starting, setStarting] = useState<AlbumItem | null>(null);
   const [playError, setPlayError] = useState("");
+  const [added, setAdded] = useState("");
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   // albums:// is fast on this box; artists:// can block for many seconds. Build
@@ -134,6 +139,12 @@ export function LibraryView({
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [artist, tab]);
 
+  useEffect(() => {
+    if (!added) return undefined;
+    const timer = window.setTimeout(() => setAdded(""), 3000);
+    return () => window.clearTimeout(timer);
+  }, [added]);
+
   const countLabel = loading
     ? ""
     : isArtistList
@@ -147,12 +158,21 @@ export function LibraryView({
   function selectTab(next: "artists" | "albums"): void {
     setArtist(null);
     setPlayError("");
+    setAdded("");
     setTab(next);
   }
 
-  async function playAlbum(album: AlbumItem): Promise<void> {
+  async function handleAlbum(album: AlbumItem): Promise<void> {
     setStarting(album);
     setPlayError("");
+    setAdded("");
+    if (isAddMode) {
+      const ok = await actions.addAlbum(album.uri);
+      setStarting(null);
+      if (ok) setAdded(album.title);
+      else setPlayError("No se pudo añadir el álbum");
+      return;
+    }
     const ok = await actions.playAlbum(album.uri);
     setStarting(null);
     if (ok) navigate("/");
@@ -174,11 +194,13 @@ export function LibraryView({
       />
 
       <header className="screen-top">
-        <Link to="/" className="back-button">
+        <Link to={isAddMode ? "/queue" : "/"} className="back-button">
           <BackIcon />
-          <span>Ahora suena</span>
+          <span>{isAddMode ? "Cola" : "Ahora suena"}</span>
         </Link>
-        <span className="screen-heading">Biblioteca</span>
+        <span className="screen-heading">
+          {isAddMode ? "Añadir a la cola" : "Biblioteca"}
+        </span>
         <span className="top-count">{countLabel}</span>
       </header>
 
@@ -237,6 +259,7 @@ export function LibraryView({
                         onClick={() => {
                           setArtist(item);
                           setPlayError("");
+                          setAdded("");
                         }}
                       >
                         <ArtistAvatar name={item.title} path={artistArtUrl(item.title)} />
@@ -260,7 +283,7 @@ export function LibraryView({
                           key={album.uri}
                           type="button"
                           className={`library-row${isCurrent ? " is-current" : ""}`}
-                          onClick={() => void playAlbum(album)}
+                          onClick={() => void handleAlbum(album)}
                           disabled={Boolean(starting)}
                         >
                           <AlbumArt path={album.albumart} />
@@ -273,7 +296,7 @@ export function LibraryView({
                             </span>
                           </span>
                           <span className="library-action">
-                            <PlayIcon />
+                            {isAddMode ? <PlusIcon /> : <PlayIcon />}
                           </span>
                         </button>
                       );
@@ -292,7 +315,13 @@ export function LibraryView({
 
       {starting ? (
         <div className="library-busy" role="status">
-          Iniciando «{starting.title}»…
+          {isAddMode ? "Añadiendo" : "Iniciando"} «{starting.title}»…
+        </div>
+      ) : null}
+
+      {added ? (
+        <div className="library-toast" role="status">
+          Añadido «{added}» a la cola
         </div>
       ) : null}
     </section>

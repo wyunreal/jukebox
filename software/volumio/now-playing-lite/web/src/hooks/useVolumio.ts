@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getState, replaceAndPlay, sendCommand } from "../lib/volumio";
+import { addToQueue, getState, replaceAndPlay, sendCommand } from "../lib/volumio";
 import type { VolumioState } from "../lib/types";
 
 const POLL_MS = 1000;
@@ -94,6 +94,27 @@ export function useVolumio() {
     return true;
   }, []);
 
+  const addAlbum = useCallback(async (uri: string): Promise<boolean> => {
+    const response = await addToQueue(uri);
+    if (!response || response.response !== "success") {
+      setError(new Error("No se pudo añadir el álbum"));
+      return false;
+    }
+    setError(null);
+    return true;
+  }, []);
+
+  const clearQueue = useCallback(
+    () =>
+      run("clearQueue", {}, (previous) => ({
+        ...previous,
+        status: "stop",
+        position: 0,
+        seek: 0,
+      })),
+    [run],
+  );
+
   const seek = useCallback(
     (seconds: number) => {
       const position = Math.max(0, Math.round(seconds));
@@ -131,7 +152,18 @@ export function useVolumio() {
     state,
     error,
     refresh,
-    actions: { toggle, next, prev, playAt, playAlbum, seek, setVolume, toggleMute },
+    actions: {
+      toggle,
+      next,
+      prev,
+      playAt,
+      playAlbum,
+      addAlbum,
+      clearQueue,
+      seek,
+      setVolume,
+      toggleMute,
+    },
   };
 }
 

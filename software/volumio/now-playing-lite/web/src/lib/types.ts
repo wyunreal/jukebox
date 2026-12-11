@@ -98,6 +98,8 @@ export interface VolumioActions {
   prev: () => Promise<Response | null>;
   playAt: (index: number) => Promise<Response | null>;
   playAlbum: (uri: string) => Promise<boolean>;
+  addAlbum: (uri: string) => Promise<boolean>;
+  clearQueue: () => Promise<Response | null>;
   seek: (seconds: number) => Promise<Response | null>;
   setVolume: (value: number) => Promise<Response | null>;
   toggleMute: () => Promise<Response | null>;

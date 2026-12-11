@@ -457,6 +457,7 @@ button {
 }
 
 .screen-top,
+.screen-content,
 .queue-body,
 .library-tabs,
 .library-body {
@@ -663,6 +664,71 @@ button {
   color: var(--muted);
   font-size: 20px;
   text-align: center;
+}
+
+.queue-header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+}
+
+.queue-icon-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(20, 21, 19, 0.86);
+  color: var(--text);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.queue-icon-action svg {
+  width: 24px;
+  height: 24px;
+}
+
+.queue-icon-add {
+  border-color: rgba(75, 190, 135, 0.45);
+  color: var(--accent-strong);
+}
+
+.queue-icon-clear {
+  border-color: rgba(255, 138, 117, 0.3);
+  color: #ffb4a8;
+}
+
+.queue-icon-clear.is-confirming {
+  border-color: #ff8a75;
+  background: rgba(255, 80, 60, 0.3);
+  color: #fff;
+}
+
+.queue-icon-action:disabled {
+  opacity: 0.35;
+}
+
+.queue-icon-action:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.queue-toast {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  z-index: 2;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 138, 117, 0.45);
+  border-radius: 999px;
+  background: rgba(20, 21, 19, 0.94);
+  color: #ffb4a8;
+  font-size: 16px;
+  transform: translateX(-50%);
 }
 
 /* --- library ----------------------------------------------------------- */
@@ -968,6 +1034,23 @@ button {
   background: rgba(20, 21, 19, 0.94);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.library-toast {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  z-index: 2;
+  padding: 12px 20px;
+  border: 1px solid rgba(75, 190, 135, 0.55);
+  border-radius: 999px;
+  background: rgba(20, 21, 19, 0.94);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  color: var(--accent-strong);
   font-size: 17px;
   font-weight: 600;
   pointer-events: none;

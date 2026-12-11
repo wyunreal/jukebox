@@ -4,9 +4,13 @@ A small React app that replaces the heavy AngularJS Volumio UI **only on the
 touch screen**. It shows the current track, album art, seek bar, transport
 buttons and volume, plus two full screens in the same visual style:
 
-- **Cola** (`/queue`): the play queue; tap a row to play that index.
+- **Cola** (`/queue`): the play queue; tap a row to play that index. Its
+  header has icon buttons to add an album (`/library/add`) and to clear the
+  queue (with a second-tap confirmation).
 - **Abrir** (`/library`): browse the library by artist → album, or directly
   by album; tap an album to replace the queue and start playing it.
+- **Añadir** (`/library/add`): the same browser in add mode; tapping an album
+  appends it to the queue without interrupting playback.
 
 The Cola and back buttons use real React Router paths, so the physical
 open/close-queue key can drive `/queue` as well.
@@ -140,6 +144,8 @@ before deleting the app.
 | Volume / mute | `?cmd=volume&volume=<0-100>` / `mute` / `unmute` |
 | Queue | `GET /api/v1/getQueue` (poll 5 s while the queue screen is open) |
 | Play a queue item | `GET /api/v1/commands/?cmd=play&N=<index>` |
+| Add an album | `POST /api/v1/addToQueue` with `{uri, service:"mpd"}` |
+| Clear the queue | `GET /api/v1/commands/?cmd=clearQueue` |
 | Library | `GET /api/v1/browse?uri=albums://` (fast; artists are grouped from it) |
 | Artist art | `/albumart?web=<artist>//extralarge&icon=users` |
 | Play an album | `POST /api/v1/replaceAndPlay` with `{uri, service:"mpd"}` |

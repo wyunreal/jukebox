@@ -1,11 +1,12 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getState, replaceAndPlay, sendCommand } from "../lib/volumio";
+import { addToQueue, getState, replaceAndPlay, sendCommand } from "../lib/volumio";
 import type { VolumioState } from "../lib/types";
 import { useVolumio } from "./useVolumio";
 import { deferred } from "../../test/utils";
 
 vi.mock("../lib/volumio", () => ({
+  addToQueue: vi.fn(),
   getState: vi.fn(),
   replaceAndPlay: vi.fn(),
   sendCommand: vi.fn(),
@@ -27,6 +28,7 @@ beforeEach(() => {
   vi.mocked(getState).mockReset();
   vi.mocked(sendCommand).mockReset();
   vi.mocked(replaceAndPlay).mockReset();
+  vi.mocked(addToQueue).mockReset();
   vi.mocked(sendCommand).mockResolvedValue({} as Response);
   vi.mocked(replaceAndPlay).mockResolvedValue({ response: "success" });
 });
@@ -188,6 +190,49 @@ describe("useVolumio", () => {
       status: "play",
     });
     expect(result.current.error).toBeNull();
+  });
+
+  it("adds an album to the queue without replacing playback", async () => {
+    const { result } = await renderLoaded();
+    vi.mocked(addToQueue).mockResolvedValue({ response: "success" });
+    let success = false;
+    await act(async () => {
+      success = await result.current.actions.addAlbum("albums://Metallica/Load");
+    });
+    expect(success).toBe(true);
+    expect(addToQueue).toHaveBeenCalledWith("albums://Metallica/Load");
+    expect(result.current.state).toEqual(initialState);
+    expect(result.current.error).toBeNull();
+  });
+
+  it("reports album add failures", async () => {
+    const { result } = await renderLoaded();
+    vi.mocked(addToQueue).mockResolvedValueOnce(null);
+    let success = true;
+    await act(async () => {
+      success = await result.current.actions.addAlbum("first");
+    });
+    expect(success).toBe(false);
+    expect(result.current.error).toBeInstanceOf(Error);
+
+    vi.mocked(addToQueue).mockResolvedValueOnce({ response: "error" });
+    await act(async () => {
+      success = await result.current.actions.addAlbum("second");
+    });
+    expect(success).toBe(false);
+  });
+
+  it("clears the queue and stops the playback state", async () => {
+    const { result } = await renderLoaded();
+    await act(async () => {
+      await result.current.actions.clearQueue();
+    });
+    expect(sendCommand).toHaveBeenLastCalledWith("clearQueue", {});
+    expect(result.current.state).toMatchObject({
+      status: "stop",
+      position: 0,
+      seek: 0,
+    });
   });
 
   it("reports album start failures", async () => {

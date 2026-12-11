@@ -8,6 +8,8 @@ export function makeActions(overrides: Partial<VolumioActions> = {}): VolumioAct
     prev: vi.fn<VolumioActions["prev"]>().mockResolvedValue(null),
     playAt: vi.fn<VolumioActions["playAt"]>().mockResolvedValue(null),
     playAlbum: vi.fn<VolumioActions["playAlbum"]>().mockResolvedValue(true),
+    addAlbum: vi.fn<VolumioActions["addAlbum"]>().mockResolvedValue(true),
+    clearQueue: vi.fn<VolumioActions["clearQueue"]>().mockResolvedValue({} as Response),
     seek: vi.fn<VolumioActions["seek"]>().mockResolvedValue(null),
     setVolume: vi.fn<VolumioActions["setVolume"]>().mockResolvedValue(null),
     toggleMute: vi.fn<VolumioActions["toggleMute"]>().mockResolvedValue(null),

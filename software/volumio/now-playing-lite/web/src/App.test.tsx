@@ -46,12 +46,14 @@ vi.mock("./components/LibraryView", () => ({
   LibraryView: ({
     state,
     actions,
+    mode = "play",
   }: {
     state: VolumioState | null;
     actions: VolumioActions;
+    mode?: "play" | "add";
   }) => (
     <div data-testid="library">
-      {state?.title || "empty"}|{actions ? "actions" : ""}
+      {state?.title || "empty"}|{actions ? "actions" : ""}|{mode}
     </div>
   ),
 }));
@@ -105,7 +107,13 @@ describe("App", () => {
     queue.unmount();
 
     renderApp("/library");
-    expect(screen.getByTestId("library")).toHaveTextContent("One|actions");
+    expect(screen.getByTestId("library")).toHaveTextContent("One|actions|play");
+  });
+
+  it("renders the add-to-queue library route", () => {
+    renderApp("/library/add");
+    expect(screen.getByTestId("library")).toHaveTextContent("One|actions|add");
+    expect(screen.getByTestId("path")).toHaveTextContent("/library/add");
   });
 
   it("redirects unknown paths to Now Playing", () => {
