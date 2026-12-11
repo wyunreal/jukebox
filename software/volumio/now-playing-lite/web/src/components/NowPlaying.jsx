@@ -46,7 +46,7 @@ export function NowPlaying({ state, error, elapsed, duration, actions }) {
         <div className="top-actions">
           <Link className="top-link" to="/library">
             <PlayIcon />
-            <span>Reproducir</span>
+            <span>Abrir</span>
           </Link>
           <Link className="top-link" to="/queue">
             <QueueIcon />

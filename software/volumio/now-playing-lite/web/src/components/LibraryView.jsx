@@ -33,11 +33,27 @@ function AlbumArt({ path }) {
   );
 }
 
-function ArtistAvatar({ name }) {
+function ArtistAvatar({ name, path }) {
+  const [failed, setFailed] = useState(false);
+  const src = albumArtUrl(path);
   const initial = String(name || "?").trim().charAt(0).toUpperCase() || "?";
+
+  useEffect(() => setFailed(false), [src]);
+
   return (
     <span className="library-avatar" aria-hidden="true">
-      {initial}
+      {src && !failed ? (
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        initial
+      )}
     </span>
   );
 }
@@ -202,7 +218,7 @@ export function LibraryView({ state, actions }) {
                         setPlayError("");
                       }}
                     >
-                      <ArtistAvatar name={item.title} />
+                      <ArtistAvatar name={item.title} path={item.albumart} />
                       <span className="library-text">
                         <span className="library-title">{item.title}</span>
                         <span className="library-subtitle">Ver álbumes</span>

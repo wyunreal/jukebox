@@ -5,7 +5,7 @@ touch screen**. It shows the current track, album art, seek bar, transport
 buttons and volume, plus two full screens in the same visual style:
 
 - **Cola** (`/queue`): the play queue; tap a row to play that index.
-- **Reproducir** (`/library`): browse the library by artist → album, or directly
+- **Abrir** (`/library`): browse the library by artist → album, or directly
   by album; tap an album to replace the queue and start playing it.
 
 The Cola and back buttons use real React Router paths, so the physical
