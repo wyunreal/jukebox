@@ -1,6 +1,17 @@
-function Svg({ children, ...props }) {
+import type { PropsWithChildren, SVGProps } from "react";
+
+function Svg({
+  children,
+  ...props
+}: PropsWithChildren<SVGProps<SVGSVGElement>>) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
       {children}
     </svg>
   );

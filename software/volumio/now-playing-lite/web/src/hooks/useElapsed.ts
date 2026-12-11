@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
+import type { VolumioState } from "../lib/types";
 
-export function useElapsed(state) {
+export function useElapsed(state: VolumioState | null): {
+  elapsed: number;
+  duration: number;
+} {
   const base = useMemo(
     () => ({
       seek: Number(state?.seek) || 0,

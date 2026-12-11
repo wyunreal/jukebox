@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { NowPlaying } from "./components/NowPlaying.jsx";
-import { LibraryView } from "./components/LibraryView.jsx";
-import { QueueView } from "./components/QueueView.jsx";
-import { PotToast } from "./components/PotToast.jsx";
-import { useVolumio } from "./hooks/useVolumio.js";
-import { useElapsed } from "./hooks/useElapsed.js";
-import { useNavCommands, usePotToast } from "./hooks/useBoxEvents.js";
+import { NowPlaying } from "./components/NowPlaying";
+import { LibraryView } from "./components/LibraryView";
+import { QueueView } from "./components/QueueView";
+import { PotToast } from "./components/PotToast";
+import { useVolumio } from "./hooks/useVolumio";
+import { useElapsed } from "./hooks/useElapsed";
+import { useNavCommands, usePotToast } from "./hooks/useBoxEvents";
 
 export default function App() {
   const { state, error, actions } = useVolumio();
@@ -21,7 +21,7 @@ export default function App() {
   }, [location.pathname]);
 
   const handleNav = useCallback(
-    (view) => {
+    (view: string) => {
       if (view === "home") {
         navigate("/");
       } else if (view === "queue") {

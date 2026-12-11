@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { albumArtUrl } from "../lib/volumio.js";
-import { formatTime } from "../lib/format.js";
-import { SeekBar } from "./SeekBar.jsx";
-import { VolumeControl } from "./VolumeControl.jsx";
+import { albumArtUrl } from "../lib/volumio";
+import { formatTime } from "../lib/format";
+import type { VolumioActions, VolumioState } from "../lib/types";
+import { SeekBar } from "./SeekBar";
+import { VolumeControl } from "./VolumeControl";
 import {
   MusicIcon,
   NextIcon,
@@ -11,22 +12,34 @@ import {
   PlayIcon,
   PreviousIcon,
   QueueIcon,
-} from "./Icons.jsx";
+} from "./Icons";
 
-function stateLabel(state) {
+function stateLabel(state: VolumioState | null): string {
   if (!state) return "Conectando";
   if (state.status === "play") return "Reproduciendo";
   if (state.status === "pause") return "En pausa";
   return "Detenido";
 }
 
-export function NowPlaying({ state, error, elapsed, duration, actions }) {
+export function NowPlaying({
+  state,
+  error,
+  elapsed,
+  duration,
+  actions,
+}: {
+  state: VolumioState | null;
+  error: Error | null;
+  elapsed: number;
+  duration: number;
+  actions: VolumioActions;
+}) {
   const art = albumArtUrl(state?.albumart);
   const [artFailed, setArtFailed] = useState(false);
   useEffect(() => setArtFailed(false), [art]);
 
   const playing = state?.status === "play";
-  const volume = Number.parseInt(state?.volume, 10) || 0;
+  const volume = Number.parseInt(String(state?.volume ?? ""), 10) || 0;
   const disableTransport = !state || Boolean(state.disableUiControls);
   const disableVolume = disableTransport || Boolean(state.disableVolumeControl);
   const format = [state?.trackType, state?.service]

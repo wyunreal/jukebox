@@ -1,10 +1,22 @@
 import { useCallback, useEffect, useState } from "react";
-import { ChevronDownIcon, ChevronUpIcon } from "./Icons.jsx";
+import type { RefObject } from "react";
+import { ChevronDownIcon, ChevronUpIcon } from "./Icons";
 
-export function ScrollPager({ targetRef, revision }) {
-  const [pager, setPager] = useState({ up: false, down: false });
+interface PagerState {
+  up: boolean;
+  down: boolean;
+}
 
-  const update = useCallback(() => {
+export function ScrollPager({
+  targetRef,
+  revision,
+}: {
+  targetRef: RefObject<HTMLElement | null>;
+  revision: string | number;
+}) {
+  const [pager, setPager] = useState<PagerState>({ up: false, down: false });
+
+  const update = useCallback((): void => {
     const el = targetRef.current;
     if (!el) {
       setPager({ up: false, down: false });
@@ -20,7 +32,7 @@ export function ScrollPager({ targetRef, revision }) {
   useEffect(() => {
     const el = targetRef.current;
     if (!el) return undefined;
-    const onScroll = () => update();
+    const onScroll = (): void => update();
     el.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", update);
     const frame = window.requestAnimationFrame(update);
@@ -36,7 +48,7 @@ export function ScrollPager({ targetRef, revision }) {
     return () => window.cancelAnimationFrame(frame);
   }, [revision, update]);
 
-  function page(direction) {
+  function page(direction: number): void {
     const el = targetRef.current;
     if (!el) return;
     el.scrollBy({ top: direction * el.clientHeight * 0.9, behavior: "smooth" });

@@ -1,15 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getState, replaceAndPlay, sendCommand } from "../lib/volumio.js";
+import { getState, replaceAndPlay, sendCommand } from "../lib/volumio";
+import type { VolumioState } from "../lib/types";
 
 const POLL_MS = 1000;
 
-export function useVolumio() {
-  const [state, setState] = useState(null);
-  const [error, setError] = useState(null);
-  const aliveRef = useRef(true);
-  const timerRef = useRef(null);
+type OptimisticUpdate = (previous: VolumioState) => VolumioState;
+type CommandParams = Record<string, string | number>;
 
-  const refresh = useCallback(async () => {
+export function useVolumio() {
+  const [state, setState] = useState<VolumioState | null>(null);
+  const [error, setError] = useState<Error | null>(null);
+  const aliveRef = useRef(true);
+  const timerRef = useRef<number | null>(null);
+
+  const refresh = useCallback(async (): Promise<void> => {
     try {
       const next = await getState();
       if (!aliveRef.current) return;
@@ -17,18 +21,18 @@ export function useVolumio() {
       setError(null);
     } catch (err) {
       if (!aliveRef.current) return;
-      setError(err);
+      setError(err as Error);
     }
   }, []);
 
   useEffect(() => {
     aliveRef.current = true;
     let stopped = false;
-    const tick = async () => {
+    const tick = async (): Promise<void> => {
       await refresh();
       if (!stopped) timerRef.current = window.setTimeout(tick, POLL_MS);
     };
-    tick();
+    void tick();
     return () => {
       stopped = true;
       aliveRef.current = false;
@@ -36,15 +40,22 @@ export function useVolumio() {
     };
   }, [refresh]);
 
-  const run = useCallback((cmd, params, optimistic) => {
-    if (optimistic) {
-      setState((previous) => (previous ? optimistic(previous) : previous));
-    }
-    return sendCommand(cmd, params).then((response) => {
-      if (!response) setError(new Error("Volumio command failed"));
-      return response;
-    });
-  }, []);
+  const run = useCallback(
+    (
+      cmd: string,
+      params: CommandParams = {},
+      optimistic?: OptimisticUpdate,
+    ): Promise<Response | null> => {
+      if (optimistic) {
+        setState((previous) => (previous ? optimistic(previous) : previous));
+      }
+      return sendCommand(cmd, params).then((response) => {
+        if (!response) setError(new Error("Volumio command failed"));
+        return response;
+      });
+    },
+    [],
+  );
 
   const toggle = useCallback(
     () =>
@@ -55,11 +66,11 @@ export function useVolumio() {
     [run],
   );
 
-  const next = useCallback(() => run("next"), [run]);
-  const prev = useCallback(() => run("prev"), [run]);
+  const next = useCallback(() => run("next", {}), [run]);
+  const prev = useCallback(() => run("prev", {}), [run]);
 
   const playAt = useCallback(
-    (index) =>
+    (index: number) =>
       run("play", { N: index }, (previous) => ({
         ...previous,
         position: index,
@@ -68,7 +79,7 @@ export function useVolumio() {
     [run],
   );
 
-  const playAlbum = useCallback(async (uri) => {
+  const playAlbum = useCallback(async (uri: string): Promise<boolean> => {
     const response = await replaceAndPlay(uri);
     if (!response || response.response !== "success") {
       setError(new Error("No se pudo iniciar el álbum"));
@@ -84,7 +95,7 @@ export function useVolumio() {
   }, []);
 
   const seek = useCallback(
-    (seconds) => {
+    (seconds: number) => {
       const position = Math.max(0, Math.round(seconds));
       return run("seek", { position }, (previous) => ({
         ...previous,
@@ -95,7 +106,7 @@ export function useVolumio() {
   );
 
   const setVolume = useCallback(
-    (value) => {
+    (value: number) => {
       const volume = Math.max(0, Math.min(100, Math.round(value)));
       return run("volume", { volume }, (previous) => ({
         ...previous,
@@ -123,3 +134,5 @@ export function useVolumio() {
     actions: { toggle, next, prev, playAt, playAlbum, seek, setVolume, toggleMute },
   };
 }
+
+export type VolumioHookResult = ReturnType<typeof useVolumio>;

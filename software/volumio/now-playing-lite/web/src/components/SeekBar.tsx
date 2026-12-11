@@ -1,14 +1,28 @@
 import { useRef, useState } from "react";
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  PointerEvent as ReactPointerEvent,
+} from "react";
 
-function ratioAt(event, element) {
+function ratioAt(event: { clientX: number }, element: HTMLElement): number {
   const rect = element.getBoundingClientRect();
   if (!rect.width) return 0;
   return Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
 }
 
-export function SeekBar({ elapsed, duration, onSeek, disabled }) {
-  const barRef = useRef(null);
-  const [dragRatio, setDragRatio] = useState(null);
+export function SeekBar({
+  elapsed,
+  duration,
+  onSeek,
+  disabled = false,
+}: {
+  elapsed: number;
+  duration: number;
+  onSeek: (seconds: number) => void;
+  disabled?: boolean;
+}) {
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const [dragRatio, setDragRatio] = useState<number | null>(null);
   const available = duration > 0 && !disabled;
   const elapsedRatio = duration > 0 ? elapsed / duration : 0;
   const ratio = available
@@ -16,7 +30,7 @@ export function SeekBar({ elapsed, duration, onSeek, disabled }) {
     : 0;
   const shownSeconds = dragRatio != null ? dragRatio * duration : elapsed;
 
-  function handlePointerDown(event) {
+  function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>): void {
     if (!available) return;
     event.preventDefault();
     try {
@@ -24,23 +38,23 @@ export function SeekBar({ elapsed, duration, onSeek, disabled }) {
     } catch {
       /* pointer capture is best effort */
     }
-    setDragRatio(ratioAt(event, barRef.current));
+    setDragRatio(ratioAt(event, barRef.current!));
   }
 
-  function handlePointerMove(event) {
+  function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>): void {
     if (dragRatio == null || !available) return;
     event.preventDefault();
-    setDragRatio(ratioAt(event, barRef.current));
+    setDragRatio(ratioAt(event, barRef.current!));
   }
 
-  function handlePointerUp(event) {
+  function handlePointerUp(event: ReactPointerEvent<HTMLDivElement>): void {
     if (dragRatio == null || !available) return;
-    const next = ratioAt(event, barRef.current);
+    const next = ratioAt(event, barRef.current!);
     setDragRatio(null);
     onSeek(next * duration);
   }
 
-  function handleKeyDown(event) {
+  function handleKeyDown(event: ReactKeyboardEvent<HTMLDivElement>): void {
     if (!available) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();

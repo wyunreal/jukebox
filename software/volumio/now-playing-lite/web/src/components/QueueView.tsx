@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { albumArtUrl } from "../lib/volumio.js";
-import { formatTime } from "../lib/format.js";
-import { useQueue } from "../hooks/useQueue.js";
-import { ScrollPager } from "./ScrollPager.jsx";
-import { BackIcon, MusicIcon, PlayIcon } from "./Icons.jsx";
+import { albumArtUrl } from "../lib/volumio";
+import { formatTime } from "../lib/format";
+import { useQueue } from "../hooks/useQueue";
+import type { VolumioActions, VolumioState } from "../lib/types";
+import { ScrollPager } from "./ScrollPager";
+import { BackIcon, MusicIcon, PlayIcon } from "./Icons";
 
-function QueueArt({ path, current }) {
+function QueueArt({ path, current }: { path?: string; current: boolean }) {
   const [failed, setFailed] = useState(false);
   const src = albumArtUrl(path);
 
@@ -35,14 +36,27 @@ function QueueArt({ path, current }) {
   );
 }
 
-export function QueueView({ state, actions }) {
+export function QueueView({
+  state,
+  actions,
+}: {
+  state: VolumioState | null;
+  actions: VolumioActions;
+}) {
   const { queue, loading, error } = useQueue();
-  const scrollRef = useRef(null);
-  const currentRef = useRef(null);
-  const current = Number.isInteger(state?.position) ? state.position : -1;
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const currentRef = useRef<HTMLButtonElement | null>(null);
+  const current =
+    typeof state?.position === "number" && Number.isInteger(state.position)
+      ? state.position
+      : -1;
   const ambient = albumArtUrl(state?.albumart);
   const countLabel =
-    queue.length === 0 ? "" : queue.length === 1 ? "1 pista" : `${queue.length} pistas`;
+    queue.length === 0
+      ? ""
+      : queue.length === 1
+        ? "1 pista"
+        : `${queue.length} pistas`;
   const hasQueue = queue.length > 0;
 
   useEffect(() => {

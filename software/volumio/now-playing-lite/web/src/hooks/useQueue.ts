@@ -1,15 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getQueue } from "../lib/volumio.js";
+import { getQueue } from "../lib/volumio";
+import type { QueueItem } from "../lib/types";
 
 const POLL_MS = 5000;
 
-export function useQueue() {
-  const [queue, setQueue] = useState([]);
+export function useQueue(): {
+  queue: QueueItem[];
+  loading: boolean;
+  error: Error | null;
+  refresh: () => Promise<void>;
+} {
+  const [queue, setQueue] = useState<QueueItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<Error | null>(null);
   const aliveRef = useRef(true);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (): Promise<void> => {
     try {
       const data = await getQueue();
       if (!aliveRef.current) return;
@@ -17,7 +23,7 @@ export function useQueue() {
       setError(null);
     } catch (err) {
       if (!aliveRef.current) return;
-      setError(err);
+      setError(err as Error);
     } finally {
       if (aliveRef.current) setLoading(false);
     }
@@ -26,12 +32,12 @@ export function useQueue() {
   useEffect(() => {
     aliveRef.current = true;
     let stopped = false;
-    let timer;
-    const tick = async () => {
+    let timer: number | undefined;
+    const tick = async (): Promise<void> => {
       await refresh();
-      if (!stopped) timer = window.setTimeout(tick, POLL_MS);
+      if (!stopped) timer = window.setTimeout(() => void tick(), POLL_MS);
     };
-    tick();
+    void tick();
     return () => {
       stopped = true;
       aliveRef.current = false;

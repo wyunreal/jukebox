@@ -71,7 +71,7 @@ copy_package() {
     return
   fi
   tar -C "$LOCAL_DIR" \
-    --exclude=web/node_modules --exclude=web/dist \
+    --exclude=web/node_modules --exclude=web/dist --exclude=web/coverage \
     -czf - . \
     | run_ssh "mkdir -p '$REMOTE_DIR' && tar -xzf - -C '$REMOTE_DIR'"
   ok "copied"

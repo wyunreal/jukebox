@@ -18,8 +18,9 @@ it if the Touch Display plugin rewrites `/opt/volumiokiosk.sh`.
 
 ## Why it is fast
 
-- Static production bundle built with Vite: one ~182 kB JS file and ~12 kB CSS
-  (about 60 kB + 3 kB gzipped), with React Router but no other UI framework.
+- React + TypeScript + Vite. Static production bundle: one ~184 kB JS file and
+  ~13 kB CSS (about 60 kB + 3 kB gzipped), with React Router but no other UI
+  framework.
 - No external fonts, icon fonts, images or CDN requests. Icons are inline SVG.
 - No `backdrop-filter` / `filter: blur()`; the album-art ambient background is
   a cheap low-opacity image, not a blurred layer.
@@ -36,18 +37,38 @@ now-playing-lite/
 ├── files/
 │   ├── server.py                           # dependency-free static server
 │   └── jukebox-now-playing-lite.service    # systemd unit (port 3212)
-└── web/                                    # standard React + Vite app
+└── web/                                    # standard React + TypeScript app
     ├── package.json / yarn.lock
-    ├── vite.config.js
+    ├── vite.config.ts / vitest.config.ts
+    ├── tsconfig.json
     ├── index.html
     ├── public/
+    ├── test/setup.ts                       # Testing Library / jest-dom setup
+    ├── test/utils.ts                       # typed test actions / deferred helpers
     └── src/
-        ├── main.jsx / App.jsx
+        ├── main.tsx / App.tsx
         ├── components/                     # NowPlaying, QueueView, SeekBar, …
         ├── hooks/                          # Volumio polling, elapsed time, …
-        ├── lib/                            # API client + formatting
+        ├── lib/                            # API client, types + formatting
         └── styles/global.css
 ```
+
+## Tests
+
+The web UI has a complete Vitest + Testing Library suite. The tests live next
+to the source as `.test.ts` / `.test.tsx` and are type-checked together with the
+application by `tsc`.
+
+```sh
+cd web
+yarn test               # 134 tests
+yarn test:coverage      # 100 % statements / branches / functions / lines
+yarn typecheck          # tsc --noEmit (app + tests)
+yarn build
+```
+
+`vitest.config.ts` enforces 100 % coverage globally. The only exclusions are
+the test files, `src/vite-env.d.ts` and the type-only `src/lib/types.ts`.
 
 ## Install
 

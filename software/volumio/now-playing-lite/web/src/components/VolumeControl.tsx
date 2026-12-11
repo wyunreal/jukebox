@@ -1,16 +1,28 @@
 import { useEffect, useRef, useState } from "react";
-import { MuteIcon, VolumeIcon } from "./Icons.jsx";
+import { MuteIcon, VolumeIcon } from "./Icons";
 
-export function VolumeControl({ volume, mute, disabled, onVolume, onMute }) {
+export function VolumeControl({
+  volume,
+  mute,
+  disabled,
+  onVolume,
+  onMute,
+}: {
+  volume: number;
+  mute: boolean;
+  disabled: boolean;
+  onVolume: (value: number) => void;
+  onMute: () => void;
+}) {
   const [draft, setDraft] = useState(volume);
   const [editing, setEditing] = useState(false);
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (!editing) setDraft(volume);
   }, [volume, editing]);
 
-  function commit() {
+  function commit(): void {
     setEditing(false);
     if (draft !== volume) onVolume(draft);
   }

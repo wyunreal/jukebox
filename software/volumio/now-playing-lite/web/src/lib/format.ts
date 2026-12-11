@@ -1,4 +1,6 @@
-export function formatTime(seconds) {
+import type { PotMessage, PotToastContent } from "./types";
+
+export function formatTime(seconds: number | string | null | undefined): string {
   const value = Number(seconds);
   if (!Number.isFinite(value) || value <= 0) return "0:00";
   const total = Math.floor(value);
@@ -11,7 +13,9 @@ export function formatTime(seconds) {
   return `${minutes}:${String(secs).padStart(2, "0")}`;
 }
 
-export function potToastText(message) {
+export function potToastText(
+  message: PotMessage | null | undefined,
+): PotToastContent | null {
   if (!message || !message.type) return null;
   if (message.type === "balance") {
     const pan = Math.max(-1, Math.min(1, Number(message.pan) || 0));

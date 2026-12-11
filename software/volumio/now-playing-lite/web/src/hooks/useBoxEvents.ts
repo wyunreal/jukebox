@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import type { NavMessage, PotMessage } from "../lib/types";
 
-function localBase(port) {
-  return `http://${window.location.hostname || "localhost"}:${port}`;
+function localBase(port: number): string {
+  return `http://${window.location.hostname}:${port}`;
 }
 
 /* The existing SSE servers replay their last message to every new client. That
@@ -10,15 +11,15 @@ function localBase(port) {
    messages that arrive immediately after the stream opens. */
 const REPLAY_GUARD_MS = 300;
 
-function isReplay(openedAt) {
+function isReplay(openedAt: number): boolean {
   return openedAt > 0 && Date.now() - openedAt < REPLAY_GUARD_MS;
 }
 
-export function usePotToast() {
-  const [toast, setToast] = useState(null);
+export function usePotToast(): PotMessage | null {
+  const [toast, setToast] = useState<PotMessage | null>(null);
 
   useEffect(() => {
-    let source;
+    let source: EventSource;
     let openedAt = 0;
     try {
       source = new EventSource(`${localBase(3210)}/events`);
@@ -28,10 +29,10 @@ export function usePotToast() {
     source.onopen = () => {
       openedAt = Date.now();
     };
-    source.onmessage = (event) => {
+    source.onmessage = (event: MessageEvent<string>) => {
       if (isReplay(openedAt)) return;
       try {
-        const message = JSON.parse(event.data);
+        const message = JSON.parse(event.data) as PotMessage;
         if (message && message.type) {
           setToast({ ...message, id: Date.now() });
         }
@@ -51,9 +52,9 @@ export function usePotToast() {
   return toast;
 }
 
-export function useNavCommands(onNav) {
+export function useNavCommands(onNav: (view: string) => void): void {
   useEffect(() => {
-    let source;
+    let source: EventSource;
     let openedAt = 0;
     try {
       source = new EventSource(`${localBase(3211)}/events`);
@@ -63,10 +64,10 @@ export function useNavCommands(onNav) {
     source.onopen = () => {
       openedAt = Date.now();
     };
-    source.onmessage = (event) => {
+    source.onmessage = (event: MessageEvent<string>) => {
       if (isReplay(openedAt)) return;
       try {
-        const message = JSON.parse(event.data);
+        const message = JSON.parse(event.data) as NavMessage;
         if (message?.type === "nav" && message.view) onNav(message.view);
       } catch {
         /* ignore malformed events */

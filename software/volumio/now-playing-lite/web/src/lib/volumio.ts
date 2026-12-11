@@ -1,16 +1,25 @@
+import type {
+  BrowseResponse,
+  QueueItem,
+  ReplaceAndPlayResponse,
+  VolumioState,
+} from "./types";
+
 const VOLUMIO_PORT = 3000;
 const REQUEST_TIMEOUT_MS = 3000;
 
-function resolveBase() {
+type CommandParams = Record<string, string | number>;
+
+function resolveBase(): string {
   const override = new URLSearchParams(window.location.search).get("volumio");
   if (override) return override.replace(/\/+$/, "");
-  const host = window.location.hostname || "localhost";
+  const host = window.location.hostname;
   return `${window.location.protocol}//${host}:${VOLUMIO_PORT}`;
 }
 
 export const VOLUMIO_BASE = resolveBase();
 
-async function request(path, timeout = REQUEST_TIMEOUT_MS) {
+async function request(path: string, timeout = REQUEST_TIMEOUT_MS): Promise<Response> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeout);
   try {
@@ -26,23 +35,26 @@ async function request(path, timeout = REQUEST_TIMEOUT_MS) {
   }
 }
 
-export async function getState() {
+export async function getState(): Promise<VolumioState> {
   const response = await request("/api/v1/getState");
-  return response.json();
+  return (await response.json()) as VolumioState;
 }
 
-export async function getQueue() {
+export async function getQueue(): Promise<{ queue?: QueueItem[] }> {
   const response = await request("/api/v1/getQueue");
-  return response.json();
+  return (await response.json()) as { queue?: QueueItem[] };
 }
 
-export async function getBrowse(uri) {
+export async function getBrowse(uri: string): Promise<BrowseResponse> {
   const query = new URLSearchParams({ uri });
   const response = await request(`/api/v1/browse?${query.toString()}`, 8000);
-  return response.json();
+  return (await response.json()) as BrowseResponse;
 }
 
-export async function replaceAndPlay(uri, service = "mpd") {
+export async function replaceAndPlay(
+  uri: string,
+  service = "mpd",
+): Promise<ReplaceAndPlayResponse | null> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 8000);
   try {
@@ -56,17 +68,23 @@ export async function replaceAndPlay(uri, service = "mpd") {
       },
       body: JSON.stringify({ uri, service }),
     });
-    if (!response.ok) return null;
-    return await response.json();
-  } catch {
-    return null;
-  } finally {
     window.clearTimeout(timer);
+    if (!response.ok) return null;
+    return (await response.json()) as ReplaceAndPlayResponse;
+  } catch {
+    window.clearTimeout(timer);
+    return null;
   }
 }
 
-export async function sendCommand(cmd, params = {}) {
-  const query = new URLSearchParams({ cmd, ...params });
+export async function sendCommand(
+  cmd: string,
+  params: CommandParams = {},
+): Promise<Response | null> {
+  const query = new URLSearchParams({ cmd });
+  for (const [key, value] of Object.entries(params)) {
+    query.set(key, String(value));
+  }
   try {
     return await request(`/api/v1/commands/?${query.toString()}`, 4000);
   } catch {
@@ -74,13 +92,13 @@ export async function sendCommand(cmd, params = {}) {
   }
 }
 
-export function albumArtUrl(path) {
+export function albumArtUrl(path?: string | null): string {
   if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
   return `${VOLUMIO_BASE}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
-export function artistArtUrl(name) {
+export function artistArtUrl(name?: string | null): string {
   if (!name) return "";
   const web = `${encodeURIComponent(name)}//extralarge`;
   return `${VOLUMIO_BASE}/albumart?web=${web}&icon=users`;

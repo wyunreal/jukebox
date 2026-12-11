@@ -79,7 +79,7 @@ build_web() {
   yarn_bin="$(ensure_yarn)"
   BUILD_DIR="$(mktemp -d /tmp/jukebox-now-playing-build.XXXXXX)"
   say "Building the React app with Yarn"
-  tar -C "$WEB_DIR" --exclude=node_modules --exclude=dist -cf - . \
+  tar -C "$WEB_DIR" --exclude=node_modules --exclude=dist --exclude=coverage -cf - . \
     | tar -C "$BUILD_DIR" -xf -
   (
     cd "$BUILD_DIR"

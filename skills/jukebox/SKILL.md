@@ -423,8 +423,8 @@ states above.
   to switch between the now-playing home and the play queue. Used by the
   keyboard's open/close key; separate from `pot-overlay` on purpose.
   Install with `software/volumio/ui-nav/deploy.sh install`.
-- `software/volumio/now-playing-lite/` — fast React + Vite Now Playing, queue
-  and library screens for the touch display only (port 3212,
+- `software/volumio/now-playing-lite/` — fast React + TypeScript + Vite Now Playing,
+  queue and library screens for the touch display only (port 3212,
   `jukebox-now-playing-lite.service`). Built with Yarn at install time from
   `web/`; polls `/api/v1/getState` and `/api/v1/getQueue`, uses React Router
   paths `/`, `/queue` and `/library`, and plays queue rows with

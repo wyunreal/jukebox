@@ -1,16 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { albumArtUrl, artistArtUrl } from "../lib/volumio.js";
-import { useBrowse } from "../hooks/useBrowse.js";
-import { ScrollPager } from "./ScrollPager.jsx";
+import { albumArtUrl, artistArtUrl } from "../lib/volumio";
+import { useBrowse } from "../hooks/useBrowse";
+import { ScrollPager } from "./ScrollPager";
+import type {
+  AlbumItem,
+  ArtistItem,
+  BrowseItem,
+  VolumioActions,
+  VolumioState,
+} from "../lib/types";
 import {
   BackIcon,
   ChevronRightIcon,
   MusicIcon,
   PlayIcon,
-} from "./Icons.jsx";
+} from "./Icons";
 
-function AlbumArt({ path }) {
+function AlbumArt({ path }: { path?: string }) {
   const [failed, setFailed] = useState(false);
   const src = albumArtUrl(path);
 
@@ -34,10 +41,10 @@ function AlbumArt({ path }) {
   );
 }
 
-function ArtistAvatar({ name, path }) {
+function ArtistAvatar({ name, path }: { name: string; path: string }) {
   const [failed, setFailed] = useState(false);
   const src = albumArtUrl(path);
-  const initial = String(name || "?").trim().charAt(0).toUpperCase() || "?";
+  const initial = String(name).trim().charAt(0).toUpperCase() || "?";
 
   useEffect(() => setFailed(false), [src]);
 
@@ -59,7 +66,7 @@ function ArtistAvatar({ name, path }) {
   );
 }
 
-function isAlbumItem(item) {
+function isAlbumItem(item: BrowseItem): item is AlbumItem {
   return (
     item?.type === "folder" &&
     Boolean(item.title) &&
@@ -68,17 +75,23 @@ function isAlbumItem(item) {
   );
 }
 
-function yearOf(value) {
+function yearOf(value?: string): string {
   return value ? String(value).slice(0, 4) : "";
 }
 
-export function LibraryView({ state, actions }) {
+export function LibraryView({
+  state,
+  actions,
+}: {
+  state: VolumioState | null;
+  actions: VolumioActions;
+}) {
   const navigate = useNavigate();
-  const [tab, setTab] = useState("artists");
-  const [artist, setArtist] = useState(null);
-  const [starting, setStarting] = useState(null);
+  const [tab, setTab] = useState<"artists" | "albums">("artists");
+  const [artist, setArtist] = useState<ArtistItem | null>(null);
+  const [starting, setStarting] = useState<AlbumItem | null>(null);
   const [playError, setPlayError] = useState("");
-  const scrollRef = useRef(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
 
   // albums:// is fast on this box; artists:// can block for many seconds. Build
   // the artist index from the album list and fetch artist art lazily instead.
@@ -90,17 +103,17 @@ export function LibraryView({ state, actions }) {
       items
         .filter(isAlbumItem)
         .sort((a, b) => {
-          const byArtist = (a.artist || "").localeCompare(b.artist || "", "es");
+          const byArtist = a.artist.localeCompare(b.artist, "es");
           if (byArtist) return byArtist;
           const byYear = (a.year || "").localeCompare(b.year || "");
           if (byYear) return byYear;
-          return (a.title || "").localeCompare(b.title || "", "es");
+          return a.title.localeCompare(b.title, "es");
         }),
     [items],
   );
 
   const artists = useMemo(() => {
-    const byName = new Map();
+    const byName = new Map<string, ArtistItem>();
     for (const album of albums) {
       const name = album.artist;
       const entry = byName.get(name);
@@ -115,30 +128,29 @@ export function LibraryView({ state, actions }) {
   const artistAlbums = artist
     ? albums.filter((album) => album.artist === artist.title)
     : albums;
-  const visible = isArtistList ? artists : artistAlbums;
+  const visibleCount = isArtistList ? artists.length : artistAlbums.length;
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [artist, tab]);
-  const count = visible.length;
+
   const countLabel = loading
     ? ""
     : isArtistList
-      ? count === 1
+      ? visibleCount === 1
         ? "1 artista"
-        : `${count} artistas`
-      : count === 1
+        : `${visibleCount} artistas`
+      : visibleCount === 1
         ? "1 álbum"
-        : `${count} álbumes`;
+        : `${visibleCount} álbumes`;
 
-  function selectTab(next) {
+  function selectTab(next: "artists" | "albums"): void {
     setArtist(null);
     setPlayError("");
     setTab(next);
   }
 
-  async function playAlbum(album) {
-    if (starting) return;
+  async function playAlbum(album: AlbumItem): Promise<void> {
     setStarting(album);
     setPlayError("");
     const ok = await actions.playAlbum(album.uri);
@@ -205,75 +217,75 @@ export function LibraryView({ state, actions }) {
         <div className="screen-content">
           <div className="library-scroll" ref={scrollRef}>
             {loading ? <p className="library-status">Cargando biblioteca…</p> : null}
-          {!loading && error ? (
-            <p className="library-status">No se pudo cargar la biblioteca</p>
-          ) : null}
-          {!loading && !error && visible.length === 0 ? (
-            <p className="library-status">
-              {isArtistList ? "No hay artistas" : "No hay álbumes"}
-            </p>
-          ) : null}
+            {!loading && error ? (
+              <p className="library-status">No se pudo cargar la biblioteca</p>
+            ) : null}
+            {!loading && !error && visibleCount === 0 ? (
+              <p className="library-status">
+                {isArtistList ? "No hay artistas" : "No hay álbumes"}
+              </p>
+            ) : null}
 
-          {visible.length > 0 ? (
-            <div className="library-list">
-              {isArtistList
-                ? visible.map((item) => (
-                    <button
-                      key={item.uri}
-                      type="button"
-                      className="library-row"
-                      onClick={() => {
-                        setArtist(item);
-                        setPlayError("");
-                      }}
-                    >
-                      <ArtistAvatar name={item.title} path={artistArtUrl(item.title)} />
-                      <span className="library-text">
-                        <span className="library-title">{item.title}</span>
-                        <span className="library-subtitle">
-                          {item.count === 1 ? "1 álbum" : `${item.count} álbumes`}
-                        </span>
-                      </span>
-                      <span className="library-action">
-                        <ChevronRightIcon />
-                      </span>
-                    </button>
-                  ))
-                : visible.map((album) => {
-                    const isCurrent =
-                      album.title === currentAlbum &&
-                      album.artist === currentArtist;
-                    return (
+            {visibleCount > 0 ? (
+              <div className="library-list">
+                {isArtistList
+                  ? artists.map((item) => (
                       <button
-                        key={album.uri}
+                        key={item.title}
                         type="button"
-                        className={`library-row${isCurrent ? " is-current" : ""}`}
-                        onClick={() => playAlbum(album)}
-                        disabled={Boolean(starting)}
+                        className="library-row"
+                        onClick={() => {
+                          setArtist(item);
+                          setPlayError("");
+                        }}
                       >
-                        <AlbumArt path={album.albumart} />
+                        <ArtistAvatar name={item.title} path={artistArtUrl(item.title)} />
                         <span className="library-text">
-                          <span className="library-title">{album.title}</span>
+                          <span className="library-title">{item.title}</span>
                           <span className="library-subtitle">
-                            {[album.artist, yearOf(album.year)]
-                              .filter(Boolean)
-                              .join(" · ")}
+                            {item.count === 1 ? "1 álbum" : `${item.count} álbumes`}
                           </span>
                         </span>
                         <span className="library-action">
-                          <PlayIcon />
+                          <ChevronRightIcon />
                         </span>
                       </button>
-                    );
-                  })}
-            </div>
-          ) : null}
+                    ))
+                  : artistAlbums.map((album) => {
+                      const isCurrent =
+                        album.title === currentAlbum &&
+                        album.artist === currentArtist;
+                      return (
+                        <button
+                          key={album.uri}
+                          type="button"
+                          className={`library-row${isCurrent ? " is-current" : ""}`}
+                          onClick={() => void playAlbum(album)}
+                          disabled={Boolean(starting)}
+                        >
+                          <AlbumArt path={album.albumart} />
+                          <span className="library-text">
+                            <span className="library-title">{album.title}</span>
+                            <span className="library-subtitle">
+                              {[album.artist, yearOf(album.year)]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </span>
+                          </span>
+                          <span className="library-action">
+                            <PlayIcon />
+                          </span>
+                        </button>
+                      );
+                    })}
+              </div>
+            ) : null}
 
             {playError ? <p className="library-error">{playError}</p> : null}
           </div>
           <ScrollPager
             targetRef={scrollRef}
-            revision={`${tab}:${artist?.title || ""}:${visible.length}:${loading}:${Boolean(error)}`}
+            revision={`${tab}:${artist?.title || ""}:${visibleCount}:${loading}:${Boolean(error)}`}
           />
         </div>
       </div>
