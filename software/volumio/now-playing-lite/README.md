@@ -2,10 +2,14 @@
 
 A small React app that replaces the heavy AngularJS Volumio UI **only on the
 touch screen**. It shows the current track, album art, seek bar, transport
-buttons and volume, plus a **Cola** screen with the play queue in the same
-visual style. The Cola button opens `/queue`; the back button returns to `/`.
-Both screens are real routes handled by React Router, so they can also be
-opened by path (including the physical open/close-queue key).
+buttons and volume, plus two full screens in the same visual style:
+
+- **Cola** (`/queue`): the play queue; tap a row to play that index.
+- **Reproducir** (`/library`): browse the library by artist → album, or directly
+  by album; tap an album to replace the queue and start playing it.
+
+The Cola and back buttons use real React Router paths, so the physical
+open/close-queue key can drive `/queue` as well.
 
 Phones and other browsers are untouched: `http://<jukebox>/` and
 `http://<jukebox>:3000/` keep serving normal Volumio. The kiosk URL is changed
@@ -14,8 +18,8 @@ it if the Touch Display plugin rewrites `/opt/volumiokiosk.sh`.
 
 ## Why it is fast
 
-- Static production bundle built with Vite: one ~177 kB JS file and ~9 kB CSS
-  (about 58 kB + 2.5 kB gzipped), with React Router but no other UI framework.
+- Static production bundle built with Vite: one ~182 kB JS file and ~12 kB CSS
+  (about 60 kB + 3 kB gzipped), with React Router but no other UI framework.
 - No external fonts, icon fonts, images or CDN requests. Icons are inline SVG.
 - No `backdrop-filter` / `filter: blur()`; the album-art ambient background is
   a cheap low-opacity image, not a blurred layer.
@@ -115,6 +119,10 @@ before deleting the app.
 | Volume / mute | `?cmd=volume&volume=<0-100>` / `mute` / `unmute` |
 | Queue | `GET /api/v1/getQueue` (poll 5 s while the queue screen is open) |
 | Play a queue item | `GET /api/v1/commands/?cmd=play&N=<index>` |
+| Library artists | `GET /api/v1/browse?uri=artists://` |
+| Library albums | `GET /api/v1/browse?uri=albums://` |
+| Albums of an artist | `GET /api/v1/browse?uri=artists://<artist>` |
+| Play an album | `POST /api/v1/replaceAndPlay` with `{uri, service:"mpd"}` |
 | Album art | `state.albumart` relative to `http://localhost:3000` |
 
 The API is reached directly (Volumio sends `Access-Control-Allow-Origin: *`), so
@@ -131,10 +139,11 @@ there is no proxy in the middle.
 
 ## Notes / caveats
 
-- The queue screen is served at `/queue`; the Python server falls back to
-  `index.html` for extension-less paths, so a direct load or reload of
-  `http://localhost:3212/queue` works. Tapping a row plays that queue index;
-  the current row is highlighted and scrolled into view.
+- The queue and library screens are served at `/queue` and `/library`; the
+  Python server falls back to `index.html` for extension-less paths, so a direct
+  load or reload works. Tapping a queue row plays that index; tapping an album
+  replaces the queue with the album and starts playing it, then returns to Now
+  Playing.
 - The app binds to `127.0.0.1` only. If you ever want to open the lite UI from
   a phone, change `JNP_HOST` in the unit; the default keeps phones on normal
   Volumio.

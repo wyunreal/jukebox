@@ -48,19 +48,19 @@ export function QueueView({ state, actions }) {
   }, [hasQueue, current]);
 
   return (
-    <section className="queue-view" aria-label="Cola de reproducción">
+    <section className="screen-view queue-view" aria-label="Cola de reproducción">
       <div
         className="ambient"
         style={ambient ? { backgroundImage: `url("${ambient}")` } : undefined}
       />
 
-      <header className="queue-top">
+      <header className="screen-top">
         <Link to="/" className="back-button">
           <BackIcon />
           <span>Ahora suena</span>
         </Link>
-        <span className="queue-heading">Cola</span>
-        <span className="queue-count">{countLabel}</span>
+        <span className="screen-heading">Cola</span>
+        <span className="top-count">{countLabel}</span>
       </header>
 
       <div className="queue-body">

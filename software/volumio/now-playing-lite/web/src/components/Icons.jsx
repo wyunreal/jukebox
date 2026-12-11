@@ -70,6 +70,14 @@ export function BackIcon() {
   );
 }
 
+export function ChevronRightIcon() {
+  return (
+    <Svg>
+      <path d="M8.6 16.6 14 12 8.6 7.4 10 6l6 6-6 6z" />
+    </Svg>
+  );
+}
+
 export function MusicIcon() {
   return (
     <Svg>

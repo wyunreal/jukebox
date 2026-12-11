@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { NowPlaying } from "./components/NowPlaying.jsx";
+import { LibraryView } from "./components/LibraryView.jsx";
 import { QueueView } from "./components/QueueView.jsx";
 import { PotToast } from "./components/PotToast.jsx";
 import { useVolumio } from "./hooks/useVolumio.js";
@@ -48,6 +49,7 @@ export default function App() {
             />
           }
         />
+        <Route path="/library" element={<LibraryView state={state} actions={actions} />} />
         <Route path="/queue" element={<QueueView state={state} actions={actions} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -36,6 +36,35 @@ export async function getQueue() {
   return response.json();
 }
 
+export async function getBrowse(uri) {
+  const query = new URLSearchParams({ uri });
+  const response = await request(`/api/v1/browse?${query.toString()}`, 8000);
+  return response.json();
+}
+
+export async function replaceAndPlay(uri, service = "mpd") {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(`${VOLUMIO_BASE}/api/v1/replaceAndPlay`, {
+      method: "POST",
+      cache: "no-store",
+      signal: controller.signal,
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ uri, service }),
+    });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 export async function sendCommand(cmd, params = {}) {
   const query = new URLSearchParams({ cmd, ...params });
   try {

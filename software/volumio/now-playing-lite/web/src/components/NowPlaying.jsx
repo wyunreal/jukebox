@@ -43,10 +43,16 @@ export function NowPlaying({ state, error, elapsed, duration, actions }) {
 
       <header className="now-top">
         <span className="eyebrow">{stateLabel(state)}</span>
-        <Link className="queue-link" to="/queue">
-          <QueueIcon />
-          <span>Cola</span>
-        </Link>
+        <div className="top-actions">
+          <Link className="top-link" to="/library">
+            <PlayIcon />
+            <span>Reproducir</span>
+          </Link>
+          <Link className="top-link" to="/queue">
+            <QueueIcon />
+            <span>Cola</span>
+          </Link>
+        </div>
       </header>
 
       <div className="now-main">

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getState, sendCommand } from "../lib/volumio.js";
+import { getState, replaceAndPlay, sendCommand } from "../lib/volumio.js";
 
 const POLL_MS = 1000;
 
@@ -68,6 +68,21 @@ export function useVolumio() {
     [run],
   );
 
+  const playAlbum = useCallback(async (uri) => {
+    const response = await replaceAndPlay(uri);
+    if (!response || response.response !== "success") {
+      setError(new Error("No se pudo iniciar el álbum"));
+      return false;
+    }
+    setState((previous) =>
+      previous
+        ? { ...previous, position: 0, seek: 0, status: "play" }
+        : previous,
+    );
+    setError(null);
+    return true;
+  }, []);
+
   const seek = useCallback(
     (seconds) => {
       const position = Math.max(0, Math.round(seconds));
@@ -105,6 +120,6 @@ export function useVolumio() {
     state,
     error,
     refresh,
-    actions: { toggle, next, prev, playAt, seek, setVolume, toggleMute },
+    actions: { toggle, next, prev, playAt, playAlbum, seek, setVolume, toggleMute },
   };
 }

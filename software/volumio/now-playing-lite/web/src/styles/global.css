@@ -111,7 +111,13 @@ button {
   color: var(--muted);
 }
 
-.queue-link {
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-link {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -128,12 +134,12 @@ button {
   touch-action: manipulation;
 }
 
-.queue-link svg {
+.top-link svg {
   width: 30px;
   height: 30px;
 }
 
-.queue-link:active {
+.top-link:active {
   border-color: var(--accent);
   background: var(--accent);
   color: #07140d;
@@ -430,16 +436,14 @@ button {
 
 /* --- queue ------------------------------------------------------------- */
 
-.queue-view {
+.screen-view {
   position: relative;
-  display: grid;
-  grid-template-rows: 84px minmax(0, 1fr);
   height: 100%;
   overflow: hidden;
   background: var(--bg);
 }
 
-.queue-view::after {
+.screen-view::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -452,18 +456,30 @@ button {
   pointer-events: none;
 }
 
-.queue-top,
-.queue-body {
+.screen-top,
+.queue-body,
+.library-tabs,
+.library-body {
   position: relative;
   z-index: 1;
 }
 
-.queue-top {
+.screen-top {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 0 24px;
   border-bottom: 1px solid var(--line);
+}
+
+.queue-view {
+  display: grid;
+  grid-template-rows: 84px minmax(0, 1fr);
+}
+
+.library-view {
+  display: grid;
+  grid-template-rows: 84px 56px minmax(0, 1fr);
 }
 
 .back-button {
@@ -493,7 +509,7 @@ button {
   background: rgba(75, 190, 135, 0.14);
 }
 
-.queue-heading {
+.screen-heading {
   color: var(--muted);
   font-size: 17px;
   font-weight: 700;
@@ -501,7 +517,7 @@ button {
   text-transform: uppercase;
 }
 
-.queue-count {
+.top-count {
   justify-self: end;
   color: var(--muted);
   font-size: 16px;
@@ -645,6 +661,252 @@ button {
   color: var(--muted);
   font-size: 20px;
   text-align: center;
+}
+
+/* --- library ----------------------------------------------------------- */
+
+.library-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px 8px;
+}
+
+.library-tab {
+  flex: 1;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--muted);
+  font-size: 19px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.library-tab.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #07140d;
+}
+
+.library-tab:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.library-tab.is-active:active {
+  background: var(--accent-strong);
+}
+
+.library-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.library-context {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 48px;
+  padding: 0 24px;
+}
+
+.library-context button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 16px 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.library-context button:active {
+  border-color: var(--accent);
+  background: rgba(75, 190, 135, 0.14);
+}
+
+.library-context button svg {
+  width: 26px;
+  height: 26px;
+}
+
+.library-context strong {
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px 24px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.library-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.library-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.library-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.library-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 48px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.library-row:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.library-row:disabled {
+  opacity: 0.55;
+}
+
+.library-row.is-current {
+  border-color: rgba(75, 190, 135, 0.45);
+  background: rgba(75, 190, 135, 0.13);
+}
+
+.library-art,
+.library-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+}
+
+.library-art {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #2a2b28;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.library-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.library-art > svg {
+  width: 26px;
+  height: 26px;
+}
+
+.library-avatar {
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(75, 190, 135, 0.35), rgba(75, 190, 135, 0.08));
+  color: var(--accent-strong);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.library-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.library-title {
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-subtitle {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(75, 190, 135, 0.14);
+  color: var(--accent-strong);
+}
+
+.library-action svg {
+  width: 24px;
+  height: 24px;
+}
+
+.library-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 20px;
+  text-align: center;
+}
+
+.library-error {
+  margin: 14px 0 0;
+  color: #ffb4a8;
+  font-size: 16px;
+  text-align: center;
+}
+
+.library-busy {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  z-index: 2;
+  padding: 12px 20px;
+  border: 1px solid rgba(75, 190, 135, 0.45);
+  border-radius: 999px;
+  background: rgba(20, 21, 19, 0.94);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translateX(-50%);
 }
 
 /* --- pot overlay (balance / bass / treble) ----------------------------- */
