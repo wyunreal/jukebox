@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 export type IconButtonVariant =
   | "transport"
   | "secondary"
+  | "favourite"
   | "mute"
   | "primary"
   | "danger";
@@ -14,6 +15,7 @@ function classNameFor(
 ): string {
   let className = "icon-button";
   if (variant === "secondary") className = "icon-button secondary-button";
+  if (variant === "favourite") className = "icon-button favourite-button";
   if (variant === "mute") className = "icon-button mute-button";
   if (variant === "primary") className = "play-button";
   if (variant === "danger") {

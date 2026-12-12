@@ -3,7 +3,9 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useVolumio } from "./hooks/useVolumio";
 import { useElapsed } from "./hooks/useElapsed";
+import { useFavourite } from "./hooks/useFavourite";
 import { useNavCommands, usePotToast } from "./hooks/useBoxEvents";
+import { usePlaylistSave } from "./hooks/usePlaylistSave";
 import type { PotMessage, VolumioActions, VolumioState } from "./lib/types";
 import App from "./App";
 import { makeActions } from "../test/utils";
@@ -14,18 +16,25 @@ vi.mock("./hooks/useBoxEvents", () => ({
   useNavCommands: vi.fn(),
   usePotToast: vi.fn(),
 }));
+vi.mock("./hooks/usePlaylistSave", () => ({ usePlaylistSave: vi.fn() }));
+vi.mock("./hooks/useFavourite", () => ({ useFavourite: vi.fn() }));
 vi.mock("./components/NowPlaying", () => ({
   NowPlaying: ({
     state,
     error,
     actions,
+    favourite,
+    favouriteBusy,
   }: {
     state: VolumioState | null;
     error: Error | null;
     actions: VolumioActions;
+    favourite: boolean;
+    favouriteBusy: boolean;
   }) => (
     <div data-testid="now-playing">
-      {state?.title || "empty"}|{error ? "error" : "ok"}|{actions ? "actions" : ""}
+      {state?.title || "empty"}|{error ? "error" : "ok"}|{actions ? "actions" : ""}|
+      {favourite ? "fav" : "nofav"}|{favouriteBusy ? "busy" : "idle"}
     </div>
   ),
 }));
@@ -88,6 +97,15 @@ beforeEach(() => {
   });
   vi.mocked(useElapsed).mockReturnValue({ elapsed: 10, duration: 100 });
   vi.mocked(usePotToast).mockReturnValue({ type: "bass" });
+  vi.mocked(usePlaylistSave).mockReturnValue({
+    toast: null,
+    save: vi.fn(),
+  });
+  vi.mocked(useFavourite).mockReturnValue({
+    favourite: false,
+    busy: false,
+    toggle: vi.fn(),
+  });
   vi.mocked(useNavCommands).mockClear();
 });
 
@@ -140,5 +158,65 @@ describe("App", () => {
 
     act(() => onNav("unknown"));
     expect(screen.getByTestId("path")).toHaveTextContent("/");
+  });
+
+  it("toggles favourite when the physical favourite key asks the UI", () => {
+    const toggle = vi.fn();
+    vi.mocked(useFavourite).mockReturnValue({
+      favourite: false,
+      busy: false,
+      toggle,
+    });
+    renderApp("/");
+    const onUiAction = vi.mocked(useNavCommands).mock.calls[0][1];
+
+    act(() => onUiAction?.("favourite"));
+    expect(toggle).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes the favourite state to Now Playing", () => {
+    vi.mocked(useFavourite).mockReturnValue({
+      favourite: true,
+      busy: true,
+      toggle: vi.fn(),
+    });
+    renderApp("/");
+    expect(screen.getByTestId("now-playing")).toHaveTextContent(
+      "One|ok|actions|fav|busy",
+    );
+  });
+
+  it("saves the queue when the physical save key asks the UI", () => {
+    const save = vi.fn();
+    vi.mocked(usePlaylistSave).mockReturnValue({ toast: null, save });
+    renderApp("/");
+    const onUiAction = vi.mocked(useNavCommands).mock.calls[0][1];
+
+    act(() => onUiAction?.("savequeue"));
+    expect(save).toHaveBeenCalledTimes(1);
+
+    act(() => onUiAction?.("favourite"));
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders the playlist saved and error toasts", () => {
+    vi.mocked(usePlaylistSave).mockReturnValue({
+      toast: { kind: "success", name: "Playlist 4" },
+      save: vi.fn(),
+    });
+    const success = renderApp("/");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Playlist «Playlist 4» guardada",
+    );
+    success.unmount();
+
+    vi.mocked(usePlaylistSave).mockReturnValue({
+      toast: { kind: "error", message: "No se pudo guardar la playlist" },
+      save: vi.fn(),
+    });
+    renderApp("/");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "No se pudo guardar la playlist",
+    );
   });
 });

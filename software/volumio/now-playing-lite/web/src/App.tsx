@@ -3,15 +3,20 @@ import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-
 import { NowPlaying } from "./components/NowPlaying";
 import { LibraryView } from "./components/LibraryView";
 import { QueueView } from "./components/QueueView";
+import { PlaylistToast } from "./components/PlaylistToast";
 import { PotToast } from "./components/PotToast";
 import { useVolumio } from "./hooks/useVolumio";
 import { useElapsed } from "./hooks/useElapsed";
+import { useFavourite } from "./hooks/useFavourite";
+import { usePlaylistSave } from "./hooks/usePlaylistSave";
 import { useNavCommands, usePotToast } from "./hooks/useBoxEvents";
 
 export default function App() {
   const { state, error, actions } = useVolumio();
   const { elapsed, duration } = useElapsed(state);
   const potToast = usePotToast();
+  const playlist = usePlaylistSave();
+  const favourite = useFavourite(state);
   const navigate = useNavigate();
   const location = useLocation();
   const pathRef = useRef(location.pathname);
@@ -32,7 +37,15 @@ export default function App() {
     },
     [navigate],
   );
-  useNavCommands(handleNav);
+
+  const handleUiAction = useCallback(
+    (action: string) => {
+      if (action === "savequeue") void playlist.save();
+      else if (action === "favourite") void favourite.toggle();
+    },
+    [playlist.save, favourite.toggle],
+  );
+  useNavCommands(handleNav, handleUiAction);
 
   return (
     <main className="app">
@@ -46,6 +59,9 @@ export default function App() {
               elapsed={elapsed}
               duration={duration}
               actions={actions}
+              favourite={favourite.favourite}
+              favouriteBusy={favourite.busy}
+              onToggleFavourite={favourite.toggle}
             />
           }
         />
@@ -58,6 +74,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <PotToast message={potToast} />
+      <PlaylistToast toast={playlist.toast} />
     </main>
   );
 }

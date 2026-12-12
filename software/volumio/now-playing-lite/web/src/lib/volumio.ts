@@ -51,6 +51,13 @@ export async function getBrowse(uri: string): Promise<BrowseResponse> {
   return (await response.json()) as BrowseResponse;
 }
 
+export async function getPlaylists(): Promise<string[]> {
+  const response = await request("/api/v1/listplaylists");
+  const data = (await response.json()) as unknown;
+  if (!Array.isArray(data)) return [];
+  return data.filter((name): name is string => typeof name === "string");
+}
+
 export async function replaceAndPlay(
   uri: string,
   service = "mpd",

@@ -147,6 +147,7 @@ describe("design system primitives", () => {
       transport: vi.fn(),
       secondary: vi.fn(),
       active: vi.fn(),
+      favourite: vi.fn(),
       mute: vi.fn(),
       primary: vi.fn(),
       danger: vi.fn(),
@@ -172,6 +173,13 @@ describe("design system primitives", () => {
           label="Repetir"
           icon={<MusicIcon />}
           onClick={actions.active}
+          pressed
+        />
+        <IconButton
+          variant="favourite"
+          label="Favorito"
+          icon={<MusicIcon />}
+          onClick={actions.favourite}
           pressed
         />
         <IconButton
@@ -224,6 +232,14 @@ describe("design system primitives", () => {
       "aria-pressed",
       "true",
     );
+    expect(screen.getByRole("button", { name: "Favorito" })).toHaveClass(
+      "favourite-button",
+      "is-active",
+    );
+    expect(screen.getByRole("button", { name: "Favorito" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     expect(screen.getByRole("button", { name: "Silenciar" })).toHaveClass(
       "icon-button",
       "mute-button",
@@ -250,6 +266,7 @@ describe("design system primitives", () => {
     expect(actions.transport).toHaveBeenCalledTimes(1);
     expect(actions.secondary).toHaveBeenCalledTimes(1);
     expect(actions.active).toHaveBeenCalledTimes(1);
+    expect(actions.favourite).toHaveBeenCalledTimes(1);
     expect(actions.mute).not.toHaveBeenCalled();
     expect(actions.primary).toHaveBeenCalledTimes(1);
     expect(actions.danger).toHaveBeenCalledTimes(1);
@@ -389,6 +406,8 @@ describe("design system primitives", () => {
         <Toast variant="library-busy">Iniciando</Toast>
         <Toast variant="library-success">Añadido</Toast>
         <Toast variant="queue-error">No se pudo vaciar</Toast>
+        <Toast variant="playlist-success">Playlist guardada</Toast>
+        <Toast variant="playlist-error">No se pudo guardar</Toast>
       </>,
     );
 
@@ -405,6 +424,19 @@ describe("design system primitives", () => {
     expect(screen.getByText("Iniciando")).toHaveAttribute("role", "status");
     expect(screen.getByText("Añadido")).toHaveAttribute("role", "status");
     expect(screen.getByText("No se pudo vaciar")).toHaveAttribute("role", "alert");
+    expect(screen.getByText("Playlist guardada")).toHaveClass("playlist-toast");
+    expect(screen.getByText("Playlist guardada")).toHaveAttribute(
+      "role",
+      "status",
+    );
+    expect(screen.getByText("No se pudo guardar")).toHaveClass(
+      "playlist-toast",
+      "is-error",
+    );
+    expect(screen.getByText("No se pudo guardar")).toHaveAttribute(
+      "role",
+      "alert",
+    );
   });
 
   it("renders pot toast content or nothing", () => {

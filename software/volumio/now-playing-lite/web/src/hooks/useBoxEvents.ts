@@ -52,7 +52,10 @@ export function usePotToast(): PotMessage | null {
   return toast;
 }
 
-export function useNavCommands(onNav: (view: string) => void): void {
+export function useNavCommands(
+  onNav: (view: string) => void,
+  onUiAction?: (action: string) => void,
+): void {
   useEffect(() => {
     let source: EventSource;
     let openedAt = 0;
@@ -68,11 +71,15 @@ export function useNavCommands(onNav: (view: string) => void): void {
       if (isReplay(openedAt)) return;
       try {
         const message = JSON.parse(event.data) as NavMessage;
-        if (message?.type === "nav" && message.view) onNav(message.view);
+        if (message?.type === "nav" && message.view) {
+          onNav(message.view);
+        } else if (message?.type === "ui" && message.action) {
+          onUiAction?.(message.action);
+        }
       } catch {
         /* ignore malformed events */
       }
     };
     return () => source.close();
-  }, [onNav]);
+  }, [onNav, onUiAction]);
 }

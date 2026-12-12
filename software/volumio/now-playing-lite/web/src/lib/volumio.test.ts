@@ -5,6 +5,7 @@ import {
   artistArtUrl,
   addToQueue,
   getBrowse,
+  getPlaylists,
   getQueue,
   getState,
   replaceAndPlay,
@@ -97,6 +98,22 @@ describe("getBrowse", () => {
     expect(url).toBe(
       `${VOLUMIO_BASE}/api/v1/browse?uri=artists%3A%2F%2FMetallica`,
     );
+  });
+});
+
+describe("getPlaylists", () => {
+  it("returns only string playlist names", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(["Playlist 1", 4, null, "Mix"]));
+    await expect(getPlaylists()).resolves.toEqual(["Playlist 1", "Mix"]);
+    expect(fetchMock).toHaveBeenCalledWith(
+      `${VOLUMIO_BASE}/api/v1/listplaylists`,
+      expect.objectContaining({ cache: "no-store" }),
+    );
+  });
+
+  it("returns an empty list for an unexpected payload", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ playlists: [] }));
+    await expect(getPlaylists()).resolves.toEqual([]);
   });
 });
 

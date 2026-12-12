@@ -13,6 +13,9 @@ type NowPlayingProps = {
   elapsed: number;
   duration: number;
   actions: Partial<VolumioActions>;
+  favourite: boolean;
+  favouriteBusy: boolean;
+  onToggleFavourite: () => void;
 };
 
 function renderNowPlaying(props: Partial<NowPlayingProps> = {}) {
@@ -24,6 +27,9 @@ function renderNowPlaying(props: Partial<NowPlayingProps> = {}) {
         error={null}
         elapsed={0}
         duration={0}
+        favourite={false}
+        favouriteBusy={false}
+        onToggleFavourite={vi.fn()}
         {...props}
         actions={allActions}
       />
@@ -63,6 +69,9 @@ describe("NowPlaying", () => {
     ).toBeDisabled();
     expect(
       screen.getByRole("button", { name: "Activar repetición" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Añadir a favoritos" }),
     ).toBeDisabled();
     expect(screen.getByRole("slider", { name: "Volumen" })).toBeDisabled();
   });
@@ -122,6 +131,8 @@ describe("NowPlaying", () => {
           elapsed={0}
           duration={0}
           actions={actions}
+          favourite={false}
+          onToggleFavourite={vi.fn()}
         />
       </MemoryRouter>,
     );
@@ -145,6 +156,32 @@ describe("NowPlaying", () => {
     expect(toggle).toHaveBeenCalled();
     expect(prev).toHaveBeenCalled();
     expect(next).toHaveBeenCalled();
+  });
+
+  it("shows and toggles the favourite heart", () => {
+    const onToggleFavourite = vi.fn();
+    const { container } = renderNowPlaying({
+      state: playingState,
+      favourite: true,
+      onToggleFavourite,
+    });
+
+    const heart = screen.getByRole("button", {
+      name: "Quitar de favoritos",
+    });
+    expect(heart).toHaveClass("favourite-button", "is-active");
+    expect(heart).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector(".favourite-button svg")).toBeInTheDocument();
+
+    fireEvent.click(heart);
+    expect(onToggleFavourite).toHaveBeenCalledTimes(1);
+  });
+
+  it("disables the heart while the favourite state is updating", () => {
+    renderNowPlaying({ state: playingState, favouriteBusy: true });
+    expect(
+      screen.getByRole("button", { name: "Añadir a favoritos" }),
+    ).toBeDisabled();
   });
 
   it("toggles shuffle and repeat and exposes their pressed state", () => {

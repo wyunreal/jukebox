@@ -2,8 +2,8 @@
 
 A small React app that replaces the heavy AngularJS Volumio UI **only on the
 touch screen**. It shows the current track, album art, seek bar, transport
-buttons, shuffle/repeat toggles and volume, plus two full screens in the same
-visual style:
+buttons, shuffle/repeat toggles, a favourite heart and volume, plus two full
+screens in the same visual style:
 
 - **Cola** (`/queue`): the play queue; tap a row to play that index. Its
   header has icon buttons to add an album (`/library/add`) and to clear the
@@ -72,7 +72,7 @@ application by `tsc`.
 
 ```sh
 cd web
-yarn test               # 185 tests, including page snapshots
+yarn test               # 247 tests, including page snapshots
 yarn test:coverage      # 100 % statements / branches / functions / lines
 yarn typecheck          # tsc --noEmit (app + tests)
 yarn build
@@ -163,6 +163,10 @@ before deleting the app.
 | Library | `GET /api/v1/browse?uri=albums://` (fast; artists are grouped from it) |
 | Artist art | `/albumart?web=<artist>//extralarge&icon=users` |
 | Play an album | `POST /api/v1/replaceAndPlay` with `{uri, service:"mpd"}` |
+| List playlists | `GET /api/v1/listplaylists` |
+| Save the queue | socket.io `saveQueueToPlaylist` with `{name}` |
+| Favourite state | `GET :3211/favourite?service=<service>&uri=<uri>` (reads Volumio's file) |
+| Toggle favourite | socket.io `addToFavourites` / `removeFromFavourites` |
 | Album art | `state.albumart` relative to `http://localhost:3000` |
 
 The API is reached directly (Volumio sends `Access-Control-Allow-Origin: *`), so
@@ -175,7 +179,12 @@ there is no proxy in the middle.
 - **Keyboard navigation**: the keyboard's open/close-queue command is listened
   to on the existing `jukebox-ui-nav` SSE stream (port 3211) and translated to
   `navigate("/queue")` / `navigate("/")`, so the physical key still toggles the
-  queue. Favourite-key handling is native-UI-only and is not implemented here.
+  queue. The physical save-queue key is handled too: the app picks the next free
+  `Playlist N` name from `listplaylists`, saves the queue through Volumio's
+  socket.io `saveQueueToPlaylist`, and shows a confirmation toast with the name.
+  The favourite key reads the current favourite state from Volumio, toggles the
+  track/station with `addToFavourites` / `removeFromFavourites`, and refreshes the
+  on-screen heart from the backend.
 
 ## Notes / caveats
 

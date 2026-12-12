@@ -122,7 +122,30 @@ describe("useNavCommands", () => {
 
     send(source, { type: "nav" });
     send(source, { type: "other", view: "home" });
+    send(source, { type: "ui", action: "savequeue" });
     expect(onNav).toHaveBeenCalledTimes(1);
+  });
+
+  it("forwards UI actions after the replay guard", () => {
+    const onNav = vi.fn();
+    const onUiAction = vi.fn();
+    renderHook(() => useNavCommands(onNav, onUiAction));
+    const source = MockEventSource.instances[0];
+
+    act(() => source.onopen?.());
+    send(source, { type: "ui", action: "savequeue" });
+    expect(onUiAction).not.toHaveBeenCalled();
+
+    act(() => {
+      vi.advanceTimersByTime(301);
+    });
+    send(source, { type: "ui", action: "savequeue" });
+    expect(onUiAction).toHaveBeenCalledWith("savequeue");
+
+    send(source, { type: "ui" });
+    send(source, { type: "nav", view: "queue" });
+    expect(onUiAction).toHaveBeenCalledTimes(1);
+    expect(onNav).toHaveBeenCalledWith("queue");
   });
 
   it("ignores malformed messages", () => {

@@ -325,6 +325,22 @@ button {
   color: var(--accent-strong);
 }
 
+.icon-button.favourite-button {
+  width: 60px;
+  height: 60px;
+  color: var(--muted);
+}
+
+.icon-button.favourite-button svg {
+  width: 30px;
+  height: 30px;
+}
+
+.icon-button.favourite-button.is-active {
+  color: #ff9e9e;
+  background: rgba(255, 158, 158, 0.16);
+}
+
 .transport {
   display: flex;
   align-items: center;
@@ -1070,6 +1086,46 @@ button {
   transform: translateX(-50%);
 }
 
+/* --- playlist save confirmation ---------------------------------------- */
+
+.playlist-toast {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  z-index: 20;
+  max-width: calc(100% - 48px);
+  padding: 12px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(75, 190, 135, 0.55);
+  border-radius: 999px;
+  background: rgba(20, 21, 19, 0.96);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  color: var(--accent-strong);
+  font-size: 17px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: playlist-toast-in 0.18s ease-out;
+}
+
+.playlist-toast.is-error {
+  border-color: rgba(255, 138, 117, 0.45);
+  color: #ffb4a8;
+}
+
+@keyframes playlist-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
 /* --- pot overlay (balance / bass / treble) ----------------------------- */
 
 .pot-toast {
@@ -1156,7 +1212,8 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pot-toast {
+  .pot-toast,
+  .playlist-toast {
     animation: none;
   }
 }

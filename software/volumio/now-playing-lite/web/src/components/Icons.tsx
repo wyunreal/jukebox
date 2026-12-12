@@ -3,6 +3,7 @@ export {
   ChevronDownIcon,
   ChevronRightIcon,
   ChevronUpIcon,
+  HeartIcon,
   MusicIcon,
   MuteIcon,
   NextIcon,

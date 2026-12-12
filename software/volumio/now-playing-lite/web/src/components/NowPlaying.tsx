@@ -4,6 +4,7 @@ import type { VolumioActions, VolumioState } from "../lib/types";
 import {
   Ambient,
   CoverArt,
+  HeartIcon,
   HeroHeader,
   IconButton,
   NavLinkButton,
@@ -33,12 +34,18 @@ export function NowPlaying({
   elapsed,
   duration,
   actions,
+  favourite,
+  favouriteBusy = false,
+  onToggleFavourite,
 }: {
   state: VolumioState | null;
   error: Error | null;
   elapsed: number;
   duration: number;
   actions: VolumioActions;
+  favourite: boolean;
+  favouriteBusy?: boolean;
+  onToggleFavourite: () => void;
 }) {
   const art = albumArtUrl(state?.albumart);
   const playing = state?.status === "play";
@@ -60,6 +67,16 @@ export function NowPlaying({
         eyebrow={stateLabel(state)}
         actions={
           <>
+            <IconButton
+              variant="favourite"
+              label={
+                favourite ? "Quitar de favoritos" : "Añadir a favoritos"
+              }
+              icon={<HeartIcon />}
+              onClick={onToggleFavourite}
+              disabled={disableTransport || favouriteBusy}
+              pressed={favourite}
+            />
             <NavLinkButton to="/library" variant="top" icon={<PlayIcon />}>
               Abrir
             </NavLinkButton>

@@ -5,6 +5,8 @@ import App from "./App";
 import { useBrowse } from "./hooks/useBrowse";
 import { useNavCommands, usePotToast } from "./hooks/useBoxEvents";
 import { useElapsed } from "./hooks/useElapsed";
+import { useFavourite } from "./hooks/useFavourite";
+import { usePlaylistSave } from "./hooks/usePlaylistSave";
 import { useQueue } from "./hooks/useQueue";
 import { useVolumio } from "./hooks/useVolumio";
 import type {
@@ -23,6 +25,8 @@ vi.mock("./hooks/useBoxEvents", () => ({
 }));
 vi.mock("./hooks/useBrowse", () => ({ useBrowse: vi.fn() }));
 vi.mock("./hooks/useQueue", () => ({ useQueue: vi.fn() }));
+vi.mock("./hooks/usePlaylistSave", () => ({ usePlaylistSave: vi.fn() }));
+vi.mock("./hooks/useFavourite", () => ({ useFavourite: vi.fn() }));
 
 const playingState: VolumioState = {
   status: "play",
@@ -128,6 +132,15 @@ beforeEach(() => {
     error: null,
     refresh: vi.fn(),
   });
+  vi.mocked(usePlaylistSave).mockReturnValue({
+    toast: null,
+    save: vi.fn(),
+  });
+  vi.mocked(useFavourite).mockReturnValue({
+    favourite: false,
+    busy: false,
+    toggle: vi.fn(),
+  });
 });
 
 describe("page snapshots", () => {
@@ -178,6 +191,27 @@ describe("page snapshots", () => {
         type: "bass",
         db: 1.25,
         max: 8,
+      });
+      const { container } = renderPage("/");
+      snap(container);
+    });
+
+    it("renders an active favourite heart", () => {
+      setState(playingState);
+      vi.mocked(useFavourite).mockReturnValue({
+        favourite: true,
+        busy: false,
+        toggle: vi.fn(),
+      });
+      const { container } = renderPage("/");
+      snap(container);
+    });
+
+    it("renders the playlist saved toast", () => {
+      setState(playingState);
+      vi.mocked(usePlaylistSave).mockReturnValue({
+        toast: { kind: "success", name: "Playlist 3" },
+        save: vi.fn(),
       });
       const { container } = renderPage("/");
       snap(container);

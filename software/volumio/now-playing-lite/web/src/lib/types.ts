@@ -86,6 +86,7 @@ export interface PotMessage {
 export interface NavMessage {
   type?: string;
   view?: string;
+  action?: string;
   [key: string]: unknown;
 }
 
