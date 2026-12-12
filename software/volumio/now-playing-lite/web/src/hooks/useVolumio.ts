@@ -4,7 +4,7 @@ import {
   playPlaylist as playPlaylistCommand,
 } from "../lib/playlist";
 import { addToQueue, getState, replaceAndPlay, sendCommand } from "../lib/volumio";
-import type { VolumioState } from "../lib/types";
+import type { RadioItem, VolumioState } from "../lib/types";
 
 const POLL_MS = 1000;
 
@@ -108,6 +108,37 @@ export function useVolumio() {
     return true;
   }, []);
 
+  const playRadio = useCallback(async (station: RadioItem): Promise<boolean> => {
+    const response = await replaceAndPlay(station.uri, "webradio", {
+      title: station.title,
+      albumart: station.albumart,
+    });
+    if (!response || response.response !== "success") {
+      setError(new Error("No se pudo iniciar la emisora"));
+      return false;
+    }
+    setState((previous) =>
+      previous
+        ? { ...previous, position: 0, seek: 0, status: "play" }
+        : previous,
+    );
+    setError(null);
+    return true;
+  }, []);
+
+  const addRadio = useCallback(async (station: RadioItem): Promise<boolean> => {
+    const response = await addToQueue(station.uri, "webradio", {
+      title: station.title,
+      albumart: station.albumart,
+    });
+    if (!response || response.response !== "success") {
+      setError(new Error("No se pudo añadir la emisora"));
+      return false;
+    }
+    setError(null);
+    return true;
+  }, []);
+
   const playPlaylist = useCallback(async (name: string): Promise<boolean> => {
     const ok = await playPlaylistCommand(name);
     if (!ok) {
@@ -205,6 +236,8 @@ export function useVolumio() {
       playAt,
       playAlbum,
       addAlbum,
+      playRadio,
+      addRadio,
       playPlaylist,
       addPlaylist,
       clearQueue,

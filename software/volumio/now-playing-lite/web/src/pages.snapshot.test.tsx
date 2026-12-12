@@ -85,6 +85,39 @@ const browsePlaylists: BrowseItem[] = [
   },
 ];
 
+const browseRadioCategories: BrowseItem[] = [
+  {
+    type: "radio-category",
+    service: "webradio",
+    title: "Por género",
+    uri: "radio/byGenre",
+    albumart: "/genre.png",
+  },
+  {
+    type: "radio-category",
+    service: "webradio",
+    title: "Por país",
+    uri: "radio/tunein/location",
+  },
+];
+
+const browseRadioStations: BrowseItem[] = [
+  {
+    type: "webradio",
+    service: "webradio",
+    title: "Radio Uno",
+    artist: "MP3 (128 kbps)",
+    uri: "http://radio.example/1",
+    albumart: "/one.jpg",
+  },
+  {
+    type: "webradio",
+    service: "webradio",
+    title: "Radio Dos",
+    uri: "http://radio.example/2",
+  },
+];
+
 const queue: QueueItem[] = [
   {
     uri: "a",
@@ -319,6 +352,33 @@ describe("page snapshots", () => {
       );
       const { container } = renderPage("/library");
       fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+      snap(container);
+    });
+
+    it("renders the radio categories", () => {
+      vi.mocked(useBrowse).mockImplementation((uri) =>
+        uri === "radio"
+          ? { items: browseRadioCategories, loading: false, error: null }
+          : { items: [], loading: false, error: null },
+      );
+      const { container } = renderPage("/library");
+      fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+      snap(container);
+    });
+
+    it("renders the stations inside a radio category", () => {
+      vi.mocked(useBrowse).mockImplementation((uri) => {
+        if (uri === "radio") {
+          return { items: browseRadioCategories, loading: false, error: null };
+        }
+        if (uri === "radio/byGenre") {
+          return { items: browseRadioStations, loading: false, error: null };
+        }
+        return { items: [], loading: false, error: null };
+      });
+      const { container } = renderPage("/library");
+      fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+      fireEvent.click(screen.getByText("Por género").closest("button")!);
       snap(container);
     });
 

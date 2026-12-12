@@ -67,6 +67,11 @@ export interface PlaylistItem {
   service?: string;
 }
 
+export interface RadioItem extends BrowseItem {
+  title: string;
+  uri: string;
+}
+
 export interface BrowseResponse {
   navigation?: {
     lists?: Array<{
@@ -109,6 +114,8 @@ export interface VolumioActions {
   playAt: (index: number) => Promise<Response | null>;
   playAlbum: (uri: string) => Promise<boolean>;
   addAlbum: (uri: string) => Promise<boolean>;
+  playRadio: (station: RadioItem) => Promise<boolean>;
+  addRadio: (station: RadioItem) => Promise<boolean>;
   playPlaylist: (name: string) => Promise<boolean>;
   addPlaylist: (name: string) => Promise<boolean>;
   clearQueue: () => Promise<Response | null>;

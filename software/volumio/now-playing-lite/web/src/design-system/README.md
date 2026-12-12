@@ -24,7 +24,7 @@ and resize); it still has no application or API dependency. `SeekBar` and
   `MetaText`.
 - **Actions**: `IconButton`, `NavLinkButton`, `IconLink`, `ContextButton`.
 - **Content**: `CoverArt`, `RowArtwork`, `ArtistAvatar`, `LibraryRow`,
-  `QueueRow`, `RowText`, `SegmentedTabs`, `StatusMessage`, `Toast`, `PotToast`.
+  `QueueRow`, `RowText`, `Tabs`, `StatusMessage`, `Toast`, `PotToast`.
 - **Controls**: `SeekBar`, `VolumeControl`, `ScrollPager`.
 - **Icons**: inline SVG components in `Icons.tsx`.
 
@@ -46,7 +46,7 @@ success/error, the favourite filter, the playlist-save toast, the active
 favourite heart, and queue loading/error/empty/populated/clear
 confirmation/clear error.
 
-The 28 snapshots in `src/__snapshots__/pages.snapshot.test.tsx.snap` were
+The 30 snapshots in `src/__snapshots__/pages.snapshot.test.tsx.snap` were
 originally captured **before** the design-system refactor. They are updated
 intentionally when a feature changes; a pure refactor must keep them unchanged.
 The design-system unit tests live in `design-system.test.tsx`.

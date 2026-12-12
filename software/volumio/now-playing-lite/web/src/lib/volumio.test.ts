@@ -148,6 +148,20 @@ describe("replaceAndPlay", () => {
     });
   });
 
+  it("posts station metadata for web radios", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ response: "success" }));
+    await replaceAndPlay("http://radio.example/1", "webradio", {
+      title: "Radio Uno",
+      albumart: "/one.jpg",
+    });
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({
+      uri: "http://radio.example/1",
+      service: "webradio",
+      title: "Radio Uno",
+      albumart: "/one.jpg",
+    });
+  });
+
   it("returns null for a non-OK response", async () => {
     fetchMock.mockResolvedValue(jsonResponse({}, false, 500));
     await expect(replaceAndPlay("uri")).resolves.toBeNull();
@@ -202,6 +216,18 @@ describe("addToQueue", () => {
     expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({
       uri: "uri",
       service: "other",
+    });
+  });
+
+  it("posts station metadata for web radios", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ response: "success" }));
+    await addToQueue("http://radio.example/1", "webradio", {
+      title: "Radio Uno",
+    });
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({
+      uri: "http://radio.example/1",
+      service: "webradio",
+      title: "Radio Uno",
     });
   });
 

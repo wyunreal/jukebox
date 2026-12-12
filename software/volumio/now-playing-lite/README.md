@@ -8,10 +8,14 @@ screens in the same visual style:
 - **Cola** (`/queue`): the play queue; tap a row to play that index. Its
   header has icon buttons to add an album (`/library/add`) and to clear the
   queue (with a second-tap confirmation).
-- **Abrir** (`/library`): browse the library by artist → album, directly by
-  album, or by saved playlist; tap an album or playlist to replace the queue
-  and start playing it. The heart in the header filters the artist/album lists
-  to those that contain at least one favourite track.
+- **Abrir** (`/library`): browse the library through material-style tabs:
+  Artistas, Álbumes, Playlists and Radio. Radio first lists the categories
+  published by Volumio (selection, genre, country, favourites, custom radios…)
+  and drills down through nested categories before listing the stations, so
+  the full web-radio directory is never flattened into one list. Tap an album,
+  playlist or station to replace the queue and start playing it. The heart in
+  the header filters the artist/album lists to those that contain at least one
+  favourite track.
 - **Añadir** (`/library/add`): the same browser in add mode; tapping an album
   appends it to the queue without interrupting playback. The favourite filter
   works here too.
@@ -30,8 +34,10 @@ it if the Touch Display plugin rewrites `/opt/volumiokiosk.sh`.
   ~16 kB CSS (about 64 kB + 3.4 kB gzipped), with React Router but no other UI
   framework.
 - No external fonts, icon fonts, images or CDN requests. Icons are inline SVG.
-- No `backdrop-filter` / `filter: blur()`; the album-art ambient background is
-  a cheap low-opacity image, not a blurred layer.
+- No `backdrop-filter` and no animated blurs. Now Playing applies a single
+  static `filter: blur(32px)` to the ambient album-art layer (slightly scaled
+  so the edges never show) for the frosted-glass look; it is not repainted on
+  every state poll.
 - Polls the local Volumio API once per second; the seek bar is interpolated in
   the browser, so it moves smoothly without extra requests.
 - Served by a ~100-line Python stdlib HTTP server bound to `127.0.0.1`; hashed
@@ -75,18 +81,18 @@ application by `tsc`.
 
 ```sh
 cd web
-yarn test               # 266 tests, including page snapshots
+yarn test               # 283 tests, including page snapshots
 yarn test:coverage      # 100 % statements / branches / functions / lines
 yarn typecheck          # tsc --noEmit (app + tests)
 yarn build
 ```
 
 `src/pages.snapshot.test.tsx` captures the pages in every relevant state,
-including the playlist tab, favourite filter, playlist-save toast and active
-favourite heart. The 28 snapshots were originally generated before the
-design-system refactor; they are updated intentionally when a feature changes,
-while pure refactors must keep them unchanged. The design system has its own
-unit tests in `src/design-system/design-system.test.tsx`.
+including the playlist and radio tabs, favourite filter, playlist-save toast
+and active favourite heart. The 30 snapshots were originally generated before
+the design-system refactor; they are updated intentionally when a feature
+changes, while pure refactors must keep them unchanged. The design system has
+its own unit tests in `src/design-system/design-system.test.tsx`.
 
 `vitest.config.ts` enforces 100 % coverage globally. The only exclusions are
 the test files, `src/vite-env.d.ts` and the type-only `src/lib/types.ts`.

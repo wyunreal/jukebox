@@ -20,8 +20,8 @@ import {
   RowText,
   Screen,
   ScreenHeader,
-  SegmentedTabs,
   StatusMessage,
+  Tabs,
   Toast,
 } from "./index";
 import { BackIcon, ChevronRightIcon, MusicIcon, PlusIcon } from "./Icons";
@@ -374,7 +374,7 @@ describe("design system primitives", () => {
     const { container } = render(
       <>
         <RowText variant="queue" title="Only title" />
-        <SegmentedTabs
+        <Tabs
           label="Modo"
           value="artists"
           options={[
@@ -388,12 +388,81 @@ describe("design system primitives", () => {
 
     expect(container.querySelector(".queue-text")).toHaveTextContent("Only title");
     expect(container.querySelector(".queue-subtitle")).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Artistas" })).toHaveAttribute(
-      "aria-selected",
-      "true",
+    expect(container.querySelector(".tabs")).toHaveAttribute("role", "tablist");
+    expect(screen.getByRole("tab", { name: "Artistas" })).toHaveClass(
+      "tab",
+      "is-active",
     );
+    expect(screen.getByRole("tab", { name: "Álbumes" })).toHaveClass("tab");
+    expect(container.querySelector(".tab-indicator")).toHaveStyle({
+      width: "50%",
+      transform: "translateX(0%)",
+    });
     fireEvent.click(screen.getByRole("tab", { name: "Álbumes" }));
     expect(onChange).toHaveBeenCalledWith("albums");
+  });
+
+  it("moves the selected tab with the keyboard", () => {
+    const onChange = vi.fn();
+    const options = [
+      { value: "artists", label: "Artistas" },
+      { value: "albums", label: "Álbumes" },
+      { value: "playlists", label: "Playlists" },
+    ] as const;
+    const { rerender } = render(
+      <Tabs
+        label="Modo"
+        value="albums"
+        options={[...options]}
+        onChange={onChange}
+      />,
+    );
+
+    const artists = screen.getByRole("tab", { name: "Artistas" });
+    const albums = screen.getByRole("tab", { name: "Álbumes" });
+    const playlists = screen.getByRole("tab", { name: "Playlists" });
+    expect(albums).toHaveAttribute("tabindex", "0");
+    expect(artists).toHaveAttribute("tabindex", "-1");
+
+    fireEvent.keyDown(albums, { key: "ArrowRight" });
+    expect(onChange).toHaveBeenLastCalledWith("playlists");
+    expect(playlists).toHaveFocus();
+
+    fireEvent.keyDown(albums, { key: "ArrowLeft" });
+    expect(onChange).toHaveBeenLastCalledWith("artists");
+    expect(artists).toHaveFocus();
+
+    fireEvent.keyDown(albums, { key: "Home" });
+    expect(onChange).toHaveBeenLastCalledWith("artists");
+
+    fireEvent.keyDown(albums, { key: "End" });
+    expect(onChange).toHaveBeenLastCalledWith("playlists");
+
+    onChange.mockClear();
+    fireEvent.keyDown(albums, { key: "Enter" });
+    expect(onChange).not.toHaveBeenCalled();
+
+    rerender(
+      <Tabs
+        label="Modo"
+        value="playlists"
+        options={[...options]}
+        onChange={onChange}
+      />,
+    );
+    fireEvent.keyDown(playlists, { key: "ArrowRight" });
+    expect(onChange).toHaveBeenLastCalledWith("artists");
+
+    rerender(
+      <Tabs
+        label="Modo"
+        value="artists"
+        options={[...options]}
+        onChange={onChange}
+      />,
+    );
+    fireEvent.keyDown(artists, { key: "ArrowLeft" });
+    expect(onChange).toHaveBeenLastCalledWith("playlists");
   });
 
   it("renders status messages and floating toasts", () => {

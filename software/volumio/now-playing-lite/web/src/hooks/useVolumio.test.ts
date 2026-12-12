@@ -307,6 +307,92 @@ describe("useVolumio", () => {
     expect(success).toBe(false);
   });
 
+  it("starts and enqueues web radios with the webradio service", async () => {
+    const { result } = await renderLoaded();
+    vi.mocked(addToQueue).mockResolvedValue({ response: "success" });
+    let success = false;
+    const station = {
+      title: "Radio 1",
+      uri: "http://radio/1",
+      albumart: "/radio1.jpg",
+    };
+    await act(async () => {
+      success = await result.current.actions.playRadio(station);
+    });
+    expect(success).toBe(true);
+    expect(replaceAndPlay).toHaveBeenCalledWith("http://radio/1", "webradio", {
+      title: "Radio 1",
+      albumart: "/radio1.jpg",
+    });
+    expect(result.current.state).toMatchObject({
+      position: 0,
+      seek: 0,
+      status: "play",
+    });
+    expect(result.current.error).toBeNull();
+
+    const second = { title: "Radio 2", uri: "http://radio/2" };
+    await act(async () => {
+      success = await result.current.actions.addRadio(second);
+    });
+    expect(success).toBe(true);
+    expect(addToQueue).toHaveBeenCalledWith("http://radio/2", "webradio", {
+      title: "Radio 2",
+      albumart: undefined,
+    });
+    expect(result.current.error).toBeNull();
+  });
+
+  it("reports radio command failures", async () => {
+    const { result } = await renderLoaded();
+    const first = { title: "Radio 1", uri: "http://radio/1" };
+    const second = { title: "Radio 2", uri: "http://radio/2" };
+    const third = { title: "Radio 3", uri: "http://radio/3" };
+    const fourth = { title: "Radio 4", uri: "http://radio/4" };
+    let success = true;
+
+    vi.mocked(replaceAndPlay).mockResolvedValueOnce(null);
+    await act(async () => {
+      success = await result.current.actions.playRadio(first);
+    });
+    expect(success).toBe(false);
+    expect(result.current.error).toBeInstanceOf(Error);
+
+    vi.mocked(replaceAndPlay).mockResolvedValueOnce({ response: "error" });
+    await act(async () => {
+      success = await result.current.actions.playRadio(second);
+    });
+    expect(success).toBe(false);
+
+    vi.mocked(addToQueue).mockResolvedValueOnce(null);
+    await act(async () => {
+      success = await result.current.actions.addRadio(third);
+    });
+    expect(success).toBe(false);
+    expect(result.current.error).toBeInstanceOf(Error);
+
+    vi.mocked(addToQueue).mockResolvedValueOnce({ response: "error" });
+    await act(async () => {
+      success = await result.current.actions.addRadio(fourth);
+    });
+    expect(success).toBe(false);
+  });
+
+  it("can start a radio before the first state arrives", async () => {
+    vi.mocked(getState).mockReturnValue(new Promise<VolumioState>(() => {}));
+    vi.mocked(replaceAndPlay).mockResolvedValue({ response: "success" });
+    const { result } = renderHook(() => useVolumio());
+    let success = false;
+    await act(async () => {
+      success = await result.current.actions.playRadio({
+        title: "Radio 1",
+        uri: "http://radio/1",
+      });
+    });
+    expect(success).toBe(true);
+    expect(result.current.state).toBeNull();
+  });
+
   it("clears the queue and stops the playback state", async () => {
     const { result } = await renderLoaded();
     await act(async () => {

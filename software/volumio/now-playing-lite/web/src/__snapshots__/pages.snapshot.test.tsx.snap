@@ -68,33 +68,50 @@ exports[`page snapshots > Library > renders add mode 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(100%);"
+        />
       </div>
       <div
         class="library-body"
@@ -354,33 +371,50 @@ exports[`page snapshots > Library > renders an artist's albums 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(0%);"
+        />
       </div>
       <div
         class="library-body"
@@ -620,33 +654,50 @@ exports[`page snapshots > Library > renders the adding progress state 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(100%);"
+        />
       </div>
       <div
         class="library-body"
@@ -918,33 +969,50 @@ exports[`page snapshots > Library > renders the album added toast 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(100%);"
+        />
       </div>
       <div
         class="library-body"
@@ -1210,33 +1278,50 @@ exports[`page snapshots > Library > renders the album start error 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(100%);"
+        />
       </div>
       <div
         class="library-body"
@@ -1501,33 +1586,50 @@ exports[`page snapshots > Library > renders the artist list 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(0%);"
+        />
       </div>
       <div
         class="library-body"
@@ -1746,33 +1848,50 @@ exports[`page snapshots > Library > renders the direct album list with the curre
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(100%);"
+        />
       </div>
       <div
         class="library-body"
@@ -2032,33 +2151,50 @@ exports[`page snapshots > Library > renders the empty album state 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(100%);"
+        />
       </div>
       <div
         class="library-body"
@@ -2187,33 +2323,50 @@ exports[`page snapshots > Library > renders the empty artist state 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(0%);"
+        />
       </div>
       <div
         class="library-body"
@@ -2342,33 +2495,50 @@ exports[`page snapshots > Library > renders the error state 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(0%);"
+        />
       </div>
       <div
         class="library-body"
@@ -2497,33 +2667,50 @@ exports[`page snapshots > Library > renders the library filtered by favourite tr
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(0%);"
+        />
       </div>
       <div
         class="library-body"
@@ -2694,33 +2881,50 @@ exports[`page snapshots > Library > renders the loading state 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(0%);"
+        />
       </div>
       <div
         class="library-body"
@@ -2827,33 +3031,50 @@ exports[`page snapshots > Library > renders the playlist list 1`] = `
       </header>
       <div
         aria-label="Modo de biblioteca"
-        class="library-tabs"
+        class="tabs"
         role="tablist"
       >
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Artistas
         </button>
         <button
           aria-selected="false"
-          class="library-tab"
+          class="tab"
           role="tab"
+          tabindex="-1"
           type="button"
         >
           Álbumes
         </button>
         <button
           aria-selected="true"
-          class="library-tab is-active"
+          class="tab is-active"
           role="tab"
+          tabindex="0"
           type="button"
         >
           Playlists
         </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(200%);"
+        />
       </div>
       <div
         class="library-body"
@@ -2944,6 +3165,510 @@ exports[`page snapshots > Library > renders the playlist list 1`] = `
                     class="library-subtitle"
                   >
                     Playlist
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the radio categories 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          2 categorías
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Playlists
+        </button>
+        <button
+          aria-selected="true"
+          class="tab is-active"
+          role="tab"
+          tabindex="0"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(300%);"
+        />
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/genre.png"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Por género
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Categoría
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.6 16.6 14 12 8.6 7.4 10 6l6 6-6 6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 3v10.6a3.5 3.5 0 1 0 2 3.1V7h5V3z"
+                    />
+                  </svg>
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Por país
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Categoría
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.6 16.6 14 12 8.6 7.4 10 6l6 6-6 6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the stations inside a radio category 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          2 emisoras
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          Playlists
+        </button>
+        <button
+          aria-selected="true"
+          class="tab is-active"
+          role="tab"
+          tabindex="0"
+          type="button"
+        >
+          Radio
+        </button>
+        <span
+          aria-hidden="true"
+          class="tab-indicator"
+          style="width: 25%; transform: translateX(300%);"
+        />
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="library-context"
+        >
+          <button
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+              />
+            </svg>
+            <span>
+              Radio
+            </span>
+          </button>
+          <strong>
+            Por género
+          </strong>
+        </div>
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/one.jpg"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Radio Uno
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    MP3 (128 kbps)
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 3v10.6a3.5 3.5 0 1 0 2 3.1V7h5V3z"
+                    />
+                  </svg>
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Radio Dos
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Emisora
                   </span>
                 </span>
                 <span

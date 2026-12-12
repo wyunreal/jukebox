@@ -67,6 +67,57 @@ const playlistItems: BrowseItem[] = [
   { type: "playlist", title: "Missing uri" },
 ];
 
+const radioCategories: BrowseItem[] = [
+  {
+    type: "radio-category",
+    service: "webradio",
+    title: "Por género",
+    uri: "radio/byGenre",
+    albumart: "/genre.png",
+  },
+  {
+    type: "radio-category",
+    service: "webradio",
+    title: "Por país",
+    uri: "radio/tunein/location",
+  },
+  { type: "radio-category", title: "", uri: "radio/no-title" },
+  { type: "radio-category", title: "Sin uri" },
+];
+
+const radioStations: BrowseItem[] = [
+  {
+    type: "webradio",
+    service: "webradio",
+    title: "Radio Uno",
+    artist: "MP3 (128 kbps)",
+    uri: "http://radio.example/1",
+    albumart: "/one.jpg",
+  },
+  {
+    type: "webradio",
+    service: "webradio",
+    title: "Radio Dos",
+    uri: "http://radio.example/2",
+  },
+  { type: "webradio", title: "Sin uri" },
+];
+
+const radioCountries: BrowseItem[] = [
+  {
+    type: "radio-category",
+    service: "webradio",
+    title: "Europa",
+    uri: "radio/tunein/browse/?id=r1",
+  },
+  {
+    type: "radio-category",
+    service: "webradio",
+    title: "África",
+    uri: "radio/tunein/browse/?id=r2",
+  },
+];
+
 const favouriteItems: BrowseItem[] = [
   {
     type: "song",
@@ -93,6 +144,10 @@ function mockBrowse({
   playlists = [] as BrowseItem[],
   playlistsLoading = false,
   playlistsError = null as Error | null,
+  radio = [] as BrowseItem[],
+  radioByUri = {} as Record<string, BrowseItem[]>,
+  radioLoading = false,
+  radioError = null as Error | null,
 } = {}): void {
   vi.mocked(useBrowse).mockImplementation((uri) => {
     if (uri === "favourites") {
@@ -100,6 +155,16 @@ function mockBrowse({
     }
     if (uri === "playlists") {
       return { items: playlists, loading: playlistsLoading, error: playlistsError };
+    }
+    if (uri === "radio") {
+      return { items: radio, loading: radioLoading, error: radioError };
+    }
+    if (uri.startsWith("radio/")) {
+      return {
+        items: radioByUri[uri] ?? [],
+        loading: radioLoading,
+        error: radioError,
+      };
     }
     return { items, loading, error };
   });
@@ -137,6 +202,13 @@ async function clickAlbum(title: string): Promise<void> {
 }
 
 async function clickPlaylist(title: string): Promise<void> {
+  await act(async () => {
+    fireEvent.click(screen.getByText(title).closest("button")!);
+    await Promise.resolve();
+  });
+}
+
+async function clickRadio(title: string): Promise<void> {
   await act(async () => {
     fireEvent.click(screen.getByText(title).closest("button")!);
     await Promise.resolve();
@@ -347,11 +419,244 @@ describe("LibraryView", () => {
     ).not.toBeInTheDocument();
     expect(screen.getByText("2 playlists")).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    expect(
+      screen.queryByRole("button", { name: "Mostrar todos los artistas y álbumes" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText("0 categorías")).toBeInTheDocument();
+
     fireEvent.click(screen.getByRole("tab", { name: "Artistas" }));
     expect(
       screen.getByRole("button", { name: "Mostrar todos los artistas y álbumes" }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText("1 artista")).toBeInTheDocument();
+  });
+
+  it("lists Volumio radio categories in the fourth tab", () => {
+    mockBrowse({ radio: radioCategories });
+    renderLibrary();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    expect(useBrowse).toHaveBeenCalledWith("radio");
+    expect(screen.getByRole("tab", { name: "Radio" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(screen.getByText("2 categorías")).toBeInTheDocument();
+    expect(screen.getByText("Por género")).toBeInTheDocument();
+    expect(screen.getByText("Por país")).toBeInTheDocument();
+    expect(screen.getAllByText("Categoría")).toHaveLength(2);
+    expect(
+      screen.queryByRole("button", { name: "Mostrar solo favoritos" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("uses singular radio category and station counts", () => {
+    mockBrowse({ radio: [radioCategories[0]] });
+    const category = renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    expect(screen.getByText("1 categoría")).toBeInTheDocument();
+    category.unmount();
+
+    mockBrowse({
+      radio: radioCategories,
+      radioByUri: { "radio/byGenre": [radioStations[0]] },
+    });
+    renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    fireEvent.click(screen.getByText("Por género").closest("button")!);
+    expect(screen.getByText("1 emisora")).toBeInTheDocument();
+  });
+
+  it("lists custom web radios as stations", () => {
+    mockBrowse({
+      radio: radioCategories,
+      radioByUri: {
+        "radio/byGenre": [
+          {
+            type: "mywebradio",
+            service: "webradio",
+            title: "Mi Radio",
+            uri: "http://radio.example/custom",
+          },
+        ],
+      },
+    });
+    renderLibrary();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    fireEvent.click(screen.getByText("Por género").closest("button")!);
+    expect(screen.getByText("1 emisora")).toBeInTheDocument();
+    expect(screen.getByText("Mi Radio")).toBeInTheDocument();
+  });
+
+  it("opens a radio category, lists its stations and goes back", () => {
+    mockBrowse({
+      radio: radioCategories,
+      radioByUri: { "radio/byGenre": radioStations },
+    });
+    renderLibrary();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    fireEvent.click(screen.getByText("Por género").closest("button")!);
+
+    expect(useBrowse).toHaveBeenCalledWith("radio/byGenre");
+    expect(screen.getByText("2 emisoras")).toBeInTheDocument();
+    expect(screen.getByText("Radio Uno")).toBeInTheDocument();
+    expect(screen.getByText("Radio Dos")).toBeInTheDocument();
+    expect(screen.getByText("MP3 (128 kbps)")).toBeInTheDocument();
+    expect(screen.getByText("Emisora")).toBeInTheDocument();
+    expect(
+      screen.getByText("Por género", { selector: ".library-context strong" }),
+    ).toBeInTheDocument();
+    expect(document.querySelector(".library-context button")).toHaveTextContent(
+      "Radio",
+    );
+
+    fireEvent.click(document.querySelector(".library-context button")!);
+    expect(screen.getByText("2 categorías")).toBeInTheDocument();
+    expect(screen.queryByText("Radio Uno")).not.toBeInTheDocument();
+  });
+
+  it("browses nested radio categories with a breadcrumb back", () => {
+    mockBrowse({
+      radio: radioCategories,
+      radioByUri: {
+        "radio/tunein/location": radioCountries,
+        "radio/tunein/browse/?id=r1": radioStations,
+      },
+    });
+    renderLibrary();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    fireEvent.click(screen.getByText("Por país").closest("button")!);
+    expect(screen.getByText("2 categorías")).toBeInTheDocument();
+    expect(screen.getByText("Europa")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("Europa").closest("button")!);
+    expect(useBrowse).toHaveBeenCalledWith("radio/tunein/browse/?id=r1");
+    expect(screen.getByText("2 emisoras")).toBeInTheDocument();
+    expect(document.querySelector(".library-context button")).toHaveTextContent(
+      "Por país",
+    );
+    expect(
+      screen.getByText("Europa", { selector: ".library-context strong" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(document.querySelector(".library-context button")!);
+    expect(
+      screen.getByText("Por país", { selector: ".library-context strong" }),
+    ).toBeInTheDocument();
+    expect(document.querySelector(".library-context button")).toHaveTextContent(
+      "Radio",
+    );
+
+    fireEvent.click(document.querySelector(".library-context button")!);
+    expect(screen.getByText("2 categorías")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("Por género").closest("button")!);
+    fireEvent.click(screen.getByRole("tab", { name: "Artistas" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    expect(screen.getByText("2 categorías")).toBeInTheDocument();
+  });
+
+  it("starts a radio station and returns to Now Playing", async () => {
+    mockBrowse({
+      radio: radioCategories,
+      radioByUri: { "radio/byGenre": radioStations },
+    });
+    const { actions } = renderLibrary();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    fireEvent.click(screen.getByText("Por género").closest("button")!);
+    await clickRadio("Radio Uno");
+
+    expect(actions.playRadio).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: "Radio Uno",
+        uri: "http://radio.example/1",
+        albumart: "/one.jpg",
+      }),
+    );
+    await waitFor(() => expect(screen.getByText("now playing")).toBeInTheDocument());
+  });
+
+  it("adds a radio station in add mode", async () => {
+    mockBrowse({
+      radio: radioCategories,
+      radioByUri: { "radio/byGenre": radioStations },
+    });
+    const { actions } = renderLibrary({ mode: "add" });
+
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    fireEvent.click(screen.getByText("Por género").closest("button")!);
+    await clickRadio("Radio Uno");
+
+    expect(actions.addRadio).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: "Radio Uno",
+        uri: "http://radio.example/1",
+        albumart: "/one.jpg",
+      }),
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Añadida «Radio Uno» a la cola",
+    );
+    expect(screen.queryByText("now playing")).not.toBeInTheDocument();
+  });
+
+  it("reports radio play and add failures", async () => {
+    mockBrowse({
+      radio: radioCategories,
+      radioByUri: { "radio/byGenre": radioStations },
+    });
+    const play = renderLibrary({
+      actions: makeActions({ playRadio: vi.fn().mockResolvedValue(false) }),
+    });
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    fireEvent.click(screen.getByText("Por género").closest("button")!);
+    await clickRadio("Radio Uno");
+    expect(screen.getByText("No se pudo iniciar la emisora")).toBeInTheDocument();
+    play.unmount();
+
+    mockBrowse({
+      radio: radioCategories,
+      radioByUri: { "radio/byGenre": radioStations },
+    });
+    renderLibrary({
+      mode: "add",
+      actions: makeActions({ addRadio: vi.fn().mockResolvedValue(false) }),
+    });
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    fireEvent.click(screen.getByText("Por género").closest("button")!);
+    await clickRadio("Radio Uno");
+    expect(screen.getByText("No se pudo añadir la emisora")).toBeInTheDocument();
+  });
+
+  it("shows radio loading, error and empty states", () => {
+    mockBrowse({ radio: [], radioLoading: true });
+    const loading = renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    expect(screen.getByText("Cargando radio…")).toBeInTheDocument();
+    loading.unmount();
+
+    mockBrowse({ radio: [], radioError: new Error("offline") });
+    const error = renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    expect(screen.getByText("No se pudo cargar la radio")).toBeInTheDocument();
+    error.unmount();
+
+    mockBrowse({ radio: [] });
+    const empty = renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    expect(screen.getByText("No hay categorías de radio")).toBeInTheDocument();
+    empty.unmount();
+
+    mockBrowse({ radio: radioCategories, radioByUri: {} });
+    renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Radio" }));
+    fireEvent.click(screen.getByText("Por género").closest("button")!);
+    expect(screen.getByText("No hay emisoras")).toBeInTheDocument();
   });
 
   it("uses the current album art as its ambient background", () => {

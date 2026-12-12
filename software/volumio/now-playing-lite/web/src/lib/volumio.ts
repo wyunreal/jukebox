@@ -58,9 +58,15 @@ export async function getPlaylists(): Promise<string[]> {
   return data.filter((name): name is string => typeof name === "string");
 }
 
+export interface ItemMetadata {
+  title?: string;
+  albumart?: string;
+}
+
 export async function replaceAndPlay(
   uri: string,
   service = "mpd",
+  metadata: ItemMetadata = {},
 ): Promise<ReplaceAndPlayResponse | null> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 8000);
@@ -73,7 +79,7 @@ export async function replaceAndPlay(
         Accept: "application/json",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ uri, service }),
+      body: JSON.stringify({ uri, service, ...metadata }),
     });
     window.clearTimeout(timer);
     if (!response.ok) return null;
@@ -88,6 +94,7 @@ export async function replaceAndPlay(
 export async function addToQueue(
   uri: string,
   service = "mpd",
+  metadata: ItemMetadata = {},
 ): Promise<ReplaceAndPlayResponse | null> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 8000);
@@ -100,7 +107,7 @@ export async function addToQueue(
         Accept: "application/json",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ uri, service }),
+      body: JSON.stringify({ uri, service, ...metadata }),
     });
     window.clearTimeout(timer);
     if (!response.ok) return null;

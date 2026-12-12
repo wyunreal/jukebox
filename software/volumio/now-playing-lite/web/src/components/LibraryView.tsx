@@ -6,6 +6,7 @@ import type {
   ArtistItem,
   BrowseItem,
   PlaylistItem,
+  RadioItem,
   VolumioActions,
   VolumioState,
 } from "../lib/types";
@@ -60,10 +61,11 @@ export function LibraryView({
 }) {
   const isAddMode = mode === "add";
   const navigate = useNavigate();
-  const [tab, setTab] = useState<"artists" | "albums" | "playlists">(
-    "artists",
-  );
+  const [tab, setTab] = useState<
+    "artists" | "albums" | "playlists" | "radio"
+  >("artists");
   const [artist, setArtist] = useState<ArtistItem | null>(null);
+  const [radioPath, setRadioPath] = useState<RadioItem[]>([]);
   const [starting, setStarting] = useState<{ title: string } | null>(null);
   const [playError, setPlayError] = useState("");
   const [added, setAdded] = useState("");
@@ -75,6 +77,8 @@ export function LibraryView({
   const { items, loading, error } = useBrowse("albums://");
   const favourites = useBrowse("favourites");
   const playlistBrowse = useBrowse("playlists");
+  const radioUri = radioPath[radioPath.length - 1]?.uri || "radio";
+  const radioBrowse = useBrowse(radioUri);
 
   const albums = useMemo(
     () =>
@@ -120,9 +124,19 @@ export function LibraryView({
     [playlistBrowse.items],
   );
 
+  const radioItems = useMemo(() => {
+    const valid: RadioItem[] = [];
+    for (const item of radioBrowse.items) {
+      if (item.title && item.uri) {
+        valid.push({ ...item, title: item.title, uri: item.uri });
+      }
+    }
+    return valid;
+  }, [radioBrowse.items]);
+
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
-  }, [artist, tab, favouritesOnly]);
+  }, [artist, tab, favouritesOnly, radioPath]);
 
   useEffect(() => {
     if (!added) return undefined;
@@ -130,8 +144,11 @@ export function LibraryView({
     return () => window.clearTimeout(timer);
   }, [added]);
 
-  function selectTab(next: "artists" | "albums" | "playlists"): void {
+  function selectTab(
+    next: "artists" | "albums" | "playlists" | "radio",
+  ): void {
     setArtist(null);
+    setRadioPath([]);
     setPlayError("");
     setAdded("");
     setTab(next);
@@ -145,6 +162,18 @@ export function LibraryView({
 
   function clearArtist(): void {
     setArtist(null);
+  }
+
+  function selectRadioCategory(next: RadioItem): void {
+    setRadioPath((path) => [...path, next]);
+    setPlayError("");
+    setAdded("");
+  }
+
+  function clearRadioCategory(): void {
+    setRadioPath((path) => path.slice(0, -1));
+    setPlayError("");
+    setAdded("");
   }
 
   function toggleFavouritesFilter(): void {
@@ -168,6 +197,23 @@ export function LibraryView({
     setStarting(null);
     if (ok) navigate("/");
     else setPlayError("No se pudo iniciar el álbum");
+  }
+
+  async function handleRadio(station: RadioItem): Promise<void> {
+    setStarting({ title: station.title });
+    setPlayError("");
+    setAdded("");
+    if (isAddMode) {
+      const ok = await actions.addRadio(station);
+      setStarting(null);
+      if (ok) setAdded(`Añadida «${station.title}» a la cola`);
+      else setPlayError("No se pudo añadir la emisora");
+      return;
+    }
+    const ok = await actions.playRadio(station);
+    setStarting(null);
+    if (ok) navigate("/");
+    else setPlayError("No se pudo iniciar la emisora");
   }
 
   async function handlePlaylist(playlist: PlaylistItem): Promise<void> {
@@ -196,10 +242,14 @@ export function LibraryView({
       artists={artists}
       albums={visibleAlbums}
       playlists={playlists}
+      radioItems={radioItems}
+      radioPath={radioPath}
       loading={loading}
       error={error}
       playlistsLoading={playlistBrowse.loading}
       playlistsError={Boolean(playlistBrowse.error)}
+      radioLoading={radioBrowse.loading}
+      radioError={Boolean(radioBrowse.error)}
       favouritesOnly={favouritesOnly}
       favouritesLoading={favourites.loading}
       favouritesError={Boolean(favourites.error)}
@@ -212,6 +262,9 @@ export function LibraryView({
       onArtistBack={clearArtist}
       onToggleFavouritesFilter={toggleFavouritesFilter}
       onAlbumSelect={(album) => void handleAlbum(album)}
+      onRadioCategorySelect={selectRadioCategory}
+      onRadioBack={clearRadioCategory}
+      onRadioSelect={(station) => void handleRadio(station)}
       onPlaylistSelect={(playlist) => void handlePlaylist(playlist)}
     />
   );
