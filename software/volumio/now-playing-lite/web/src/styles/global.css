@@ -72,7 +72,7 @@ button {
   inset: 0;
   background-position: center;
   background-size: cover;
-  opacity: 0.16;
+  opacity: 0.38;
   pointer-events: none;
 }
 
@@ -82,9 +82,9 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(23, 24, 22, 0.62) 0%,
-    rgba(23, 24, 22, 0.84) 55%,
-    rgba(23, 24, 22, 0.97) 100%
+    rgba(23, 24, 22, 0.34) 0%,
+    rgba(23, 24, 22, 0.55) 55%,
+    rgba(23, 24, 22, 0.82) 100%
   );
   pointer-events: none;
 }
@@ -478,9 +478,9 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(23, 24, 22, 0.66) 0%,
-    rgba(23, 24, 22, 0.86) 55%,
-    rgba(23, 24, 22, 0.97) 100%
+    rgba(23, 24, 22, 0.38) 0%,
+    rgba(23, 24, 22, 0.58) 55%,
+    rgba(23, 24, 22, 0.84) 100%
   );
   pointer-events: none;
 }
