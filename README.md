@@ -48,7 +48,7 @@ software/volumio/              # Volumio flavour (the live box)
 │       ├── overlay.js / overlay.css  # UI overlay (reuses Volumio's knob)
 │       ├── apply.sh            # (re)inject the loader into the UI pages
 │       └── uninject.py         # strip the loader on uninstall
-├── ui-nav/                     # daemon -> UI screen navigation channel
+├── ui-nav/                     # daemon -> UI command channel
 │   ├── install.sh / uninstall.sh / deploy.sh  # scripts
 │   └── files/                  # everything that lands on the Pi
 │       ├── ui-nav.py           # dependency-free HTTP/SSE server (port 3211)
@@ -171,8 +171,10 @@ The KeyboardArduino's 4x4 button matrix drives playback. `software/jukebox-keybo
 matching Volumio command on key **press**: play, pause, stop, previous track,
 next track, mute, clear the queue and save the queue as a playlist. One key
 toggles the current track/station in **favourites**, and one can **toggle the
-screen** between the now-playing home and the play queue (those two ask the UI,
-so they need `software/volumio/ui-nav`). The key → action map is **versioned in
+screen** between the now-playing home and the play queue (those UI actions need
+`software/volumio/ui-nav`). On the kiosk the lite UI handles favourite and
+save-queue itself, including the heart and confirmation toast; on phones/normal
+Volumio the injected native client does the same. The key → action map is **versioned in
 the repo** at `software/jukebox-keyboard/files/keymap.conf` (`ACTION=row,col`) and
 installed as-is, so a fresh or re-installed box gets the same keys (a one-off
 `--key-action ACTION ROW,COL` overrides single entries). Identify a key with
@@ -425,11 +427,11 @@ If `sudo` on the box needs a password, add `-p <password>` or export
 | `software/volumio/multi-output` | ALSA split (DAC + USB analyser + optional USB S/PDIF) + CamillaDSP tone on the DAC + Eq4p tone on the S/PDIF + guards + MPD buffers for Volumio |
 | `software/storage` *(not a package)* | the RAID 1 music library, mounted by the sibling `./deploy-raid.sh` (`raid-music.sh`) |
 | `software/volumio/pot-overlay` | On-screen balance/bass/treble indicator (overlay server + injected UI loader) |
-| `software/volumio/ui-nav` | UI navigation channel (a daemon can switch the screen; used by the open/close key) |
+| `software/volumio/ui-nav` | UI command channel (screen switch, favourite and save-queue events; used by the keyboard) |
 | `software/jukebox-pots` | `jukebox-pots.service` (volume/balance/tone from the Arduino; power button halts the Pi, on by default) |
 | `software/jukebox-keyboard` | `jukebox-keyboard.service` (play/pause/stop/prev/next/mute/clear/save-queue, favourite, open/close the queue view) |
 | `software/volumio/ui-boost` | Volumio-only touch UI performance fixes |
-| `software/volumio/now-playing-lite` | Fast React + TypeScript Now Playing, queue and library screens for the touch display; kiosk-only, phones keep normal Volumio |
+| `software/volumio/now-playing-lite` | Fast React + TypeScript Now Playing, queue, library and playlist screens with a design system; shuffle/repeat, favourite heart, library favourite filter and save-queue toast; kiosk-only, phones keep normal Volumio |
 
 ## Safety notice
 

@@ -26,9 +26,11 @@ files/                 # everything that lands on the host (readable, human)
 README.md
 ```
 
-Favourite and the open/close screen toggle are not Volumio commands: the daemon
-asks the UI to do them (via `software/volumio/ui-nav`), so the UI updates itself
-(heart, toast, routing). Everything else runs the Volumio API directly.
+Favourite, save-queue and the open/close screen toggle are UI actions, not
+direct Volumio commands: the daemon posts them to `software/volumio/ui-nav`, so
+the UI updates itself (heart, toast, routing). The lite Now Playing app is the
+kiosk consumer; the native UI's injected `ui-nav.js` remains the consumer on
+phones and `:3000`. Everything else runs the Volumio API directly.
 
 ## Configuration
 
@@ -51,14 +53,18 @@ Actions:
 | `NEXT` | `cmd=next` |
 | `MUTE` | toggles mute (reads the current state, then mute/unmute) |
 | `OPENCLOSE` | toggles the UI between the now-playing home and the play queue |
-| `FAVOURITE` | toggles the current track/station in favourites (music uses Volumio's own path; radios are handled by `ui-nav`, see below) |
-| `SAVEQUEUE` | saves the current queue as a playlist, auto-named `Playlist N` (asks `ui-nav` for the next free name) |
+| `FAVOURITE` | toggles the current track/station in favourites; the UI reads the real state, toggles it and updates its heart |
+| `SAVEQUEUE` | saves the current queue as a playlist, auto-named `Playlist N`, and shows a toast with the saved name |
 
-`FAVOURITE` runs through the UI (`software/volumio/ui-nav`), so the heart and
-the toast update. For **webradio** this is not just cosmetic: Volumio's backend
-has a gap (its `checkFavourites` only looks at the music favourites list), so
-its own heart never lights for a radio and its add never toggles. `ui-nav` fills
-that in for radios only.
+`FAVOURITE` and `SAVEQUEUE` run through the UI (`software/volumio/ui-nav`). On
+the kiosk, the lite app handles both: it reads `/favourite`, toggles through
+Volumio's socket.io, re-reads the backend, and for save-queue picks the next
+`Playlist N` from `listplaylists`, saves it with `saveQueueToPlaylist` and shows
+the toast. On the native UI, `ui-nav.js` handles the same actions. For
+**webradio** this is not just cosmetic: Volumio's backend has a gap (its
+`checkFavourites` only looks at the music favourites list), so its own heart
+never lights for a radio and its add never toggles; the lite UI reads the
+favourites/radio-favourites files and keeps the heart in sync.
 
 `OPENCLOSE` is not a Volumio command: it asks the UI to switch view, so it needs
 `software/volumio/ui-nav` installed (its server is the daemon → UI channel, and

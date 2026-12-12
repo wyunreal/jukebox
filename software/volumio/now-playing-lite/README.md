@@ -26,8 +26,8 @@ it if the Touch Display plugin rewrites `/opt/volumiokiosk.sh`.
 
 ## Why it is fast
 
-- React + TypeScript + Vite. Static production bundle: one ~184 kB JS file and
-  ~13 kB CSS (about 60 kB + 3 kB gzipped), with React Router but no other UI
+- React + TypeScript + Vite. Static production bundle: one ~197 kB JS file and
+  ~16 kB CSS (about 64 kB + 3.4 kB gzipped), with React Router but no other UI
   framework.
 - No external fonts, icon fonts, images or CDN requests. Icons are inline SVG.
 - No `backdrop-filter` / `filter: blur()`; the album-art ambient background is
@@ -81,10 +81,12 @@ yarn typecheck          # tsc --noEmit (app + tests)
 yarn build
 ```
 
-`src/pages.snapshot.test.tsx` captures the pages in every relevant state. The
-snapshots were generated before the design-system refactor and are kept as a
-regression guard: they should still pass without being updated. The design
-system has its own unit tests in `src/design-system/design-system.test.tsx`.
+`src/pages.snapshot.test.tsx` captures the pages in every relevant state,
+including the playlist tab, favourite filter, playlist-save toast and active
+favourite heart. The 28 snapshots were originally generated before the
+design-system refactor; they are updated intentionally when a feature changes,
+while pure refactors must keep them unchanged. The design system has its own
+unit tests in `src/design-system/design-system.test.tsx`.
 
 `vitest.config.ts` enforces 100 % coverage globally. The only exclusions are
 the test files, `src/vite-env.d.ts` and the type-only `src/lib/types.ts`.
@@ -189,17 +191,17 @@ there is no proxy in the middle.
   queue. The physical save-queue key is handled too: the app picks the next free
   `Playlist N` name from `listplaylists`, saves the queue through Volumio's
   socket.io `saveQueueToPlaylist`, and shows a confirmation toast with the name.
-  The favourite key reads the current favourite state from Volumio, toggles the
-  track/station with `addToFavourites` / `removeFromFavourites`, and refreshes the
-  on-screen heart from the backend.
+  The favourite key reads the current favourite state through the `ui-nav`
+  `/favourite` endpoint, toggles the track/station with `addToFavourites` /
+  `removeFromFavourites`, and re-reads the backend to refresh the heart.
 
 ## Notes / caveats
 
 - The queue and library screens are served at `/queue` and `/library`; the
   Python server falls back to `index.html` for extension-less paths, so a direct
   load or reload works. Tapping a queue row plays that index; tapping an album
-  replaces the queue with the album and starts playing it, then returns to Now
-  Playing.
+  or playlist replaces the queue and starts playing it, then returns to Now
+  Playing. In add mode the selected album or playlist is appended instead.
 - The library uses the fast `albums://` listing and groups it by artist in the
   browser. On this box `artists://` blocks for more than 10 seconds, which
   showed up as an endless "Cargando biblioteca…"; do not switch back to it.

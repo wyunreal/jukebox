@@ -33,7 +33,9 @@ kernel 6.12.y) with:
   box: DSD TECH in a Pi port `1-1.1`, USB PnP on the hub `1-1.2.2`); see the
   golden rules — two full-speed USB audio cards on one single-TT hub break.
 - **DSI touch screen** (plugin `touch_display`, `volumio-kiosk.service`,
-  Xorg on :0).
+  Xorg on :0). The kiosk front end is the custom **now-playing-lite** React app
+  on port 3212, **not** the native Volumio Angular UI. Phones and normal
+  browsers still get the native UI at `http://<jukebox>/` and `:3000`.
 - The 3.5 mm jack and both HDMI outputs exist but are **not** in use.
 - **Two 3.5" HDDs in USB enclosures, RAID 1** (mirrored) holding the music
   library, mounted at `/media` — which is what Volumio's `USB` source symlinks
@@ -191,11 +193,14 @@ it as `analyser trim :`.
 ## The jukebox-ui tool (touch screen speed)
 
 The touch UI was sluggish/scrolling badly because Chromium was forced into
-software compositing, the `now_playing` UI used very heavy CSS blurs, and a
+software compositing, the old `now_playing` UI used very heavy CSS blurs, and a
 phantom HDMI output forced the X screen to 848px over an 800px panel. Fixed by
 `software/volumio/ui-boost/` (canonical copies in `/usr/local/jukebox-ui/`).
-Install/deploy with `software/volumio/ui-boost/deploy.sh install` (or its
-`install.sh` on the host); a reboot makes it take effect.
+The kiosk now loads the custom **now-playing-lite** app; `ui-boost` still owns
+the Chromium/X performance flags and the kiosk launch URL
+(`JUKEBOX_UI_KIOSK_URL`). Install/deploy with
+`software/volumio/ui-boost/deploy.sh install` (or its `install.sh` on the
+host); a reboot makes it take effect.
 
 ```sh
 sudo /usr/local/jukebox-ui/jukebox-ui.sh status   # overview + X screen
@@ -208,8 +213,8 @@ sudo /usr/local/jukebox-ui/jukebox-ui.sh apply     # re-assert (used by guard)
   `/etc/chromium.d/00-rpi-vars`; saving a setting on the Touch Display page
   regenerates the kiosk script, and the guard re-applies the fixes. Same
   trap as the audio guard: edit canonical copies + `apply`, don't hand-edit.
-- After updating the `now_playing` plugin, its CSS is replaced: run
-  `apply` manually once.
+- The native `now_playing` plugin/CSS tip only applies if the kiosk is switched
+  back to the native UI; the active kiosk is `now-playing-lite`.
 - The HDMI-off hook turns the phantom output off inside the X session; do
   **not** enable HDMI audio (see golden rules).
 
@@ -417,29 +422,41 @@ states above.
   by `apply.sh`, kept in place by `jukebox-overlay-guard.path`). The client reuses
   the UI's bundled jQuery-knob so it looks like the volume indicator. Install with
   `software/volumio/pot-overlay/deploy.sh install` (after jukebox-pots).
-- `software/volumio/ui-nav/` — daemon → UI navigation channel (port 3211): a small
-  stdlib HTTP/SSE server plus an injected `ui-nav.js` that drives the UI's
-  ui-router `$state`. A daemon POSTs `{"type":"nav","view":"toggle"|"home"|"queue"}`
-  to switch between the now-playing home and the play queue. Used by the
-  keyboard's open/close key; separate from `pot-overlay` on purpose.
-  Install with `software/volumio/ui-nav/deploy.sh install`.
+- `software/volumio/ui-nav/` — daemon → UI **command** channel (port 3211): a
+  small stdlib HTTP/SSE server plus an injected `ui-nav.js` for the native UI.
+  A daemon POSTs `nav` (`toggle`/`home`/`queue`), `ui/favourite` and
+  `ui/savequeue`. The lite Now Playing app subscribes to `/events` directly and
+  handles favourite (read `/favourite`, toggle via socket.io, refresh) and
+  save-queue itself (next `Playlist N`, `saveQueueToPlaylist`, toast);
+  `ui-nav.js` does the equivalent inside the native UI on phones/`:3000`. It
+  also exposes `/favourite` and `/next-playlist-name`. Used by the keyboard's
+  open/close, favourite and save-queue keys; separate from `pot-overlay` on
+  purpose. Install with `software/volumio/ui-nav/deploy.sh install`.
 - `software/volumio/now-playing-lite/` — fast React + TypeScript + Vite Now Playing,
   queue and library screens for the touch display only (port 3212,
   `jukebox-now-playing-lite.service`). Built with Yarn at install time from
   `web/`; polls `/api/v1/getState` and `/api/v1/getQueue`, uses React Router
-  paths `/`, `/queue` and `/library`, and plays queue rows with
-  `cmd=play&N=<index>`. The library browser groups the fast `albums://` listing
-  by artist (the `artists://` browse can block for >10 s on this box), and
-  starts an album with `replaceAndPlay`. The
-  physical open/close-queue key is translated to the queue paths. The installer
-  sets `JUKEBOX_UI_KIOSK_URL` in `/usr/local/jukebox-ui/config.env`; phones
-  still get normal Volumio at `http://<jukebox>/`. Install with
+  paths `/`, `/queue`, `/library` and `/library/add`, and plays queue rows with
+  `cmd=play&N=<index>`. The visual layer is a reusable design system in
+  `web/src/design-system/`; data/API hooks stay in `web/src/hooks/` and
+  `web/src/lib/`. Now Playing has shuffle/repeat and a favourite heart.
+  The library groups the fast `albums://` listing by artist (the `artists://`
+  browse can block for >10 s on this box), starts albums with `replaceAndPlay`,
+  has a Playlists tab (`browse?uri=playlists`, socket `playPlaylist`/`enqueue`)
+  and a favourite filter based on `browse?uri=favourites`. The save-queue key
+  picks `Playlist N` and shows a toast; the favourite key reads the real state
+  via ui-nav and toggles it through socket.io. The physical open/close-queue key
+  is translated to the queue paths. The installer sets `JUKEBOX_UI_KIOSK_URL` in
+  `/usr/local/jukebox-ui/config.env`; phones still get normal Volumio at
+  `http://<jukebox>/`. Tests: 266 with 100 % coverage. Install with
   `software/volumio/now-playing-lite/deploy.sh install` (after ui-boost).
 - `software/jukebox-keyboard/` — `jukebox-keyboard.service`: reads the
   KeyboardArduino's key events (`DOWN`/`UP`/`PRESS`/`LONG_PRESS`/`PRESSED`) and on
   key **press** runs the mapped Volumio command (play/pause/stop/prev/next/mute/
-  clear, favourite toggle, save queue as playlist, or open/close the queue view).
-  The key map is **versioned in the repo** at
+  clear) or posts a UI action (favourite toggle, save queue as playlist,
+  open/close the queue view) through `ui-nav`. The lite UI handles favourite and
+  save-queue on the kiosk (heart/toast); the native `ui-nav.js` handles them on
+  phones/`:3000`. The key map is **versioned in the repo** at
   `software/jukebox-keyboard/files/keymap.conf` (`ACTION=ROW,COL`) and installed
   as-is, so a fresh/re-installed box gets the same keys; a one-off
   `--key-action ACTION ROW,COL` overrides single entries. The installed copy is

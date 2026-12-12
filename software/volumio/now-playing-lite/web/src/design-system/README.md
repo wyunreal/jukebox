@@ -41,12 +41,14 @@ colours wherever possible.
 
 `src/pages.snapshot.test.tsx` renders the real router and pages through every
 important state: connecting, playing, paused, stopped, artwork fallback, pot
-overlay, library loading/error/empty/artists/albums/add mode/busy/success/error,
-and queue loading/error/empty/populated/clear confirmation/clear error.
+overlay, library loading/error/empty/artists/albums/playlists/add mode/busy/
+success/error, the favourite filter, the playlist-save toast, the active
+favourite heart, and queue loading/error/empty/populated/clear
+confirmation/clear error.
 
-The 23 snapshots in `src/__snapshots__/pages.snapshot.test.tsx.snap` were
-captured **before** the design-system refactor. They must keep passing without
-being regenerated: a snapshot diff means the refactor changed the rendered UI.
+The 28 snapshots in `src/__snapshots__/pages.snapshot.test.tsx.snap` were
+originally captured **before** the design-system refactor. They are updated
+intentionally when a feature changes; a pure refactor must keep them unchanged.
 The design-system unit tests live in `design-system.test.tsx`.
 
 ```sh
