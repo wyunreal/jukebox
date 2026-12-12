@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { enqueuePlaylist, playPlaylist } from "../lib/playlist";
 import { addToQueue, getState, replaceAndPlay, sendCommand } from "../lib/volumio";
 import type { VolumioState } from "../lib/types";
 import { useVolumio } from "./useVolumio";
@@ -10,6 +11,10 @@ vi.mock("../lib/volumio", () => ({
   getState: vi.fn(),
   replaceAndPlay: vi.fn(),
   sendCommand: vi.fn(),
+}));
+vi.mock("../lib/playlist", () => ({
+  enqueuePlaylist: vi.fn(),
+  playPlaylist: vi.fn(),
 }));
 
 const initialState = {
@@ -29,8 +34,12 @@ beforeEach(() => {
   vi.mocked(sendCommand).mockReset();
   vi.mocked(replaceAndPlay).mockReset();
   vi.mocked(addToQueue).mockReset();
+  vi.mocked(playPlaylist).mockReset();
+  vi.mocked(enqueuePlaylist).mockReset();
   vi.mocked(sendCommand).mockResolvedValue({} as Response);
   vi.mocked(replaceAndPlay).mockResolvedValue({ response: "success" });
+  vi.mocked(playPlaylist).mockResolvedValue(true);
+  vi.mocked(enqueuePlaylist).mockResolvedValue(true);
 });
 
 afterEach(() => {
@@ -226,6 +235,48 @@ describe("useVolumio", () => {
     expect(result.current.error).toBeNull();
   });
 
+  it("plays and enqueues playlists", async () => {
+    const { result } = await renderLoaded();
+    let success = false;
+
+    await act(async () => {
+      success = await result.current.actions.playPlaylist("Playlist 1");
+    });
+    expect(success).toBe(true);
+    expect(playPlaylist).toHaveBeenCalledWith("Playlist 1");
+    expect(result.current.state).toMatchObject({
+      position: 0,
+      seek: 0,
+      status: "play",
+    });
+    expect(result.current.error).toBeNull();
+
+    await act(async () => {
+      success = await result.current.actions.addPlaylist("Playlist 2");
+    });
+    expect(success).toBe(true);
+    expect(enqueuePlaylist).toHaveBeenCalledWith("Playlist 2");
+    expect(result.current.error).toBeNull();
+  });
+
+  it("reports playlist command failures", async () => {
+    const { result } = await renderLoaded();
+    vi.mocked(playPlaylist).mockResolvedValueOnce(false);
+    let success = true;
+    await act(async () => {
+      success = await result.current.actions.playPlaylist("Playlist 1");
+    });
+    expect(success).toBe(false);
+    expect(result.current.error).toBeInstanceOf(Error);
+
+    vi.mocked(enqueuePlaylist).mockResolvedValueOnce(false);
+    await act(async () => {
+      success = await result.current.actions.addPlaylist("Playlist 2");
+    });
+    expect(success).toBe(false);
+    expect(result.current.error).toBeInstanceOf(Error);
+  });
+
   it("adds an album to the queue without replacing playback", async () => {
     const { result } = await renderLoaded();
     vi.mocked(addToQueue).mockResolvedValue({ response: "success" });
@@ -284,6 +335,18 @@ describe("useVolumio", () => {
       success = await result.current.actions.playAlbum("second");
     });
     expect(success).toBe(false);
+  });
+
+  it("can start a playlist before the first state arrives", async () => {
+    vi.mocked(getState).mockReturnValue(new Promise<VolumioState>(() => {}));
+    vi.mocked(playPlaylist).mockResolvedValue(true);
+    const { result } = renderHook(() => useVolumio());
+    let success = false;
+    await act(async () => {
+      success = await result.current.actions.playPlaylist("Playlist 1");
+    });
+    expect(success).toBe(true);
+    expect(result.current.state).toBeNull();
   });
 
   it("can start an album before the first state arrives", async () => {

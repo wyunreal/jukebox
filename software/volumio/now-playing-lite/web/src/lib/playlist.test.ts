@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  enqueuePlaylist,
   getFavourite,
   nextPlaylistName,
+  playPlaylist,
   saveQueueToPlaylist,
   setFavourite,
   type FavouriteTrack,
@@ -267,6 +269,75 @@ describe("favourite helpers", () => {
     broken.throwOnEmit = true;
     installIo(broken);
     await expect(setFavourite(track, false)).resolves.toBeNull();
+  });
+});
+
+describe("playlist commands", () => {
+  it("plays a playlist", async () => {
+    const socket = new FakeSocket();
+    installIo(socket);
+
+    const promise = playPlaylist("Playlist 1");
+    await flush();
+    expect(socket.emitted).toContainEqual({
+      event: "playPlaylist",
+      data: { name: "Playlist 1" },
+    });
+    socket.trigger("pushPlayPlaylist");
+    await expect(promise).resolves.toBe(true);
+    socket.trigger("pushPlayPlaylist");
+    expect(socket.disconnected).toBe(true);
+  });
+
+  it("enqueues a playlist", async () => {
+    const socket = new FakeSocket();
+    installIo(socket);
+
+    const promise = enqueuePlaylist("Playlist 2");
+    await flush();
+    expect(socket.emitted).toContainEqual({
+      event: "enqueue",
+      data: { name: "Playlist 2" },
+    });
+    socket.trigger("pushEnqueue");
+    await expect(promise).resolves.toBe(true);
+  });
+
+  it("returns false on playlist socket errors", async () => {
+    const failed = new FakeSocket();
+    installIo(failed);
+    const first = playPlaylist("Playlist 1");
+    await flush();
+    failed.trigger("connect_error");
+    await expect(first).resolves.toBe(false);
+
+    const timeoutError = new FakeSocket();
+    installIo(timeoutError);
+    const second = enqueuePlaylist("Playlist 2");
+    await flush();
+    timeoutError.trigger("connect_timeout");
+    await expect(second).resolves.toBe(false);
+  });
+
+  it("times out and handles socket handler failures", async () => {
+    vi.useFakeTimers();
+    const timeout = new FakeSocket();
+    installIo(timeout);
+    const promise = playPlaylist("Playlist 1");
+    await vi.advanceTimersByTimeAsync(5000);
+    await expect(promise).resolves.toBe(false);
+
+    vi.useRealTimers();
+    const broken = new FakeSocket();
+    broken.throwOnOn = true;
+    installIo(broken);
+    await expect(enqueuePlaylist("Playlist 2")).resolves.toBe(false);
+  });
+
+  it("returns false when the socket client is unavailable", async () => {
+    delete window.io;
+    mockScriptLoad((script) => script.onerror?.(new Event("error")));
+    await expect(playPlaylist("Playlist 1")).resolves.toBe(false);
   });
 });
 

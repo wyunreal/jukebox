@@ -38,11 +38,33 @@ exports[`page snapshots > Library > renders add mode 1`] = `
         >
           Añadir a la cola
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          3 álbumes
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            3 álbumes
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -64,6 +86,14 @@ exports[`page snapshots > Library > renders add mode 1`] = `
           type="button"
         >
           Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
         </button>
       </div>
       <div
@@ -294,11 +324,33 @@ exports[`page snapshots > Library > renders an artist's albums 1`] = `
         >
           Biblioteca
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          2 álbumes
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            2 álbumes
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -320,6 +372,14 @@ exports[`page snapshots > Library > renders an artist's albums 1`] = `
           type="button"
         >
           Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
         </button>
       </div>
       <div
@@ -530,11 +590,33 @@ exports[`page snapshots > Library > renders the adding progress state 1`] = `
         >
           Añadir a la cola
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          3 álbumes
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            3 álbumes
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -556,6 +638,14 @@ exports[`page snapshots > Library > renders the adding progress state 1`] = `
           type="button"
         >
           Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
         </button>
       </div>
       <div
@@ -798,11 +888,33 @@ exports[`page snapshots > Library > renders the album added toast 1`] = `
         >
           Añadir a la cola
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          3 álbumes
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            3 álbumes
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -824,6 +936,14 @@ exports[`page snapshots > Library > renders the album added toast 1`] = `
           type="button"
         >
           Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
         </button>
       </div>
       <div
@@ -1015,9 +1135,7 @@ exports[`page snapshots > Library > renders the album added toast 1`] = `
         class="library-toast"
         role="status"
       >
-        Añadido «
-        Reload
-        » a la cola
+        Añadido «Reload» a la cola
       </div>
     </section>
   </main>
@@ -1062,11 +1180,33 @@ exports[`page snapshots > Library > renders the album start error 1`] = `
         >
           Biblioteca
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          3 álbumes
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            3 álbumes
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -1088,6 +1228,14 @@ exports[`page snapshots > Library > renders the album start error 1`] = `
           type="button"
         >
           Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
         </button>
       </div>
       <div
@@ -1323,11 +1471,33 @@ exports[`page snapshots > Library > renders the artist list 1`] = `
         >
           Biblioteca
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          2 artistas
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            2 artistas
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -1349,6 +1519,14 @@ exports[`page snapshots > Library > renders the artist list 1`] = `
           type="button"
         >
           Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
         </button>
       </div>
       <div
@@ -1538,11 +1716,33 @@ exports[`page snapshots > Library > renders the direct album list with the curre
         >
           Biblioteca
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          3 álbumes
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            3 álbumes
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -1564,6 +1764,14 @@ exports[`page snapshots > Library > renders the direct album list with the curre
           type="button"
         >
           Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
         </button>
       </div>
       <div
@@ -1794,11 +2002,33 @@ exports[`page snapshots > Library > renders the empty album state 1`] = `
         >
           Biblioteca
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          0 álbumes
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            0 álbumes
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -1820,6 +2050,14 @@ exports[`page snapshots > Library > renders the empty album state 1`] = `
           type="button"
         >
           Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
         </button>
       </div>
       <div
@@ -1919,11 +2157,33 @@ exports[`page snapshots > Library > renders the empty artist state 1`] = `
         >
           Biblioteca
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          0 artistas
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            0 artistas
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -1945,6 +2205,14 @@ exports[`page snapshots > Library > renders the empty artist state 1`] = `
           type="button"
         >
           Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
         </button>
       </div>
       <div
@@ -2044,11 +2312,33 @@ exports[`page snapshots > Library > renders the error state 1`] = `
         >
           Biblioteca
         </span>
-        <span
-          class="top-count"
+        <div
+          class="library-header-actions"
         >
-          0 artistas
-        </span>
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            0 artistas
+          </span>
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -2071,6 +2361,14 @@ exports[`page snapshots > Library > renders the error state 1`] = `
         >
           Álbumes
         </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
+        </button>
       </div>
       <div
         class="library-body"
@@ -2086,6 +2384,205 @@ exports[`page snapshots > Library > renders the error state 1`] = `
             >
               No se pudo cargar la biblioteca
             </p>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the library filtered by favourite tracks 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <div
+          class="library-header-actions"
+        >
+          <button
+            aria-label="Mostrar todos los artistas y álbumes"
+            aria-pressed="true"
+            class="icon-button favourite-button is-active"
+            title="Favoritos: activado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          >
+            1 artista
+          </span>
+        </div>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="library-avatar"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                    loading="lazy"
+                    src="http://localhost:3000/albumart?web=Metallica//extralarge&icon=users"
+                  />
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Metallica
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    1 álbum
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.6 16.6 14 12 8.6 7.4 10 6l6 6-6 6z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
           </div>
           <div
             aria-hidden="true"
@@ -2169,9 +2666,31 @@ exports[`page snapshots > Library > renders the loading state 1`] = `
         >
           Biblioteca
         </span>
-        <span
-          class="top-count"
-        />
+        <div
+          class="library-header-actions"
+        >
+          <button
+            aria-label="Mostrar solo favoritos"
+            aria-pressed="false"
+            class="icon-button favourite-button"
+            title="Favoritos: desactivado"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </button>
+          <span
+            class="top-count"
+          />
+        </div>
       </header>
       <div
         aria-label="Modo de biblioteca"
@@ -2194,6 +2713,14 @@ exports[`page snapshots > Library > renders the loading state 1`] = `
         >
           Álbumes
         </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Playlists
+        </button>
       </div>
       <div
         class="library-body"
@@ -2209,6 +2736,232 @@ exports[`page snapshots > Library > renders the loading state 1`] = `
             >
               Cargando biblioteca…
             </p>
+          </div>
+          <div
+            aria-hidden="true"
+            class="scroll-pager"
+          >
+            <button
+              aria-label="Subir una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 6 5 14h14z"
+                />
+              </svg>
+            </button>
+            <button
+              aria-label="Bajar una página"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 18 5 10h14z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+`;
+
+exports[`page snapshots > Library > renders the playlist list 1`] = `
+<div>
+  <main
+    class="app"
+  >
+    <section
+      aria-label="Biblioteca musical"
+      class="screen-view library-view"
+    >
+      <div
+        class="ambient"
+      />
+      <header
+        class="screen-top"
+      >
+        <a
+          class="back-button"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"
+            />
+          </svg>
+          <span>
+            Ahora suena
+          </span>
+        </a>
+        <span
+          class="screen-heading"
+        >
+          Biblioteca
+        </span>
+        <span
+          class="top-count"
+        >
+          2 playlists
+        </span>
+      </header>
+      <div
+        aria-label="Modo de biblioteca"
+        class="library-tabs"
+        role="tablist"
+      >
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Artistas
+        </button>
+        <button
+          aria-selected="false"
+          class="library-tab"
+          role="tab"
+          type="button"
+        >
+          Álbumes
+        </button>
+        <button
+          aria-selected="true"
+          class="library-tab is-active"
+          role="tab"
+          type="button"
+        >
+          Playlists
+        </button>
+      </div>
+      <div
+        class="library-body"
+      >
+        <div
+          class="screen-content"
+        >
+          <div
+            class="library-scroll"
+          >
+            <div
+              class="library-list"
+            >
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm11 0v6l6-3z"
+                    />
+                  </svg>
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Playlist 1
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Playlist
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <button
+                class="library-row"
+                type="button"
+              >
+                <span
+                  class="library-art"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm11 0v6l6-3z"
+                    />
+                  </svg>
+                </span>
+                <span
+                  class="library-text"
+                >
+                  <span
+                    class="library-title"
+                  >
+                    Playlist 2
+                  </span>
+                  <span
+                    class="library-subtitle"
+                  >
+                    Playlist
+                  </span>
+                </span>
+                <span
+                  class="library-action"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8 5v14l11-7z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
           </div>
           <div
             aria-hidden="true"

@@ -61,6 +61,12 @@ export interface ArtistItem {
   count: number;
 }
 
+export interface PlaylistItem {
+  title: string;
+  uri: string;
+  service?: string;
+}
+
 export interface BrowseResponse {
   navigation?: {
     lists?: Array<{
@@ -103,6 +109,8 @@ export interface VolumioActions {
   playAt: (index: number) => Promise<Response | null>;
   playAlbum: (uri: string) => Promise<boolean>;
   addAlbum: (uri: string) => Promise<boolean>;
+  playPlaylist: (name: string) => Promise<boolean>;
+  addPlaylist: (name: string) => Promise<boolean>;
   clearQueue: () => Promise<Response | null>;
   seek: (seconds: number) => Promise<Response | null>;
   setVolume: (value: number) => Promise<Response | null>;

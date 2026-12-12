@@ -70,6 +70,21 @@ const browseAlbums: BrowseItem[] = [
   },
 ];
 
+const browsePlaylists: BrowseItem[] = [
+  {
+    type: "playlist",
+    title: "Playlist 1",
+    uri: "playlists/Playlist 1",
+    service: "mpd",
+  },
+  {
+    type: "playlist",
+    title: "Playlist 2",
+    uri: "playlists/Playlist 2",
+    service: "mpd",
+  },
+];
+
 const queue: QueueItem[] = [
   {
     uri: "a",
@@ -268,6 +283,42 @@ describe("page snapshots", () => {
       });
       const { container } = renderPage("/library");
       fireEvent.click(screen.getByText("Metallica").closest("button")!);
+      snap(container);
+    });
+
+    it("renders the library filtered by favourite tracks", () => {
+      vi.mocked(useBrowse).mockImplementation((uri) =>
+        uri === "favourites"
+          ? {
+              items: [
+                {
+                  type: "song",
+                  title: "Fuel",
+                  artist: "metallica",
+                  album: "reload",
+                  uri: "mnt/USB/Music/Reload/01 Fuel.flac",
+                },
+              ],
+              loading: false,
+              error: null,
+            }
+          : { items: browseAlbums, loading: false, error: null },
+      );
+      const { container } = renderPage("/library");
+      fireEvent.click(
+        screen.getByRole("button", { name: "Mostrar solo favoritos" }),
+      );
+      snap(container);
+    });
+
+    it("renders the playlist list", () => {
+      vi.mocked(useBrowse).mockImplementation((uri) =>
+        uri === "playlists"
+          ? { items: browsePlaylists, loading: false, error: null }
+          : { items: browseAlbums, loading: false, error: null },
+      );
+      const { container } = renderPage("/library");
+      fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
       snap(container);
     });
 

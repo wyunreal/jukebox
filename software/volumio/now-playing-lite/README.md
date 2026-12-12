@@ -8,10 +8,13 @@ screens in the same visual style:
 - **Cola** (`/queue`): the play queue; tap a row to play that index. Its
   header has icon buttons to add an album (`/library/add`) and to clear the
   queue (with a second-tap confirmation).
-- **Abrir** (`/library`): browse the library by artist → album, or directly
-  by album; tap an album to replace the queue and start playing it.
+- **Abrir** (`/library`): browse the library by artist → album, directly by
+  album, or by saved playlist; tap an album or playlist to replace the queue
+  and start playing it. The heart in the header filters the artist/album lists
+  to those that contain at least one favourite track.
 - **Añadir** (`/library/add`): the same browser in add mode; tapping an album
-  appends it to the queue without interrupting playback.
+  appends it to the queue without interrupting playback. The favourite filter
+  works here too.
 
 The Cola and back buttons use real React Router paths, so the physical
 open/close-queue key can drive `/queue` as well.
@@ -72,7 +75,7 @@ application by `tsc`.
 
 ```sh
 cd web
-yarn test               # 247 tests, including page snapshots
+yarn test               # 266 tests, including page snapshots
 yarn test:coverage      # 100 % statements / branches / functions / lines
 yarn typecheck          # tsc --noEmit (app + tests)
 yarn build
@@ -161,6 +164,10 @@ before deleting the app.
 | Add an album | `POST /api/v1/addToQueue` with `{uri, service:"mpd"}` |
 | Clear the queue | `GET /api/v1/commands/?cmd=clearQueue` |
 | Library | `GET /api/v1/browse?uri=albums://` (fast; artists are grouped from it) |
+| Favourite tracks | `GET /api/v1/browse?uri=favourites` (used by the library filter) |
+| Playlists | `GET /api/v1/browse?uri=playlists` |
+| Play a playlist | socket.io `playPlaylist` with `{name}` |
+| Enqueue a playlist | socket.io `enqueue` with `{name}` |
 | Artist art | `/albumart?web=<artist>//extralarge&icon=users` |
 | Play an album | `POST /api/v1/replaceAndPlay` with `{uri, service:"mpd"}` |
 | List playlists | `GET /api/v1/listplaylists` |

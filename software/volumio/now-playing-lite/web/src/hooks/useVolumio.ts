@@ -1,4 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  enqueuePlaylist as enqueuePlaylistCommand,
+  playPlaylist as playPlaylistCommand,
+} from "../lib/playlist";
 import { addToQueue, getState, replaceAndPlay, sendCommand } from "../lib/volumio";
 import type { VolumioState } from "../lib/types";
 
@@ -104,6 +108,31 @@ export function useVolumio() {
     return true;
   }, []);
 
+  const playPlaylist = useCallback(async (name: string): Promise<boolean> => {
+    const ok = await playPlaylistCommand(name);
+    if (!ok) {
+      setError(new Error("No se pudo iniciar la playlist"));
+      return false;
+    }
+    setState((previous) =>
+      previous
+        ? { ...previous, position: 0, seek: 0, status: "play" }
+        : previous,
+    );
+    setError(null);
+    return true;
+  }, []);
+
+  const addPlaylist = useCallback(async (name: string): Promise<boolean> => {
+    const ok = await enqueuePlaylistCommand(name);
+    if (!ok) {
+      setError(new Error("No se pudo añadir la playlist"));
+      return false;
+    }
+    setError(null);
+    return true;
+  }, []);
+
   const clearQueue = useCallback(
     () =>
       run("clearQueue", {}, (previous) => ({
@@ -176,6 +205,8 @@ export function useVolumio() {
       playAt,
       playAlbum,
       addAlbum,
+      playPlaylist,
+      addPlaylist,
       clearQueue,
       seek,
       setVolume,

@@ -49,6 +49,62 @@ const albums: BrowseItem[] = [
   { type: "song", title: "Not an album", artist: "X", uri: "x" },
 ];
 
+const playlistItems: BrowseItem[] = [
+  {
+    type: "playlist",
+    title: "Playlist 2",
+    uri: "playlists/Playlist 2",
+    service: "mpd",
+  },
+  {
+    type: "playlist",
+    title: "Playlist 1",
+    uri: "playlists/Playlist 1",
+    service: "mpd",
+  },
+  { type: "folder", title: "Not a playlist", uri: "x" },
+  { type: "playlist", uri: "missing-title" },
+  { type: "playlist", title: "Missing uri" },
+];
+
+const favouriteItems: BrowseItem[] = [
+  {
+    type: "song",
+    title: "Reload",
+    artist: "metallica",
+    album: "reload",
+    uri: "mnt/USB/Music/Reload/01 Fuel.flac",
+    albumart: "/reload.jpg",
+  },
+  {
+    type: "webradio",
+    title: "Radio station",
+    uri: "https://radio.example/stream",
+  },
+];
+
+function mockBrowse({
+  items = albums,
+  loading = false,
+  error = null,
+  favourites = [] as BrowseItem[],
+  favouritesLoading = false,
+  favouritesError = null as Error | null,
+  playlists = [] as BrowseItem[],
+  playlistsLoading = false,
+  playlistsError = null as Error | null,
+} = {}): void {
+  vi.mocked(useBrowse).mockImplementation((uri) => {
+    if (uri === "favourites") {
+      return { items: favourites, loading: favouritesLoading, error: favouritesError };
+    }
+    if (uri === "playlists") {
+      return { items: playlists, loading: playlistsLoading, error: playlistsError };
+    }
+    return { items, loading, error };
+  });
+}
+
 function renderLibrary({
   state = {},
   actions = makeActions(),
@@ -74,6 +130,13 @@ function renderLibrary({
 }
 
 async function clickAlbum(title: string): Promise<void> {
+  await act(async () => {
+    fireEvent.click(screen.getByText(title).closest("button")!);
+    await Promise.resolve();
+  });
+}
+
+async function clickPlaylist(title: string): Promise<void> {
   await act(async () => {
     fireEvent.click(screen.getByText(title).closest("button")!);
     await Promise.resolve();
@@ -112,6 +175,183 @@ describe("LibraryView", () => {
       "href",
       "/",
     );
+  });
+
+  it("filters artists and albums to those with favourite tracks", () => {
+    mockBrowse({ favourites: favouriteItems });
+    renderLibrary();
+
+    expect(screen.getByText("2 artistas")).toBeInTheDocument();
+    const filter = screen.getByRole("button", {
+      name: "Mostrar solo favoritos",
+    });
+    expect(filter).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(filter);
+    expect(
+      screen.getByRole("button", {
+        name: "Mostrar todos los artistas y álbumes",
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("1 artista")).toBeInTheDocument();
+    expect(screen.getByText("Metallica")).toBeInTheDocument();
+    expect(screen.queryByText("Arjen Anthony Lucassen's Star One")).not.toBeInTheDocument();
+    expect(screen.getByText("1 álbum")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Álbumes" }));
+    expect(screen.getByText("1 álbum")).toBeInTheDocument();
+    expect(screen.getByText("Reload")).toBeInTheDocument();
+    expect(screen.queryByText("Master of Puppets")).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Mostrar todos los artistas y álbumes",
+      }),
+    );
+    expect(screen.getByText("3 álbumes")).toBeInTheDocument();
+    expect(screen.getByText("Master of Puppets")).toBeInTheDocument();
+  });
+
+  it("filters an artist's albums when the favourite filter is active", () => {
+    mockBrowse({ favourites: favouriteItems });
+    renderLibrary();
+
+    fireEvent.click(screen.getByText("Metallica").closest("button")!);
+    expect(screen.getByText("2 álbumes")).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Mostrar solo favoritos" }),
+    );
+    expect(screen.getByText("1 álbum")).toBeInTheDocument();
+    expect(screen.getByText("Reload")).toBeInTheDocument();
+    expect(screen.queryByText("Master of Puppets")).not.toBeInTheDocument();
+  });
+
+  it("shows empty, loading and error states for the favourite filter", () => {
+    mockBrowse({ favourites: [] });
+    const empty = renderLibrary();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Mostrar solo favoritos" }),
+    );
+    expect(screen.getByText("No hay artistas con favoritos")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Álbumes" }));
+    expect(screen.getByText("No hay álbumes con favoritos")).toBeInTheDocument();
+    empty.unmount();
+
+    mockBrowse({ favouritesLoading: true });
+    const loading = renderLibrary();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Mostrar solo favoritos" }),
+    );
+    expect(screen.getByText("Cargando favoritos…")).toBeInTheDocument();
+    loading.unmount();
+
+    mockBrowse({ favouritesError: new Error("offline") });
+    renderLibrary();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Mostrar solo favoritos" }),
+    );
+    expect(
+      screen.getByText("No se pudieron cargar los favoritos"),
+    ).toBeInTheDocument();
+  });
+
+  it("lists playlists in the third tab and plays one", async () => {
+    mockBrowse({ playlists: playlistItems });
+    const { actions } = renderLibrary();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+    expect(screen.getByText("2 playlists")).toBeInTheDocument();
+    expect(screen.getByText("Playlist 1")).toBeInTheDocument();
+    expect(screen.getByText("Playlist 2")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Mostrar solo favoritos" }),
+    ).not.toBeInTheDocument();
+
+    await clickPlaylist("Playlist 1");
+    expect(actions.playPlaylist).toHaveBeenCalledWith("Playlist 1");
+    await waitFor(() => expect(screen.getByText("now playing")).toBeInTheDocument());
+  });
+
+  it("adds a playlist to the queue in add mode", async () => {
+    mockBrowse({ playlists: playlistItems });
+    const { actions } = renderLibrary({ mode: "add" });
+
+    fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+    await clickPlaylist("Playlist 2");
+    expect(actions.addPlaylist).toHaveBeenCalledWith("Playlist 2");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Añadida «Playlist 2» a la cola",
+    );
+    expect(screen.queryByText("now playing")).not.toBeInTheDocument();
+  });
+
+  it("reports playlist play and add failures", async () => {
+    mockBrowse({ playlists: playlistItems });
+    const play = renderLibrary({
+      actions: makeActions({ playPlaylist: vi.fn().mockResolvedValue(false) }),
+    });
+    fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+    await clickPlaylist("Playlist 1");
+    expect(screen.getByText("No se pudo iniciar la playlist")).toBeInTheDocument();
+    play.unmount();
+
+    renderLibrary({
+      mode: "add",
+      actions: makeActions({ addPlaylist: vi.fn().mockResolvedValue(false) }),
+    });
+    fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+    await clickPlaylist("Playlist 1");
+    expect(screen.getByText("No se pudo añadir la playlist")).toBeInTheDocument();
+  });
+
+  it("uses a singular playlist count", () => {
+    mockBrowse({ playlists: [playlistItems[0]] });
+    renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+    expect(screen.getByText("1 playlist")).toBeInTheDocument();
+  });
+
+  it("shows playlist loading, error and empty states", () => {
+    mockBrowse({ playlistsLoading: true });
+    const loading = renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+    expect(screen.getByText("Cargando playlists…")).toBeInTheDocument();
+    loading.unmount();
+
+    mockBrowse({ playlistsError: new Error("offline") });
+    const error = renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+    expect(screen.getByText("No se pudieron cargar las playlists")).toBeInTheDocument();
+    error.unmount();
+
+    mockBrowse({ playlists: [] });
+    renderLibrary();
+    fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+    expect(screen.getByText("No hay playlists")).toBeInTheDocument();
+  });
+
+  it("keeps the favourite filter hidden on playlists and active when returning", () => {
+    mockBrowse({
+      favourites: favouriteItems,
+      playlists: playlistItems,
+    });
+    renderLibrary();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Mostrar solo favoritos" }),
+    );
+    fireEvent.click(screen.getByRole("tab", { name: "Playlists" }));
+    expect(
+      screen.queryByRole("button", { name: "Mostrar todos los artistas y álbumes" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText("2 playlists")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Artistas" }));
+    expect(
+      screen.getByRole("button", { name: "Mostrar todos los artistas y álbumes" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("1 artista")).toBeInTheDocument();
   });
 
   it("uses the current album art as its ambient background", () => {

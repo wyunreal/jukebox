@@ -19,6 +19,7 @@ declare global {
 
 const SAVE_TIMEOUT_MS = 5000;
 const FAVOURITE_TIMEOUT_MS = 5000;
+const PLAYLIST_TIMEOUT_MS = 5000;
 
 export interface FavouriteTrack {
   service: string;
@@ -95,6 +96,49 @@ export async function saveQueueToPlaylist(name: string): Promise<boolean> {
       finish(false);
     }
   });
+}
+
+async function runPlaylistAction(
+  event: string,
+  payload: unknown,
+  doneEvent: string,
+): Promise<boolean> {
+  const socket = await openSocket();
+  if (!socket) return false;
+
+  return new Promise<boolean>((resolve) => {
+    let settled = false;
+
+    const finish = (ok: boolean): void => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      closeSocket(socket);
+      resolve(ok);
+    };
+
+    const timer = window.setTimeout(
+      () => finish(false),
+      PLAYLIST_TIMEOUT_MS,
+    );
+
+    try {
+      socket.on(doneEvent, () => finish(true));
+      socket.on("connect_error", () => finish(false));
+      socket.on("connect_timeout", () => finish(false));
+      socket.emit(event, payload);
+    } catch {
+      finish(false);
+    }
+  });
+}
+
+export function playPlaylist(name: string): Promise<boolean> {
+  return runPlaylistAction("playPlaylist", { name }, "pushPlayPlaylist");
+}
+
+export function enqueuePlaylist(name: string): Promise<boolean> {
+  return runPlaylistAction("enqueue", { name }, "pushEnqueue");
 }
 
 function normalizeUri(uri: unknown): string {
